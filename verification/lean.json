@@ -1,0 +1,216 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "modules": [
+    {
+      "path": "lean/CriticalBands.lean",
+      "sha256": "4e127d42451f331a5903ae95f7e418bd15c33af1e9999ff21f38283e8b7c5b54",
+      "declarations": {
+        "IndependentStage55.sum_critical_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage55.band_crossing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage55.critical_band_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/GateMoment.lean",
+      "sha256": "8c97ba508e7c3ce5da4a5348152a70d4969d9edbf98a56551f60f87c3f2211d9",
+      "declarations": {
+        "IndependentReview56.monotoneBoxBoundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview56.weightedJointTailFromCells": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/LacunaryBoundary.lean",
+      "sha256": "000e514d16753aeb0ebebe6f6d41608ba7292dc5aae376b5f51d98620d9906e2",
+      "declarations": {
+        "IndependentStage56.positive_tail_diverges": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage56.dyadic_radial_divergence": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/LogTransport.lean",
+      "sha256": "944a18c16c7d594bc6b3d1298838926af6f97e37d0bf87621a92d4d4b780d26e",
+      "declarations": {
+        "Review55Log.log_crossing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Review55Log.cost_chord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Review55Log.integrated_cost_chord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/PhaseSpike.lean",
+      "sha256": "2dc41532ade6217cf153597644dc15429e1e46803b80de8a4a46e554f1ad51c1",
+      "declarations": {
+        "Stage56Phase.positive_spike_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Stage56Phase.negative_spike_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/PointCore.lean",
+      "sha256": "35872352c9016094294b525b2016ccf6a8bfd4d3367726b5ee2de707684a1f3b",
+      "declarations": {
+        "Independent56.relative_profile_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Independent56.stationary_root_increment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/WindowRates.lean",
+      "sha256": "a0a3e76ba690d81ee7e50e9638fd7c8946fc31962c1fe68fba4e754620611a4a",
+      "declarations": {
+        "IndependentStage56.sum_conditional_rows": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage56.pointwise_at_mass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage56.inverse_transport_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentStage56.integrated_crossing_power": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "papers/affine-prime-gates/lean/AffinePrimeGates.lean",
+      "sha256": "914f1f5a678c38e9108502c80f641652f7f29fe6f153a5d399a01790fd15dcfb",
+      "declarations": {
+        "AffinePrimeGates.distinctMass_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffinePrimeGates.finiteSupportOverlap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffinePrimeGates.monotoneBoxBoundary": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "AffinePrimeGates.weightedJointTailFromCells": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "papers/energy-tail/lean/EnergyTail.lean",
+      "sha256": "59c5a808a95a3e98be7a6e2db39db13b0886885d13f18bd4eadd343a22129ace",
+      "declarations": {
+        "IndependentReview.orderedTailArea": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.energyRenewalNumerator": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.energyTailLimitOfRenewal": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "papers/multitarget-hitting/lean/SubsumIntersection.lean",
+      "sha256": "eb585f7ee195a67d4eea0624646578db4a4c0b603d2f475fd30ddbf54f96784b",
+      "declarations": {
+        "IndependentReview.continuous_subsum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.closed_allowed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.reachable_iInter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.targets_iInter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "IndependentReview.targetWindow_measure_limit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ]
+}

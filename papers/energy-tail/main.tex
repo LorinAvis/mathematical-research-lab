@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ProjectName}{{\special{pdf:code /Span << /ActualText <FEFF4E0982725807> >> BDC}\font\projectcjk="[SourceHanSerifSC-Regular.otf]" at 12pt\projectcjk 三色堇\special{pdf:code EMC}}}
+\hypersetup{pdfauthor={三色堇 (@LorinAvis)}}
+\title{The quadratic energy of a Poisson Bernoulli convolution}
+\author{\ProjectName\ (@LorinAvis)\\{\small Project initiator}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\textit{AI systems contributed to the research, proofs, independent review and writing. See the accompanying contribution statement for individual roles.}\par\medskip
+For a Poisson process of intensity $2\,dx/x$ on $(0,1]$, choose each
+point independently with probability $1/2$. Given the point process,
+the sum of the chosen points has an $L^2$ density $f$. We show that
+the law of $H=\int f^2$ over the point process has tail
+$\PP(H>t)\sim e^{-\gamma}/[\pi(1-\log2)t]$. The numerator is the
+expected overlap of the conditional density with its unit translate.
+We evaluate that overlap by Fourier inversion at a specified point.
+An explicit renewal calculation also bounds the error for every
+$t\ge1$ by $18(1+\log t)/t^2$.
+\end{abstract}
+
+\section{The conditional energy}
+Let $\Pi$ be a Poisson point process on $(0,1]$ of intensity $2\,dx/x$.
+Given its decreasing sequence of points $(x_j)$, let the $\epsilon_j$
+be independent Bernoulli variables of parameter $1/2$ and write
+$Z=\sum_j\epsilon_jx_j$. The total length of the points has expectation
+2, so the series converges absolutely almost surely. We call the law of
+$Z$ given $\Pi$ the conditional measure. The successive ratios of the
+points, starting with $x_1/1$, are independent with density $2r$ on
+$(0,1)$. The conditional measure has a density $f=f_\Pi$ in
+$L^1(\R)\cap L^2(\R)$ almost surely by Peres, Simon and Solomyak
+\cite[Prop.~1.2(a)]{PSS}. The probability below always averages over
+the environment. We put
+\[
+ H=\int_{\R} f(x)^2\,dx,\quad a=\log 2,\quad \mu=1-a,\quad
+ d_1=\frac{e^{-\gamma}}{\pi},\quad k=\frac{d_1}{\mu},
+\]
+where $\gamma$ is Euler's constant and all logarithms are natural.
+One may define $H$ measurably as the limit of squared norms of the
+conditional measure convolved with a smooth approximate identity.
+
+\begin{theorem}\label{th:main}
+For this environment and this conditional measure,
+\begin{equation}
+ \lim_{t\to\infty}t\PP(H>t)=k,\qquad
+ \left|\PP(H>t)-\frac{k}{t}\right|
+     \le \frac{18(1+\log t)}{t^2}\quad(t\ge1).               \label{eq:main}
+\end{equation}
+In particular $\EE H^s<\infty$ for $0<s<1$, $\EE H^s=\infty$ for
+$s\ge1$, and $(1-s)\EE H^s\to k$ as $s\uparrow1$.
+There exists a finite real $b_H$ such that
+\[
+ |\EE\min(H,T)-k\log T-b_H|\le 18(2+\log T)/T\qquad(T\ge1).
+\]
+\end{theorem}
+
+Numerically, $0.5824228848<k<0.5824228849$. The choice of the
+interval fixes its normalization: on $(0,b]$, $b>0$, scaling gives
+energy $H/b$ in law and coefficient $k/b$. The random quantity is the
+norm of the density in one environment. Two independent draws of
+subsets in that environment enter the proof through the conditional
+autocorrelation.
+
+Peres, Simon and Solomyak \cite{PSS} established the almost sure
+density theorem for the scale-invariant subsum process introduced
+by Arratia \cite{Arratia}. The general implicit renewal theorems of
+Goldie \cite[Thm.~2.3]{Goldie} and Jelenkovi\'c and Olvera-Cravioto
+\cite[Thm.~4.1]{JO} give a route to the leading tail once the scalar
+defect integral is known. Our model-specific steps are the computation
+of this defect, the fixed-translate identification below, and the
+finite-threshold estimate. Baker, Koivusalo, Troscheit and Zhang
+\cite[Thms.~1--2]{BKTZ} study the Fourier transform of conditional
+Bernoulli convolutions with uniformly distributed contraction ratios
+on an interval. Both the distribution of the ratios and the
+observable differ here.
+
+\section{Peeling off the largest point}
+In logarithmic time the points form a homogeneous rate-two Poisson
+process. The largest physical point $R$ has density $2r$ on $(0,1)$.
+The remaining points divided by $R$ form a fresh environment
+independent of $R$. Write $f'$ for its conditional density and set
+\[
+ H'=\int(f')^2,\qquad C'=\int f'(v)f'(v-1)\,dv,\qquad A=(2R)^{-1}.
+\]
+Splitting according to selection of the largest point gives
+\begin{equation}
+ f(x)=\frac{f'(x/R)+f'(x/R-1)}{2R},\qquad
+ H=A(H'+C'),\qquad 0\le C'\le H'.                            \label{eq:rec}
+\end{equation}
+Here $H'$ has the law of $H$, and $A$ is independent of the pair
+$(H',C')$. Dependence inside the pair is retained throughout.
+Integration gives, for $s<2$,
+\begin{equation}
+ \EE A^s=\frac{2^{1-s}}{2-s},\qquad \EE A=1,\qquad
+ \EE(A\log A)=\mu,\qquad \EE\log A=\tfrac12-a<0.              \label{eq:mom}
+\end{equation}
+
+\begin{lemma}\label{lem:shift}
+In the normalization of \eqref{eq:rec}, $\EE C'=d_1$.
+\end{lemma}
+\begin{proof}
+For a probability density $f\in L^2$, its autocorrelation
+$K_f(z)=\int f(v)f(v-z)\,dv$ is continuous by continuity of translations
+in $L^2$, is nonnegative and integrates to one. It is the conditional
+density of the difference of two independent choices in the same
+environment. The expectation $\EE K_f(z)$ is consequently an
+unconditional density almost everywhere. To identify its value at the
+particular point $1$, put $h=(f'+f'(\cdot-1))/2$ and $J(v)=\EE K_h(v)$.
+Tonelli gives $\int J=1$. For every $z>0$, scaling $K_f$ and then
+integrating over the independent $R$ give
+\begin{equation}
+ d(z):=\EE K_f(z)=2\int_0^1 J(z/r)\,dr
+        =2z\int_z^\infty J(v)\,\frac{dv}{v^2}.               \label{eq:d}
+\end{equation}
+The right side is finite and continuous locally on $(0,\infty)$.
+Hence $d(1)$ in this continuous version equals $\EE C'$.
+
+Use $\phi(s)=\EE\exp(is(Z_1-Z_2))$ for two such draws. At every
+environment point the difference mark is $+1$ or $-1$ with
+probability $1/4$ each and zero otherwise. The Poisson product
+formula gives, for $s>0$,
+\[
+ \phi(s)=\exp\left(\int_0^s\frac{\cos u-1}{u}\,du\right),\qquad
+ (s\phi(s))'=\phi(s)\cos s,\qquad
+ \lim_{s\to\infty}s\phi(s)=e^{-\gamma}.
+\]
+For the last equality, the cosine integral identity is
+$\operatorname{Ci}(s)=\gamma+\log s+
+\int_0^s(\cos u-1)\,du/u$ and
+$\operatorname{Ci}(s)=-\int_s^\infty \cos u\,du/u=O(1/s)$ by
+integration by parts \cite[\S6.2]{DLMF}. Apply triangular frequency
+cutoff to the even characteristic function. Its inverse kernel
+$(1-\cos(Tz))/(\pi Tz^2)$ has integral one, and convolution with it
+recovers the density at the continuity point $1$: use local
+continuity near $1$ and the $O_\epsilon(1/T)$ bound off that
+neighborhood with $\int d=1$. One integration by parts now gives
+\[
+ \pi d(1)=\lim_{T\to\infty}\int_0^T(1-s/T)\phi(s)\cos s\,ds
+         =\lim_{T\to\infty}T^{-1}\int_0^T s\phi(s)\,ds
+         =e^{-\gamma}.
+\]
+This calculation only uses absolutely convergent inversions at
+finite cutoff.
+\end{proof}
+
+\section{The renewal defect}
+Peel off successive largest points. Let $V_i=\prod_{j=1}^i A_j$,
+where the $A_j$ are independent copies of $A$, and let $(H_i,C_i)$
+be the energy and unit overlap of the remaining normalized
+environment after $i$ steps. This pair is independent of
+$(A_1,\ldots,A_i)$. Iterating \eqref{eq:rec} gives
+\[
+ H=\sum_{i=1}^n V_i C_i+V_n H_n .
+\]
+By \eqref{eq:mom}, $V_n\to0$ almost surely. The $H_n$ have a common
+finite law, so $V_nH_n\to0$ in probability. These remainders
+decrease pathwise as the nonnegative sum grows; their limit is zero
+almost surely. For $0<s<1$, strict concavity and $\EE A=1$ give
+$\rho_s=\EE A^s<1$. Using $\EE C_i=d_1$ and subadditivity gives
+$\EE H^s\le d_1^s\sum_{i\ge1}\rho_s^i<\infty$.
+
+For $x\in\R$, define
+\[
+ r(x)=e^x\PP(H>e^x),\qquad
+ g(x)=e^x[\PP(H>e^x)-\PP(AH'>e^x)] .
+\]
+The ordered coupling \eqref{eq:rec} gives $g\ge0$. Tonelli on the
+interval between the two random values gives
+\begin{equation}
+ \int_{\R}g(x)\,dx
+ =\EE\int_0^\infty\ind_{\{AH'\le t<A(H'+C')\}}\,dt
+ =\EE(AC')=d_1 .                                              \label{eq:defect}
+\end{equation}
+This identity is valid even when the individual first moments are
+infinite. The independent pair $H',A$ now satisfies all hypotheses
+of \cite[Thm.~4.1]{JO} with $m=\alpha=1$: $A>0$, $\log A$ has a
+nonarithmetic density, $\EE A=1$, $0<\EE(A\log A)<\infty$ with
+absolute integrability, all smaller positive moments of $H'$ are
+finite, and the absolute tail defect is integrable by
+\eqref{eq:defect}. That theorem yields $t\PP(H>t)\to d_1/\mu$.
+We give a second derivation to obtain the finite-threshold bound.
+
+\section{An explicit renewal measure}
+Tilt each increment $\log A$ by the density $A$ and denote the
+resulting probability law by $Q$. Under $Q$ the increments are
+$\operatorname{Exp}(1)-a$. Write $S_n=\log V_n$, $S_0=0$, and let
+$U(D)=\sum_{n\ge0}Q(S_n\in D)$ be the renewal measure. Directly
+from the definition of $g$, $r(x)=g(x)+\EE_Q r(x-S_1)$. In the
+$n$th iteration the remaining term is
+$e^x\PP(V_n\widetilde H>e^x)$ under the original law, with
+$\widetilde H$ an independent copy of $H$. It tends to zero by
+\eqref{eq:mom}. Thus $r=U*g$ by monotone convergence.
+
+\begin{lemma}\label{lem:clock}
+On $(0,\infty)$, $U(dy)=\mu^{-1}\,dy$. Its mass on $(-\infty,0]$
+is less than 18. For $b\ge0$, $\tau_b=\inf\{n\ge1:S_n>b\}$ satisfies
+\[
+ \EE_Q\tau_b=(b+1)/\mu,\qquad \PP(\tau_b<\infty)=e^{-b}/2 .
+\]
+\end{lemma}
+\begin{proof}
+By exponential Markov,
+$Q(\tau_b>n)\le Q(S_n\le b)\le e^{b/2}c^n$, where
+$c=\sqrt{2}/(3/2)<1$. Thus the stopping time is integrable.
+Condition on the past at the last step. On a crossing the excess
+above $b$ has law $\operatorname{Exp}(1)$ by memorylessness, for each
+possible first crossing time. Wald's identity gives
+$\mu\EE_Q\tau_b=b+1$. Undoing the tilt separately on $\{\tau_b=n\}$
+gives $\PP(\tau_b<\infty)=\EE_Q e^{-S_{\tau_b}}=e^{-b}/2$.
+
+Let $G(D)=\EE_Q\sum_{0\le n<\tau_0}\ind_{\{S_n\in D\}}$.
+It is supported on $(-\infty,0]$ and has mass $1/\mu$.
+The increments between successive strict record heights are
+independent rate-one exponentials by the strong Markov property and
+the preceding excess calculation. The expectation of the point
+measure of record heights, including height zero, is
+$\delta_0+\ind_{\{y>0\}}dy$, by summing the Erlang densities.
+Relative to its starting height each new excursion has expected
+occupation $G$, conditionally on its past. Summing these occupations
+yields $U=(\delta_0+\ind_{\{y>0\}}dy)*G$. On the positive half-line
+the convolution has density $G(\R)=1/\mu$. Finally
+$U((-\infty,0])\le\sum_{n\ge0}c^n<18$ since $\sqrt2<17/12$.
+\end{proof}
+
+For $t>0$ put $\Phi_t(v)=t\min(1,v^2/(4t^2))$, $v\ge0$. The
+distribution of $A$ gives $\Phi_t(v)=t\PP(Av>t)$.
+It is 1-Lipschitz. By \eqref{eq:rec},
+$g(\log t)=\EE[\Phi_t(H'+C')-\Phi_t(H')]$ is bounded by $d_1$ and
+tends to zero as $t\to\infty$ by dominated convergence. The formula
+$r=U*g$ and Lemma~\ref{lem:clock} now yield
+\begin{equation}
+ r(x)-k=
+ \int_{(-\infty,0]}g(x-y)\,U(dy)
+ -\mu^{-1}\int_x^\infty g(v)\,dv.                            \label{eq:remainder}
+\end{equation}
+Both terms tend to zero, independently recovering the leading tail.
+
+\appendix
+\section{A finite-threshold error and the moment consequences}
+\begin{lemma}\label{lem:trunc}
+For $t\ge1$,
+$\EE\min(t,H)\le d_1[(1+\log t)/\mu-1]+1/2\le 1+\log t$.
+\end{lemma}
+\begin{proof}
+Take $b=\log t$. On $\{\tau_b=\infty\}$ use the nonnegative
+series for $H$ and enlarge the event in term $i$ to $\{\tau_b>i\}$.
+This event only sees the first $i$ increments; $C_i$ is independent
+of them. Hence
+\[
+ \EE[H\ind_{\{\tau_b=\infty\}}]\le
+ d_1\sum_{i\ge1}\EE[V_i\ind_{\{\tau_b>i\}}]
+ =d_1(\EE_Q\tau_b-1).
+\]
+The discarded event costs at most $t\PP(\tau_b<\infty)=1/2$.
+Apply Lemma~\ref{lem:clock}. The numerical inequality follows from
+$d_1<1/5$ and $\mu>3/10$: the constant term is at most
+$(1/5)(10/3-1)+1/2<1$, and the coefficient of $\log t$ is at most
+$2/3$. Exact rational checks are supplied.
+\end{proof}
+For $v\in[H',H'+C']$, the derivative of $\Phi_t$ where it exists
+lies in $[0,\min(1,H'/t)]$ since $C'\le H'$. Thus
+$g(\log t)\le\EE[C'\min(1,H'/t)]$. In this same tail environment
+expose its own largest point $R_1$, let
+$h=(f''+f''(\cdot-1))/2$ and $B=\int h^2\le H''$. The density
+$h$ is independent of $R_1$. Conditionally on $h$ the last bound is
+\[
+ 2\int_1^\infty K_h(y)y^{-2}\min(1,By/t)\,dy\le\min(1,B/t).
+\]
+Indeed $H'=B/R_1$, $C'=R_1^{-1}K_h(1/R_1)$ and $K_h$ is an even
+probability density. The inequality uses
+$y^{-2}\min(1,uy)\le\min(1,u)$ for $y\ge1$. We deduce from
+Lemma~\ref{lem:trunc} that
+$g(x)\le(1+x)e^{-x}$ for $x\ge0$. In \eqref{eq:remainder} the
+first nonnegative term is at most $18(1+x)e^{-x}$ by monotonicity
+of this envelope. The second nonnegative term is at most
+$\mu^{-1}(2+x)e^{-x}\le18(1+x)e^{-x}$. Their difference has absolute
+value at most the larger bound. Divide by $e^x$ and set $t=e^x$ to
+obtain \eqref{eq:main}.
+
+Finally define
+\[
+ b_H=\int_0^1\PP(H>u)\,du+
+        \int_1^\infty[\PP(H>u)-k/u]\,du .
+\]
+The second integral converges absolutely by \eqref{eq:main}, and
+integration of its error above $T$ gives $18(2+\log T)/T$. For
+$0<s<1$, use $\EE H^s=s\int_0^\infty u^{s-1}\PP(H>u)\,du$.
+The contribution from $0<u<1$ is at most one. On $u\ge1$, the
+main term integrates to $sk/(1-s)$ and the error is bounded
+uniformly as $s\uparrow1$ by \eqref{eq:main}. This proves the
+moment limit; the positive leading tail also gives divergence at
+every $s\ge1$.
+
+\section*{Proof and reproducibility notes}
+The supplementary rational calculation encloses $d_1,\mu,k$ and
+checks the thresholds used in the error estimate. The Lean source
+formalizes the integral of the tail defect under an ordered coupling
+and the concluding convergence from a specified renewal
+representation with a finite nonpositive part. The Poisson
+construction, the unit-shift evaluation and Lemma~\ref{lem:clock}
+are proved analytically above. Research provenance and AI
+assistance are documented in the accompanying contribution statement.
+
+\begin{thebibliography}{9}
+\bibitem{Arratia} R. Arratia, On the central role of scale invariant
+Poisson processes on $(0,\infty)$, in \emph{Microsurveys in Discrete
+Probability}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci.
+\textbf{41} (1998), 21--41. \href{https://arxiv.org/abs/1611.05572}{Author's manuscript}.
+\bibitem{BKTZ} S. Baker, H. Koivusalo, S. Troscheit and X. Zhang,
+On the Fourier transform of random Bernoulli convolutions,
+\emph{J. London Math. Soc.} \textbf{113} (2026), e70515.
+\href{https://doi.org/10.1112/jlms.70515}{doi:10.1112/jlms.70515}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/6.2}{\S6.2, cosine integral identities}
+and \href{https://dlmf.nist.gov/5.11}{\S5.11, the digamma remainder}.
+\bibitem{Goldie} C. M. Goldie, Implicit renewal theory and tails of
+solutions of random equations, \emph{Ann. Appl. Probab.}
+\textbf{1} (1991), 126--166.
+\href{https://doi.org/10.1214/aoap/1177005985}{doi:10.1214/aoap/1177005985}.
+\bibitem{JO} P. R. Jelenkovi\'c and M. Olvera-Cravioto,
+Information ranking and power laws on trees, \emph{Adv. Appl.
+Probab.} \textbf{42} (2010), 1057--1093.
+\href{https://doi.org/10.1239/aap/1293113151}{doi:10.1239/aap/1293113151}.
+\bibitem{PSS} Y. Peres, K. Simon and B. Solomyak, Absolute continuity
+for random iterated function systems with overlaps, \emph{J. London
+Math. Soc.} (2) \textbf{74} (2006), 739--756.
+\href{https://doi.org/10.1112/S0024610706023258}{doi:10.1112/S0024610706023258}.
+\end{thebibliography}
+\end{document}

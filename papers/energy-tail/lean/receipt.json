@@ -1,0 +1,27 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source": "lean/EnergyTail.lean",
+  "source_sha256": "59c5a808a95a3e98be7a6e2db39db13b0886885d13f18bd4eadd343a22129ace",
+  "declarations": {
+    "IndependentReview.orderedTailArea": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentReview.energyRenewalNumerator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentReview.energyTailLimitOfRenewal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "coverage": [
+    "The overlap at shift one, the probabilistic construction, the tilted renewal measure and the finite-threshold estimate are proved analytically.",
+    "The Lean source proves the ordered interval identity and a conditional renewal-limit theorem from an explicit representation."
+  ]
+}

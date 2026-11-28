@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\yy}{{\boldsymbol y}}
+\newcommand{\lc}{\lambda_{\mathrm c}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\ProjectName}{{\special{pdf:code /Span << /ActualText <FEFF4E0982725807> >> BDC}\font\projectcjk="[SourceHanSerifSC-Regular.otf]" at 12pt\projectcjk 三色堇\special{pdf:code EMC}}}
+\hypersetup{pdfauthor={三色堇 (@LorinAvis)}}
+\title{Near-critical simultaneous hitting for scale-invariant Poisson subsums}
+\author{\ProjectName\ (@LorinAvis)\\{\small Project initiator}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\textit{AI systems contributed to the research, proofs, independent review and writing. See the accompanying contribution statement for individual roles.}\par\medskip
+Let $K$ consist of all subsums of the points of a Poisson process on
+$(0,1]$ with intensity $\lambda\,dx/x$. For every fixed nonempty finite
+set of positive targets in $(0,1]$, the probability that $K$ contains
+all the targets has a strictly positive, finite right derivative at
+$\lambda_{\mathrm c}=1/\log 2$. The coefficient is an increasing limit
+of expectations for the critical process conditioned by a linear
+barrier, with an explicit exponentially small error in barrier height.
+For one target this gives the first-order behavior of Arratia's
+single-target hitting function. The proof couples entire point
+configurations under barrier conditioning and bounds the energy and
+span of the subset-sum distribution on environments of probability
+comparable to $\lambda-\lambda_{\mathrm c}$.
+\end{abstract}
+
+\section{Hitting in a common random environment}
+Let $\Pi$ be a Poisson point process of law $P_\lambda$ and intensity
+$\lambda\,dx/x$ on $(0,1]$, $\lambda>0$. Write its points as
+$x_1>x_2>\cdots$ and put
+\[
+ S=\sum_j x_j,\qquad K=K(\Pi)=
+ \left\{\sum_{j\ge1}\epsilon_jx_j:\epsilon_j\in\{0,1\}\right\}.
+\]
+The expectation of $S$ is $\lambda$. Almost surely the sum defining
+$K$ is a continuous function of the bits for the product topology,
+so $K$ is compact. Finite-prefix sums approximate $K$ in Hausdorff
+distance with error at most the remaining total length. This also
+makes $K$ a measurable random compact set and $(t,\Pi)\mapsto
+\ind_{\{t y\in K\}}$ jointly measurable.
+
+For $m\ge1$ and a fixed $\yy=(y_1,\ldots,y_m)\in(0,1]^m$ set
+\[
+ p_{\yy}(\lambda)=P_\lambda(y_i\in K\ \text{for all }i),\qquad
+ V_{\yy}(K)=\int_0^1\prod_{i=1}^m\ind_{\{ty_i\in K\}}\,dt .
+\]
+Each target has its own choice of bits. The choices may reuse points.
+Since all weights are positive, targets at most $b$ only use points in
+$(0,b]$. Scaling this interval to $(0,1]$ preserves the intensity.
+We may therefore divide all targets by their maximum and henceforth
+assume $\max_i y_i=1$. For $t\in(0,1]$ the same argument applied to
+$t\yy$ gives
+\begin{equation}
+ p_\yy(\lambda)=\EE_\lambda V_\yy(K),\qquad
+ 0\le V_\yy(K)\le\Leb(K\cap[0,1])\le1.                    \label{eq:obs}
+\end{equation}
+
+Write $a=\log 2$, $\lc=1/a$. In the coordinate $s=-\log x$ let
+$N_s$ count points up to time $s$, $W_s=s-aN_s$, and
+$\tau_B=\inf\{s\ge0: W_s\ge B\}$ for $B>0$. At the critical rate
+define the probability law $Q_B$ by its density on each finite time
+window $\mathcal F_T$,
+\begin{equation}
+ \frac{dQ_B}{dP_{\lc}}\bigg|_{\mathcal F_T}
+   =\ind_{\{\tau_B>T\}}\frac{B-W_T}{B}.                     \label{eq:doob}
+\end{equation}
+The consistency and existence of this law are proved below.
+
+\begin{theorem}\label{th:main}
+For each fixed $\yy$ as above, $p_\yy(\lambda)=0$ for
+$0<\lambda\le\lc$, and there is a $C(\yy)\in(0,\infty)$ such that
+\[
+ p_\yy(\lc+\delta)=C(\yy)\delta+o_\yy(\delta)
+                 \qquad(\delta\downarrow0).
+\]
+For every positive integer $B$ the quantities $2B\EE_{Q_B}V_\yy(K)$
+increase to $C(\yy)$ and satisfy
+\begin{equation}
+ 0\le C(\yy)-2B\EE_{Q_B}V_\yy(K)
+ \le \frac{2\lc(1+a)}{1-e^{-1}}e^{-B}.                    \label{eq:error}
+\end{equation}
+\end{theorem}
+
+The estimate bounds the discarded barrier levels. The expectation at
+height $B$ still uses an infinite configuration. In particular the
+theorem gives a representation for the derivative without assigning
+a numerical value to it. If $\yy'$ is a nonempty subfamily, then the
+conditional probability of hitting all of $\yy$ given that $\yy'$ is
+hit tends to $C(\yy)/C(\yy')$, with independent normalization of the
+two vectors. For $\yy=(1,1)$ the coefficient equals $C((1))$. Finite
+subsets alone would almost surely miss every fixed positive target:
+each nonempty finite index set has an absolutely continuous sum by
+the joint density of the relevant ordered arrival times.
+
+Arratia \cite[\S22]{Arratia} introduced the one-target function and
+discussed its phase transition. Points above 1 in his process on
+$(0,\infty)$ do not affect hitting 1. Peres, Simon and Solomyak
+\cite[Prop.~1.2]{PSS} determined the regularity of the conditional
+fair-subsum distribution in this same multiplicative environment.
+Their $L^2$ theorem at fixed supercritical intensity is an input to
+our lower bound. Related results for integers with a prescribed number
+of prime factors concern divisors in dyadic intervals
+\cite[Thms.~1.1--1.2]{BT}. Green and Sawhney \cite[Thm.~1.1,
+Prop.~1.3]{GS} use the same critical weights $2^{-u_i}$, for unit-rate
+Poisson arrivals $u_i$, in the asymptotics of permutation invariant
+sets. Their observable involves finite-prefix representations weighted
+by multiplicity. Here the targets are fixed and the parameter tending
+to criticality is the continuous intensity.
+
+\section{The upper barrier and its discarded mass}
+For $\lambda>\lc$, let $\theta>0$ be the solution of
+\[
+ \theta+\lambda(e^{-a\theta}-1)=0,\qquad
+ \lambda=\frac{\theta}{1-e^{-a\theta}}
+       =\lc+\frac{\theta}{2}+O(\theta^2).
+\]
+The last expression is strictly increasing from $\lc$ to infinity:
+its derivative has the sign of $e^{a\theta}-1-a\theta$.
+The exponential process $\exp(\theta W_s)$ is a martingale by the
+Poisson generating function. Upward crossings occur continuously.
+Optional stopping at $\tau_b\wedge T$ and dominated convergence
+give $P_\lambda(\tau_b<\infty)=e^{-\theta b}$ for $b>0$: before
+crossing the martingale is at most $e^{\theta b}$, and on noncrossing
+paths $W_T\to-\infty$ by the strong law. Sandwiching the supremum
+between crossing probabilities at neighboring levels shows that
+$\sup_s W_s$ has this exponential survival function and no atom at a
+positive level. We put $\tau_0=0$.
+
+\begin{lemma}\label{lem:bad}
+For integer $B\ge0$, interpreting $\{\tau_0<\infty\}$ as the whole space,
+\[
+  \EE_\lambda[V_\yy(K)\ind_{\{\tau_B<\infty\}}]
+  \le \theta\,\lambda(1+a)\frac{e^{-B}}{1-e^{-1}} .
+\]
+\end{lemma}
+\begin{proof}
+On reaching integer $b\ge0$ there are at most $2^{N_{\tau_b}}$ prefix
+sums. The set continuing from each fits in an interval of length
+$e^{-\tau_b}S'$, with $S'$ the total length of a fresh ordinary
+process by the strong Markov property. The total covering length is
+at most $e^{-b}S'$. On the layer $b\le\sup_s W_s<b+1$ the fresh
+process must avoid level 1. The Poisson add-one identity
+\cite[Thm.~4.1]{LP}, on time with intensity $\lambda\,ds$, gives
+\[
+ \EE_\lambda[S\ind_{\{\tau_c=\infty\}}]
+ =\lambda\int_0^\infty e^{-s}
+  P_\lambda(\Pi+\delta_s\text{ avoids }c)\,ds
+ \le\lambda(1-e^{-\theta(c+a)})\qquad(c>0).
+\]
+Here $\delta_s$ denotes a time point. Adding one point decreases
+the walk from $s$ onward by $a$, so survival of the modified path
+forces the unmodified supremum to be at most $c+a$. Use $c=1$,
+\eqref{eq:obs}, and the factor $e^{-\theta b}$ for reaching $b$.
+Summing $e^{-(1+\theta)b}$ over $b\ge B$ gives the claim.
+\end{proof}
+Taking $B=0$ bounds all hitting probabilities by $O(\theta)$.
+Ordinary processes are nested in intensity by independent
+superposition, hence $p_\yy=0$ at and below $\lc$.
+
+\section{A good environment with probability of order \texorpdfstring{$\theta$}{theta}}
+For a fixed environment let $\nu$ be the law of the subsum obtained
+with independent fair bits. For $\lambda>\lc$ it has an $L^2$ density
+almost surely \cite[Prop.~1.2(a)]{PSS}; the successive ratios of
+ordered points have the law of $U^{1/\lambda}$ with $U$ uniform on
+$(0,1)$. Put $H=\int f^2$ for this density $f$. We need energy control
+uniform enough to preserve a linear probability at criticality.
+
+\begin{lemma}\label{lem:good}
+There are $D\ge1$, $c_0>0$ such that, for all sufficiently small
+$\theta>0$, $P_\lambda(S\le D,\ H\le D)\ge c_0\theta$.
+\end{lemma}
+\begin{proof}
+Fix $b=2$ and sample the walk at integer times. Put
+$\sigma=\inf\{n\ge0:W_n\ge b\}$ and $E=\{\sigma=\infty\}$.
+Continuous-time survival gives $P(E)\ge1-e^{-\theta b}$. If a path
+stays below the barrier on the grid, its continuous-time supremum is
+at most $b+1$, since it can gain at most one per unit interval. Given
+$W_n=w<b$ and $\sigma>n$, future grid survival has probability at most
+$1-e^{-\theta(b+1-w)}\le\theta(b+1-w)$. Therefore
+\[
+ \EE[e^{W_n}\ind_E]\le
+ C_b\theta\,\EE[e^{W_n/2}\ind_{\{\sigma>n\}}],
+\]
+where $\sup_{w<b}(b+1-w)e^{w/2}<\infty$. Let
+$m_\lambda=\exp(1/2+\lambda(2^{-1/2}-1))$. At criticality
+$m_{\lc}>1$ by strict Jensen for the nonconstant zero-mean $W_1$,
+so $m_\lambda-1$ is uniformly positive in a small right
+neighborhood. The one-step conditional mean of $e^{W_{n+1}/2}$
+is $m_\lambda e^{W_n/2}$. Summing the stopped differences at
+$\sigma\wedge L$ gives
+\[
+ (m_\lambda-1)\EE\sum_{n<\sigma\wedge L}e^{W_n/2}
+    =\EE e^{W_{\sigma\wedge L}/2}-1\le e^{(b+1)/2}-1 .
+\]
+Monotone convergence yields $\sum_n\EE[e^{W_n}\ind_E]=O(\theta)$.
+Applying the add-one identity to $S\ind_E$ as above yields
+$\EE[S\ind_E]\le\lambda(1-e^{-\theta(b+1+a)})=O(\theta)$.
+
+Let $H_n$ be the energy of the fair subsum after time $n$ with all
+lengths rescaled by $e^n$. If $k=N_{n+1}-N_n$, expanding the square
+of the mixture of $2^k$ shifted tail densities gives
+\[
+ H_n=e\,2^{-k}H_{n+1}+D_n,\qquad D_n\ge0,\qquad
+ \EE[D_n\mid \text{all integer-block counts}]\le e.
+\]
+Indeed, the density before these shifts is that of the next normalized
+tail scaled down by $e^{-1}$. Its autocorrelation is nonnegative and
+has integral one. In each off-diagonal pair choose the first differing
+label, independently of its location. Conditional on counts, tail, and
+other locations, this point in normalized coordinates has density
+$1/x\le e$ on $(e^{-1},1]$ (use a uniformly random ordering within
+the block). Integrating the shift costs at most $e$. The sum of all
+off-diagonal mixture weights is at most one.
+
+Iteration leaves the remainder $e^{W_L}H_L$. At each fixed
+supercritical rate $W_L\to-\infty$ almost surely and the $H_L$ have a
+common finite law, so this product converges to zero in probability.
+It also decreases pathwise since it is $H_0$ minus a growing sum of
+nonnegative terms. Thus $H_0=\sum_{n\ge0}e^{W_n}D_n$ almost surely.
+Both $\ind_E$ and $W_n$ are measurable with respect to all block
+counts. Tonelli now gives
+$\EE[H_0\ind_E]\le e\sum_n\EE[e^{W_n}\ind_E]=O(\theta)$.
+Markov's inequality on $E$ for $S+H_0$, with a sufficiently large
+fixed $D$, proves the assertion.
+\end{proof}
+
+On the event of Lemma~\ref{lem:good}, $\nu$ has mass one on $K\subset
+[0,D]$. Cauchy--Schwarz gives $\Leb(K)\ge 1/D$. Put
+$u=\min_i y_i$ and fix $0<\epsilon<u/(D+1)$. Independently of
+$(\epsilon,1]$, the points in $(0,\epsilon]$ give a small subsum
+set $L$ that, with probability at least $c_0\theta$, lies in
+$[0,\epsilon D]$ and has length at least $\epsilon/D$. Color the
+larger points independently and uniformly in $m$ colors. Conditionally
+on $L$, the color processes are independent Poisson processes of
+intensity $\lambda\,dx/(mx)$. Every $y_i-L$ lies in $(\epsilon,1]$,
+and each target acquires a point of color $i$ in $y_i-L$ with
+conditional probability at least $1-e^{-\lc\epsilon/(mD)}$ on the
+good event. Each such point completes a representation. This proves
+\begin{equation}
+ p_\yy(\lambda)\ge c_0\theta(1-e^{-\lc\epsilon/(mD)})^m .
+ \label{eq:positive}
+\end{equation}
+
+\section{The limit of the barrier-conditioned laws}
+Put $Q_{\lambda,B}=P_\lambda(\,\cdot\mid\tau_B=\infty)$.
+At criticality the stopped process $B-W_{s\wedge\tau_B}$ is a
+nonnegative martingale with initial mean $B$ and value zero at
+$\tau_B$. On every bounded interval it is integrable by domination
+by $B+aN_T+T$. The densities in \eqref{eq:doob} therefore define
+compatible probability laws on finite windows. Extension on locally
+finite point configurations gives $Q_B$. For fixed $T$ the
+$Q_{\lambda,B}$ density relative to $P_{\lc}$ on $\mathcal F_T$ is
+\[
+ e^{-(\lambda-\lc)T}(\lambda/\lc)^{N_T}\ind_{\{\tau_B>T\}}
+ \frac{1-e^{-\theta(B-W_T)}}{1-e^{-\theta B}} .
+\]
+This converges pointwise to \eqref{eq:doob}. Since both integrate to
+one, Scheff\'e's lemma gives finite-window convergence in total
+variation.
+
+\begin{lemma}\label{lem:incl}
+If $\lc<\lambda_1<\lambda_2$, the laws $Q_{\lambda_1,B}$ and
+$Q_{\lambda_2,B}$ admit a coupling in which the first point
+configuration is included in the second.
+\end{lemma}
+\begin{proof}
+First condition on $\tau_B>T$ for finite $T$. A first passage can
+only occur at time $s_j=B+aj$ for some integer $j\ge0$. Up to the
+null event of a point on such a grid time, survival is equivalent to
+$N_{s_j}\ge j+1$ at every $s_j\le T$. Indeed a failure gives
+$W_{s_j}\ge B$, and any first hit has $W=B$. Cut at those times and
+at $T$, omitting zero lengths. The independent Poisson block counts
+are then constrained by lower bounds on certain prefix totals.
+Appendix~\ref{app:discrete} proves that, conditional on admissibility
+and a total $n$, the configuration can be enlarged by one point to
+give the law conditional on a total $n+1$. At fixed total the law is
+independent of the rate. Increasing the rate multiplies the relative
+probabilities of the totals by $(\lambda_2/\lambda_1)^n$ times a
+constant, giving a stochastic increase of the total. The insertion
+couplings and ordinary superposition after time $T$ now couple the
+two full configurations.
+
+Let $T\to\infty$. Each marginal conditional law on the entire
+configuration converges in total variation because the conditioning
+events decrease to an event of positive probability. Tightness of
+the marginals on the space of locally finite counting measures on
+$[0,\infty)$ implies tightness of the joint laws. The inclusion
+relation is closed in the vague topology, as follows by testing
+against every nonnegative compactly supported continuous function.
+A weak subsequential limit gives the claimed coupling.
+\end{proof}
+
+Given $\lambda_n\downarrow\lc$ with all $\lambda_n>\lc$, glue adjacent
+ordered couplings using regular conditional laws. The resulting
+configurations decrease. The largest is summable in the original
+spatial coordinates, since its law is conditioned on a positive
+probability event. On every bounded time interval it has finitely
+many points, so the decreasing sequence eventually stabilizes
+there. Its intersection has law $Q_B$ by the finite-window limit.
+For any $z$ that belongs to every corresponding subsum set, consider
+in the compact bit space of the largest configuration the choices
+with sum $z$ and with bits zero at all points missing at the given
+stage. These are nested nonempty closed sets; their intersection
+gives a representation of $z$ using only the limiting points.
+Consequently the subsum sets decrease to the limiting subsum set.
+Bounded convergence in $t$ and in the environment gives
+\begin{equation}
+ \lim_{\lambda\downarrow\lc}\EE_{Q_{\lambda,B}} V_\yy(K)
+     =\EE_{Q_B} V_\yy(K).                                     \label{eq:limit}
+\end{equation}
+The expectation is monotone in $\lambda$ by Lemma~\ref{lem:incl},
+so decreasing rate sequences suffice.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+For fixed $B$, \eqref{eq:limit} and the exact survival probability give
+\[
+ \lim_{\lambda\downarrow\lc}\theta^{-1}
+ \EE_\lambda[V_\yy(K)\ind_{\{\tau_B=\infty\}}]=B\EE_{Q_B}V_\yy(K).
+\]
+These limits increase with $B$ by nesting the survival events in the
+ordinary law. Lemma~\ref{lem:bad} bounds them uniformly (take $B=0$
+in its bound on the full expectation), and bounds the missing
+limsup by $\lc(1+a)e^{-B}/(1-e^{-1})$. Letting $B$ increase
+squeezes the full limit, and $\theta/\delta\to2$ gives
+\eqref{eq:error}. Strict positivity follows from \eqref{eq:positive}.
+\end{proof}
+
+\appendix
+\section{One-point insertion under prefix constraints}\label{app:discrete}
+Consider a deterministic partition into positive-length blocks.
+Constrain each prefix total to be at least a fixed nonnegative
+integer (use zero for an unconstrained endpoint). For a base
+rate one, let $f_i(k)$ be the unnormalized mass of admissible prefixes
+of $i$ blocks with total $k$. Starting with $f_0=\ind_{\{0\}}$,
+one convolution with the Poisson mass $g$ of the next block and
+deletion of entries below the new lower bound produce $f_{i+1}$.
+Each $f_i$ is log-concave and its support is an integer interval.
+For completeness, for a sequence $f$ with these properties every
+two-row minor of the Toeplitz matrix $(f(j-i))_{i,j\in\mathbb Z}$
+is nonnegative: on the positive support this follows by
+multiplication of adjacent ratio inequalities, and a zero at an
+endpoint preserves the inequality. The product of two such matrices
+represents convolution. The two-row Cauchy--Binet formula preserves
+the sign because for each fixed entry nonnegative count support
+leaves only finitely many terms. Truncation from below preserves
+log-concavity and interval support.
+
+Condition now on an admissible total $n$ through block $i+1$.
+The previous total $K_n$ has mass proportional to $f_i(k)g(n-k)$.
+When $n$ increases by one, the likelihood ratio on common support
+is proportional to $g(n+1-k)/g(n-k)$, increasing in $k$.
+Both support endpoints move weakly to the right, so the two masses
+cross at most once from below to above after normalization; this
+gives $K_n\le_{\rm st}K_{n+1}$. Interchanging $f_i$ and $g$ proves
+the corresponding assertion for the last-block count $n-K_n$. Thus
+$K_n\le_{\rm st}K_{n+1}\le_{\rm st}K_n+1$. This is a discrete
+log-concavity argument related to Efron's monotonicity theorem
+\cite{Efron}. A common uniform quantile couples $K_n,K_{n+1}$ with
+increments zero or one. Conditional on the two prefix totals, use
+induction to insert into the prefix if it grew, otherwise copy it.
+In the last block keep all previous uniform locations and, if its
+count grew, insert one independent uniform point. The conditional
+product law of the prefix and the last block is preserved in both
+marginals. The first block and singleton supports start the
+induction. Admissible totals form an interval, so the same transition
+may be iterated between any two attainable totals.
+
+\section*{Proof and reproducibility notes}
+The supplementary Lean file proves that subsums of an absolutely
+summable sequence commute with decreasing intersections of retained
+indices, and proves convergence of the corresponding target-window
+measures. The finite certificate checks adjacent-total distribution
+inequalities using exact integer weights. The stochastic estimates
+and the derivative in Theorem~\ref{th:main} are established in the
+paper. Research provenance and AI assistance are documented in the
+accompanying contribution statement.
+
+\begin{thebibliography}{9}
+\bibitem{Arratia} R. Arratia, On the central role of scale invariant
+Poisson processes on $(0,\infty)$, in \emph{Microsurveys in Discrete
+Probability}, DIMACS Ser. Discrete Math. Theoret. Comput. Sci.
+\textbf{41} (1998), 21--41. \href{https://arxiv.org/abs/1611.05572}{Author's manuscript}.
+\bibitem{BT} R. de la Bret\`eche and G. Tenenbaum, Localisation
+conditionnelle de diviseurs, in \emph{From Arithmetic to Zeta-Functions},
+Springer, 2016, 41--55. \href{https://tenenb.perso.math.cnrs.fr/PPP/loc-cond.pdf}{Author's manuscript}.
+\bibitem{Efron} B. Efron, Increasing properties of P\'olya frequency
+functions, \emph{Ann. Math. Statist.} \textbf{36} (1965), 272--279.
+\href{https://doi.org/10.1214/aoms/1177700288}{doi:10.1214/aoms/1177700288}.
+\bibitem{GS} B. Green and M. Sawhney, The proportion of permutations
+fixing a $k$-set, 2026. \href{https://arxiv.org/abs/2604.28116}{arXiv:2604.28116}.
+\bibitem{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson
+Process}, Cambridge University Press, 2017.
+\href{https://doi.org/10.1017/9781316104477}{doi:10.1017/9781316104477}.
+\bibitem{PSS} Y. Peres, K. Simon and B. Solomyak, Absolute continuity
+for random iterated function systems with overlaps, \emph{J. London
+Math. Soc.} (2) \textbf{74} (2006), 739--756.
+\href{https://doi.org/10.1112/S0024610706023258}{doi:10.1112/S0024610706023258}.
+\end{thebibliography}
+\end{document}

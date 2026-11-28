@@ -1,0 +1,92 @@
+\section{Reverse nesting and an independent uniform phase}\label{sec:phase}
+Start with a $Q_1$ environment, independently generate ordinary
+first-descent segments, and prepend one segment at each step. A segment
+of length $\tau=\tau_1$ contains $\tau-1$ points. The new set is a
+union of $2^{\tau-1}$ translates of $2^{-\tau}$ times the old set.
+With the normalization $X_k=2^k T(\widehat\omega_k)$ the sum of
+their lengths after normalization is exactly $X_k$ at step $k+1$.
+Thus $X_k\downarrow X$, and nested prefixes in ordinary time have
+law $P_k$ by the strong Markov property and interchangeability of
+independent descent segments. The convergence also holds in $L^1$
+since $X_0$ is bounded by its span. Lemma~\ref{lem:rank} and
+monotone convergence give $\E X^{-m}\le I_m$ for all $m\ge1$.
+
+\begin{proposition}\label{prop:phase}
+There exist $B>0$ and $U_0$ uniform on $(0,1)$, independent, on the
+inner environment such that $X=B2^{U_0}$. For an independent ordinary
+environment used for $g$, the decomposition remains independent of
+that entire environment.
+\end{proposition}
+\begin{proof}
+Work in continuous log time. Set
+$D=-\inf_{j\in\mathbb N_0}\xi_j$ and
+$D_*=\sup_{s\ge0}(s-N_s)$, and let $\mathcal U=\sum_{d\ge0}P_d$.
+For $x>0$ the process $x+N_s-s$ killed at zero is a martingale on
+each bounded time interval (and reaches zero continuously).
+Let $M_x$ be the measure of mass $x$ whose prefix density is this
+killed martingale; $M_0=0$. Consistency gives a path measure by
+extension. For integer $x$ killing can occur only at integer times, so
+$M_x=xQ_x$. Under $M_x/x$, for $0<b<x$, the probability of hitting
+height $x-b$ is $(x-b)/x$: sum the likelihood at bounded hitting
+times, let the bound tend to infinity, and use ordinary oscillation.
+It follows, by sandwiching neighboring levels, that $D_*$ is uniform
+on $(0,x)$ under $M_x/x$, even if a supremum is a left limit.
+Conditional at a deterministic time $s$, paths which have stayed above
+zero for $b+\xi$, with current value $w=b+\xi_s>0$, subsequently avoid
+that lower barrier with probability $w/(x+\xi_s)$ under the transform
+at $x$. This follows from the same hitting formula from the current
+height. Hence on every cylinder $M_x(\cdot,D_*<b)=M_b(\cdot)$.
+The two finite measures agree on the full path space. Using the mixture
+in Lemma~\ref{lem:prefix} gives
+\[
+  \mathcal U=\lim_{n\to\infty}M_n,\qquad
+  M_b=\mathcal U|_{\{D_*<b\}},\qquad
+  \mathcal U(D_*\in dt)=\one_{t>0}\,dt .
+\]
+Since $D\le D_*\le D+1$ and $D=d$ a.s. under $P_d$,
+$D=\lfloor D_*\rfloor$ up to a $\mathcal U$-null set.
+
+At a fixed cut $s>0$, start at $x>s$; killing before $s$ is impossible.
+The Markov property and cancellation of the current height give
+$M_x(d\omega',d\omega'')=
+P_{[0,s)}(d\omega')M_{x+N_s-s}(d\omega'')$ for the prefix and the
+recentered suffix. For every joint event, its suffix section increases
+in measure with $x$. Monotone convergence gives
+$\mathcal U=P_{[0,s)}\otimes\mathcal U$. In particular, inserting an
+empty interval of length $s$, denoted $\mathcal T_s$, gives
+$\mathcal U|_{\{N_s=0\}}=e^{-s}(\mathcal T_s)_*\mathcal U$.
+
+In a descent segment the continuous depth is at most one and equals
+one at its end. Prepending it increases $D_*$ by exactly one. Thus
+$U=D_*-d$ is the same uniform variable in every reverse layer.
+Write $J_d=\log_2 X_d+U=\log_2 T+D_*$ and $J=\log_2 X+U$.
+On inserting an empty interval of length $0<s<1$, $D_*$ increases by
+$s$, the log-length decreases by $s$, and $\log_2T+D_*$ is invariant.
+Let $A=\{U\ge1-s\}$. On the target layer $d\ge1$, testing the
+empty-interval identity against $f(\log_2 T+D_*)\phi(D_*)$ for
+bounded continuous $f$ and continuous one-periodic $\phi$ gives
+\[
+ \E_{P_d}[\one_{\{N_s=0\}} f(J_d)\phi(U)]
+ =e^{-s}\E[(\one_{A^c}f(J_d)+\one_Af(J_{d-1}))\phi(U+s)] .
+\]
+The right side uses one reverse coupling and converges by dominated
+convergence. To take the limit on the left, attach one fixed independent
+outer descent segment to the reverse $(d-1)$-st environment.
+Its normalized length $X_d^*$ is at most $X_{d-1}$, and
+$\E(X_{d-1}-X_d^*)=\E X_{d-1}-\E X_d\to0$.
+It converges in probability to $X>0$, preserving the same $U$.
+Since $s<1\le\tau$, the empty-interval event reads only the independent
+outer segment and has probability $e^{-s}$. Thus
+$\E f(J)\phi(U)=\E f(J)\phi(U+s)$. Integrating in $s$ proves independence
+of $J,U$ and the uniformity of $U$. Now take $B=2^{J-1}$, $U_0=1-U$.
+\end{proof}
+
+The reference tail series has a particularly simple correction.
+For $L=\log_2(1/v)$, strict exceedance gives
+\[
+ \sum_{d\ge0}\PP(W>2^dv)=\E(\lceil L+\log_2 W\rceil)_+ .
+\]
+The fractional part of $L+\log_2 W$ is uniform, so the expectation
+without the positive part equals $L+c$ exactly. The difference is
+$\sum_{j\ge1}\PP(W\le2^{-j}v)\le v\E W^{-1}$; equality at a
+threshold causes no issue. This formula applies to every $v>0$.

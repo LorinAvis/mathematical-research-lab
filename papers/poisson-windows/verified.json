@@ -1,0 +1,44 @@
+{
+  "exponent_fraction_intervals": {
+    "alpha": [
+      "304564601973/693147180560",
+      "3045646019750/6931471805599"
+    ],
+    "xi_2": [
+      "436917986837/693147180560",
+      "4369179868390/6931471805599"
+    ],
+    "gamma": [
+      "280678052913/346573590280",
+      "151717866440/187337075827"
+    ]
+  },
+  "low_order": {
+    "first_window_inverse": "273.954084",
+    "relative_large_depth": "272.208535",
+    "relative_all_depths": 273,
+    "whole_line_inverse": "3.069075",
+    "outer_inverse": "2.436013"
+  },
+  "signed_count_and_fourier_grid": "recomputed",
+  "row_budget": {
+    "main_physical": "243.392084",
+    "main_log": "71.278074",
+    "fast_physical": "227.782388",
+    "fast_log": "50.444162"
+  },
+  "transition_at_34": {
+    "main": "5707.186474",
+    "fast": "1898.358477",
+    "far": "753.910046",
+    "shallow": "0.256120",
+    "small": "8359.711116",
+    "larger": "8280.536537",
+    "global_constant": 8400
+  },
+  "transition_at_32": {
+    "large_thresholds": "7894.151736",
+    "small_thresholds": "7887.511990",
+    "all_thresholds": 7900
+  }
+}

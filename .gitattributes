@@ -1,0 +1,6 @@
+# The certificates authenticate the exact source bytes on all operating systems.
+* -text
+*.pdf binary
+*.woff binary
+*.woff2 binary
+*.ttf binary

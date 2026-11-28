@@ -1,0 +1,225 @@
+\section{From conditional crossings to a uniform numerical bound}\label{app:numeric}
+We detail the layer budgets underlying the numerical pointwise estimate. All
+decimals in inequalities are outward bounds. This appendix uses the
+separate low-order model estimates established in
+Appendix~\ref{app:inputs}. These estimates are used only for numerical
+constants; Sections~\ref{sec:mom}--\ref{sec:bands} prove their
+asymptotic statements independently.
+
+Write $\eta=\theta_{1/2}$, $\lambda=e^{-\eta}$,
+$\nu=\sqrt2\lambda>1$ and $\beta=\gamma/2$. In this appendix
+$Q=Q^{(1/2)}$. Let $H_c=\E(g^{-1}\mid\mathcal C)$ and
+$L_h^F=\sum_{j<h}M_jF(n_{j+1})/M_h$. For $d\ge9$ one has
+$h\ge5,\ell\ge4$. In the proof of Lemma~\ref{lem:loss} keep
+$F$ and the means $\bar X=2.553$, $\bar S=1.446179$ from
+Appendix~\ref{app:inputs}. It gives
+\begin{equation}\label{eq:four}
+ 2^h A\le 2^O2c_0\bar X+
+  (\bar S+1/(2a))G_hK_h+
+ 2^O(\bar X/a)G_h L_h^F .
+\end{equation}
+Select the direction with the larger mass of crossing at a fixed
+threshold $t$ \emph{given} $\mathcal C$. Its mass is at least the
+absolute conditional tail difference $\delta$. On this one-sided
+event, $T_{\rm loss}\ge y/(t+y)$ with $y=|W-t|$. The density of
+$W$ is conditionally bounded by $M_c=2\E X^{-1}H_c$, since a fixed
+kernel $B'2^{U_0}$ has density $\le1/(aB')$ and
+$\E 2^{-U_0}=1/(2a)$. Integrate the increasing cost against the
+one-sided crossed mass. With $D=tM_c$,
+\[
+ A\ge M_c\int_0^{\delta/M_c}\frac{y}{t+y}\,dy
+     =\delta-D\log(1+\delta/D).
+\]
+With $z=\log(1+\delta/D)$ this yields
+$Dz^2/2\le A$ and $\delta\le A+\sqrt{2DA}$. Similarly on the log
+scale the density is at most $1/a$ and the cost is at least
+$1-e^{-|\log(W/t)|}$. The one-sided integral is at least
+$\delta\int_0^1(1-e^{-a\delta u})\,du\ge
+\delta^2(1-1/(2a))$ by concavity. Set
+$c_{\log}=(1-1/(2a))^{-1/2}$. Therefore
+\begin{align}\label{eq:cstrip}
+ \Delta_d(t)&\le c_{\log}\E\sqrt A,\notag\\
+ \Delta_d(t)&\le \E T_{\rm loss}
+      +2\sqrt{\E X^{-1}\,t}\ \E\sqrt{H_cA}.
+\end{align}
+In the second line the first summand may be bounded after taking the
+minimum with $274t$, since $\Delta_d(t)\le274t$.
+
+\subsection{A reverse sum with the disagreement retained}
+Uniformly in the starting depth,
+\begin{equation}\label{eq:54}
+                   \E_Q\sqrt{L_h^F}<5.4 .
+\end{equation}
+For fresh independent $\Pois(\lambda)$ counts read in reverse order,
+put $b_i=2^{n_i-1}$, $B_j=\prod_{i\le j}b_i$,
+$A_j'=\sum_{i\le j}B_i F(n_i)$, $A_0'=0$. Write the square root
+as the sum of the nonnegative successive increments
+$\sqrt{A_j'}-\sqrt{A_{j-1}'}$. On $h=k+j$ the required prehistory
+ends at one prescribed position for each overshoot $o$. Summing $k$
+costs at most $G(0)$ for that endpoint, as in \eqref{eq:rev}. The
+first reversed count satisfies $n_1\le1-o$ because the preceding
+walk was strictly below $d$. Dropping the remaining constraints and
+telescoping gives
+\[
+ \E_Q\sqrt{L_h^F}\le G(0)
+  \sum_{o=0}^1 \E[\one_{\{n_1\le1-o\}}\sqrt{A_\infty'}]
+ \le G(0)e^{-\lambda}
+   \{\lambda/\sqrt2+(\sqrt2+\lambda)\E\sqrt{A_\infty'}\}.
+\]
+The last step uses $b_i F(n_i)=b_i-1/2$, separately for
+$n_1=0,1$. The perpetuity $V=1+A_\infty'$ obeys
+$V=1/2+b_1 V'$ with independent copy $V'$. Since
+$\rho=\E\sqrt{b_1}=e^{\lambda(\sqrt2-1)}/\sqrt2<1$,
+subadditivity of the square root in the series gives integrability.
+Subtract the square roots in the recursion to get
+\[
+ (1-\rho)\E\sqrt V=
+ \E\frac{1/2}{\sqrt{b_1 V'+1/2}+\sqrt{b_1 V'}}.
+\]
+For an upper bound on the right, generate $V'$ by six iterations
+from 1, reducing the rate to $0.73744$ and truncating each count at
+3 (including the outside $b_1$). These operations reduce every
+denominator pathwise. Concavity of $x\mapsto\sqrt{x^2-1}$ gives
+$\E\sqrt{A_\infty'}\le\sqrt{(\E\sqrt V)^2-1}<4.038610$.
+For $G(0)$ sum $\PP(\Pois(k\lambda)=2k)$ up to $k=20$ and use
+$(e^\lambda/4)^k$ thereafter, giving $G(0)<1.206210$.
+The displayed bound is below $5.314618$; the finite sums and
+rational enclosures are specified in the numerical supplement.
+
+\subsection{Separating the early weights from the future}
+Let $I=8$, $r_0=\sum_{i>I}i2^{1-i}=5/64$, and on the completed
+outer environment set
+\begin{align*}
+ V_G&=2^{1+D_{2-r_0,I}},\qquad J_i=2^{N_i}\one_{\{n_i>i\}}\ (i>I),\\
+ V_g&=\PP(\hbox{fair prefix sum through }I\le1-r_0\mid
+                     \hbox{prefix points})^{-1}.
+\end{align*}
+Then $G_h\le V_G+\sum_{i>I}J_i$ and
+$g^{-1}\le V_g+\sum_{i>I}J_i$. If there is no later excess, the
+tail span is at most $r_0$. Otherwise reject all points through the
+last excess. For $G_h$ use the first branch $2^{D_{1,h}}$; this
+pays $2^{N_i}$ even if $h<i$ (truncate the deleted prefix at $h$).
+
+Let $V_i$ denote one of these weights, determined by the first $i$
+blocks. Split the square root of $L_h^F$ by subadditivity at $j=i$.
+For $j\ge i$ on $\{h>i\}$, restart from the positive remaining
+threshold $d-S_i$; by \eqref{eq:54} this costs at most
+$5.4\E_\lambda V_i$ under the pure tilt. On the early part
+\begin{multline}\label{eq:early}
+ e^{-\eta d}\E_{\widetilde Q}
+ [\lambda^O2^{O/2}V_i
+       \sqrt{\sum_{j<\min(i,h)}M_jF(n_{j+1})/M_h}]\\
+ \le 2^{-d/2}\E_P[V_i\sqrt{\sum_{j<i}M_jF(n_{j+1})}].
+\end{multline}
+Indeed invert \eqref{eq:tilt} \emph{before} extending the summation
+range and use $2^{-d}M_h=2^{O-h}$. For $h<i$ the remaining part of
+the mark uses the ordinary continuation kernel. Inside an expectation
+weighted by a count-only stopped function, $H_c$ can be replaced by
+$g^{-1}$ and then by its pathwise majorant.
+
+Call $U_G,U_g$ the sums of the pure tilted means of the weights and
+$E_G,E_g$ the sums of the ordinary weighted square-root bounds on the
+right of \eqref{eq:early} without $2^{-d/2}$. The required bounds are
+\[
+ (U_G,U_g,E_G,E_g)\le(4.548477,\ 2.744153,\ 59.384549,\ 16.825107).
+\]
+Here are the finite recipes. Write $\mathcal S_\kappa$ for ordinary
+span at rate $\kappa$. Its cumulants are $\kappa/(ja)$. Deleting
+largest actual points until remaining span is at most $b$ requires a
+number with marginal mixed-Poisson parameter
+$\kappa\log_2^+((1+\mathcal S_\kappa)/b)$: for the $j$-th deletion
+the event is that the $j$-th Gamma arrival precedes this independent,
+recentered log threshold. Block upper lengths are at most twice
+actual lengths. For $s\ge1$, $\kappa=\lambda,1$,
+\begin{align*}
+ \|V_G\|_{s,\kappa}&\le
+  2\left[\E\left(\frac{1+\mathcal S_\kappa}{1-r_0/2}\right)^{
+                    \kappa(2^s-1)/a}\right]^{1/s},\\
+ \|V_g\|_{s,\kappa}&\le
+   (1-r_0)^{-(2^s-1)/(sa)}\|g^{-1}\|_{s,1}.
+\end{align*}
+For the latter add points up to ordinary rate one, reject the points
+of length in $(1-r_0,1]$, and rescale the independent remaining points.
+By complement deletion
+$\|g^{-1}\|_{2,1}\le2[1+\E((1+\mathcal S_1)/2)^{3/a}]^{1/2}
+<4.971333$, retaining a separate 1 for the positive-part logarithm.
+For $J_i$, $\E_\kappa J_i=e^{\kappa i}\PP(\Pois(2\kappa)>i)$.
+These sums are below $.003696$ at $\lambda$ and $.695126$ at 1.
+For the early base weights use Cauchy--Schwarz and
+$\E_P\sum_{j<I}M_jF(n_{j+1})=(1-e^{-1/2})
+\sum_{j<I}(2e^{-1/2})^j$. For the early excess weights,
+$\E_P J_iM_j=(2/e)^j\E_P J_i$ for $j<i$;
+discarding $F\le1$ and applying Cauchy--Schwarz with unnormalized
+weight $J_i$ costs $(1-2/e)^{-1/2}\E_P J_i$.
+
+\subsection{Layer bounds and the dyadic sum}
+For the pure tilted count norms, put $G_s=\|G_h\|_s$,
+$K_s=\|K_h\|_s$, $g_s=\|H_c\|_s$. The preceding deletion bound
+with $r_0=0$ gives $G_1<4.356143$, $G_{3/2}<5.512501$.
+Conditional Jensen, monotone coupling to the ordinary outer sequence
+and interpolation give $g_1<2.437$, $g_{3/2}<3.919829$.
+For $T_i'=\sum_{k\ge0}2^{-k}n_{i+k}$, the eligible indices for
+$K_h$ are nested in the original tail-span condition. Subtracting
+successive levels from $2^i,4^i$ and summing the tail bounds gives
+$a\E K_h\le 4+2\E(T_i')^2$ and
+$a^2\E K_h^2\le16+12\E(T_i')^3$ (e.g. for the second inequality
+sum $(3/4)4^i\one_{\{T_i'\ge2^{i-2}\}}$ for $i\ge3$, use the
+common marginal, and bound the geometric sum by $12(T_i')^3$).
+The first three cumulants are $2\lambda,4\lambda/3,8\lambda/7$.
+This gives $K_1<14.884564$, $K_2<15.593275$.
+
+Set $C_i=\nu\sqrt{2c_0\bar X}$,
+$C_e=\sqrt{\bar S+1/(2a)}$, $C_o=\sqrt{\bar X/a}$, and
+$w=2.14,\ w'=1.29$. Take square roots in \eqref{eq:four}, use
+\eqref{eq:cstrip} and \eqref{eq:early}. For the overlap use
+$\sqrt{G_h}\le(G_h/w+w)/2$ or
+$\sqrt{G_hH_c}\le(G_h/w'+w'H_c)/2$. The overshoot costs at most
+$\nu$ after tilting unless it is cancelled in \eqref{eq:early}.
+The strip product uses Cauchy--Schwarz for $\sqrt{G_hK_h}$.
+For $\sqrt{G_hH_cK_h}$ apply H\"older with indices $3,3,3$ and
+increase the $K_h$ norm to $K_2$. We obtain, for $d\ge9$ and all $t>0$,
+\begin{align}
+ \Delta_d(t)&\le B\,2^{-\alpha d}+B'\,2^{-d/2},\notag\\
+ \Delta_d(t)&\le \sqrt t\,(A_1\,2^{-\alpha d}+A_1'2^{-d/2})
+                   +\min(274t,273\,2^{-\gamma d}),\label{eq:layers}
+\end{align}
+where $A_1=244,\ B=72,\ A_1'=229,\ B'=51$. In this order the four
+unrounded upper bounds are
+\begin{align*}
+ &2\sqrt{\E X^{-1}}\,[C_i\sqrt{g_1}
+   +C_e\sqrt{G_{3/2}g_{3/2}K_2}
+   +C_o\nu(5.4)(U_G/w'+w'U_g)/2]<243.392084,\\
+ &c_{\log}[C_i+C_e\sqrt{G_1K_1}
+           +C_o\nu(5.4)(U_G/w+w)/2]<71.278074,\\
+ &2\sqrt{\E X^{-1}}C_o(E_G/w'+w'E_g)/2<227.782388,\qquad
+ c_{\log}C_o E_G/(2w)<50.444162 .
+\end{align*}
+Each finite arithmetic comparison is reproduced by the supplement,
+using upper and lower rational series enclosures.
+
+Here is a full-range consequence using a transition at $L=34$.
+With $t=2^dv$, $T_0=(B/A_1)^2<1/8$, use the second line of
+\eqref{eq:layers} if $t<T_0$ and the first otherwise. For the main
+terms extend to all integer depths. The geometric sum divided by
+$v^\alpha$ is at most
+\[
+ A_1^{2\alpha}B^{1-2\alpha}
+ \left[(2^{1/2-\alpha}-1)^{-1}+(1-2^{-\alpha})^{-1}\right]
+ <5707.186474 .
+\]
+Indeed the fractional rounding offset is in $[0,1]$, where the
+sum of the two exponentials is convex with equal endpoint values.
+For $L\ge34$ the shallow fast terms are at most
+$A_1'\sqrt v(L-2)$ and the deep fast terms are at most
+$B'\sqrt{v/T_0}/(1-2^{-1/2})$. For the far term use the full
+integer sum of $274\min(2^dv,2^{-\gamma d})$, obtaining
+$274[1+(1-2^{-\gamma})^{-1}]v^{\gamma/(1+\gamma)}$.
+For the missing $d\le8$ pay $274(2^9-1)v$ and add the reference
+correction $<7.5v$. Normalized by $v^\alpha$, the fast, far,
+and last two combined are below $1898.358477,753.910046,0.256120$,
+respectively. Here $(L-2)2^{-(1/2-\alpha)L}$ decreases for $L\ge34$.
+The total is below $8359.711116$. For $L\le34$ the estimate
+$3675v^\beta$ of Appendix~\ref{app:inputs} gives the normalized
+bound $8280.536537$. This proves a full-range coefficient of $8400$.
+The two lines of \eqref{eq:layers} are split at the same threshold
+for both types of costs.

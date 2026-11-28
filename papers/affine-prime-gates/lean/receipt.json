@@ -1,0 +1,29 @@
+{
+  "source": "AffinePrimeGates.lean",
+  "sha256": "914f1f5a678c38e9108502c80f641652f7f29fe6f153a5d399a01790fd15dcfb",
+  "lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "mathlib_commit": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "exit_code": 0,
+  "axioms": {
+    "AffinePrimeGates.distinctMass_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffinePrimeGates.finiteSupportOverlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffinePrimeGates.monotoneBoxBoundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "AffinePrimeGates.weightedJointTailFromCells": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

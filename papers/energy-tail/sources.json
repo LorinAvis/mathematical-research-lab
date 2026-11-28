@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "paper": "energy-tail",
+  "historic_locator": "Paths are relative to the outer baseline and increment collection ZIP. Each SHA-256 is of the uncompressed member bytes or, for an archive digest, of the entire inner ZIP.",
+  "historical_archives": [
+    {
+      "archive": "research_archive/baselines/001-046/originals/formal_lab-第二十六阶段.zip",
+      "sha256": "d723afb28367676237456f7330cd934a48f22df7f57a9144e35163108f8434d7",
+      "members": [
+        {
+          "path": "formal_lab/stage26/tail-target-v1.md",
+          "sha256": "733da3b6dcaced213e1ac6e9f8a48a70c7b0e4effb1857b24732602c98b3ecba"
+        },
+        {
+          "path": "formal_lab/stage26/tail.md",
+          "sha256": "3772bd4a1340cb9310f4e1d6ba4433fa26306de72b38e04c66c94f47cff111ab"
+        },
+        {
+          "path": "formal_lab/stage26/lower.md",
+          "sha256": "d10b466d2d22905c033db619643df005a4bffacd27cf323d9721d4fc4885793f"
+        },
+        {
+          "path": "formal_lab/stage26/moment.md",
+          "sha256": "ad3f54bffcce007443e23e6a6f2c2a9859ad7b99b5e6b77cd08ad34308927425"
+        },
+        {
+          "path": "formal_lab/stage26/tail-review.md",
+          "sha256": "072a4c254cc0b8c79c66560f7f929836602b551d34a253210654e02703bdd083"
+        },
+        {
+          "path": "formal_lab/stage26/rate-target-v1.md",
+          "sha256": "bf96411d8cd84567a36f647ecee627a09af005bbb6d3b71c8a1450b8813899f1"
+        },
+        {
+          "path": "formal_lab/stage26/rate.md",
+          "sha256": "99ca0108f21e7aa4f4e3d922dce65179effe7277f64f4431b05770c5f6dcb8ab"
+        }
+      ]
+    }
+  ],
+  "python_check": "check_constants.py",
+  "verification_files": [
+    {
+      "path": "check_constants.py",
+      "sha256": "fcbafe1c005711473862c4effff1fb257d58ece38780d92a5cb5e2b7a4e97f97"
+    },
+    {
+      "path": "lean/EnergyTail.lean",
+      "sha256": "59c5a808a95a3e98be7a6e2db39db13b0886885d13f18bd4eadd343a22129ace"
+    },
+    {
+      "path": "lean/receipt.json",
+      "sha256": "bb8d408c3427153098d06a50a87cf408f228a3d4fcf8de78bb6194a349fc06fa"
+    }
+  ]
+}

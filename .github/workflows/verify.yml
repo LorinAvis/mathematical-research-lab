@@ -1,0 +1,55 @@
+name: Verify publication candidate
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  proofs-and-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Recalculate mathematical certificates and verify source hashes
+        run: python -B tools/verify.py --full
+      - name: Check the finite simulator
+        run: node tools/test_simulation.cjs
+      - name: Assemble the project Pages tree
+        run: python -B tools/build_site.py --out _site
+      - name: Install browser test dependencies outside the source tree
+        run: npm install --prefix "$RUNNER_TEMP/dpa-browser" playwright@1.55.0
+      - name: Test the website in Chrome
+        run: node tools/test_site.cjs --site _site --modules "$RUNNER_TEMP/dpa-browser/node_modules" --chrome "$(command -v google-chrome)"
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean toolchain selector
+        run: sudo apt-get update && sudo apt-get install -y elan
+      - name: Build every selected Lean declaration and inspect its axioms
+        working-directory: lean
+        run: |
+          elan toolchain install leanprover/lean4:v4.19.0
+          lake update
+          lake exe cache get
+          lake env python3 -B ../tools/verify_lean.py --receipt "$RUNNER_TEMP/lean.json"
+          python3 -c 'import json, os, pathlib; a=json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "lean.json"))); b=json.load(open("../verification/lean.json")); assert a==b'
+  latex:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install typesetting packages
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-recommended texlive-latex-extra lmodern
+      - name: Fetch pinned Source Han fonts
+        run: python3 tools/fetch_source_han.py "$RUNNER_TEMP/source-han"
+      - name: Rebuild English papers from the source manuscripts
+        run: python3 tools/build_papers.py --font-dir "$RUNNER_TEMP/source-han"

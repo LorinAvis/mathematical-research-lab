@@ -1,0 +1,21 @@
+{
+  "statement": "|R(v)| <= 7900 v^alpha for every 0<v<1",
+  "split_log2_inverse": 32,
+  "large_thresholds": "7894.151736",
+  "small_thresholds": "7887.511990",
+  "submitted_derivation": {
+    "deep_fast_coefficient": "590.089911",
+    "maximizing_L": "32.189437",
+    "fast_cost": "1410.714133",
+    "small_thresholds": "7880.850566",
+    "adopted_small_thresholds": 7886
+  },
+  "small_threshold_terms": {
+    "main": "5707.186474",
+    "fast_head": "1263.503125",
+    "fast_tail": "153.872434",
+    "far": "762.392828",
+    "initial": "0.557132"
+  },
+  "adopted_constant": 7900
+}

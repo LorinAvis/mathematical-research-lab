@@ -1,0 +1,213 @@
+\section{A balanced first passage and its costs}\label{sec:coupling}
+On the ordinary outer sequence put
+\[
+ S_j=2j-N_j,\quad M_j=2^{j-N_j},\quad
+ h=\inf\{j:S_j\ge d\},\quad O=S_h-d,\quad \ell=h-O .
+\]
+For $d=0$ all three stopping parameters are zero. The positive-drift
+walk $S_j$ jumps up by at most two, so $O\in\{0,1\}$. Also
+$h\le\tau_d$, and $\ell=d+N_h-h\ge0$ is the remaining ordinary
+depth. Attach $\widehat\omega_\ell$ from the independent reverse family
+at $h$ to generate $Y=Y_d$. Independently of the inner family,
+continue the outer sequence ordinarily to generate $g$. Write $g_h$
+for the prefix fair-window probability, $\rho_h$ for the prefix
+fair-sum law given its points, and $\mathcal S_\ell$ for the inner
+span. The common upper bound $Z=X_\ell g_h$ dominates $Y,W$:
+each admissible prefix contributes at most its entire inner length,
+and $X\le X_\ell$, $g\le g_h$. Define
+\[
+ \mathcal C=(h,n_1,\ldots,n_h),\quad
+ T_{\rm loss}=(2Z-Y-W)/Z,\quad A=\E(T_{\rm loss}\mid\mathcal C).
+\]
+All conditional laws can be read on countably many stopped count
+cylinders. No outer stopping event conditions on locations.
+
+Let $D_{b,h}$ be the minimum number of largest prefix points to remove
+so that the remaining sum, using block upper lengths $2^{1-i}$, is at
+most $b$. Put $G_h=\min(2^{D_{1,h}},2^{1+D_{2,h}})$.
+Then $g_h^{-1}\le G_h$: rejection of all deleted points suffices in
+the first case; in the second case either a fair choice or its
+complement has sum at most one in the remaining prefix. Put
+\[
+ K_h=\max\big(\{2\}\cup
+ \{2^i/a: 1\le i\le h,\ \sum_{k=i}^h2^{1-k}n_k\ge1/2\}\big),
+ \quad F(n)=1-2^{-n},\qquad
+ L_h=\sum_{j<h}M_j/M_h .
+\]
+For a random width $\delta$ independent of the prefix locations given
+counts, $\E[\rho_h([1-\delta,1])\mid\mathcal C,\delta]\le K_h\delta$.
+For $\delta\ge1/2$ this follows from $K_h\ge2$. For $\delta<1/2$
+condition on the choice of labels. The earliest chosen block must
+meet the displayed span constraint. Select one label in it without
+reading its location and integrate the density bound $2^i/a$; the
+empty choice misses the strip.
+
+\begin{lemma}[Geometric losses]\label{lem:loss}
+There is an absolute constant $C$ such that
+\[
+ A\le C2^{-h}(1+G_hK_h+G_h L_h).
+\]
+Also $\E|Y-W|+\E T_{\rm loss}\ll2^{-\gamma d}$ and, for every
+$p>0$, $\E|Y^{-p}-W^{-p}|\ll_p2^{-\gamma d}$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D$ be the normalized whole-line multiplicity loss from
+the translates of the \emph{same} inner compact set. Clipping and
+then removing multiplicity gives
+\begin{equation}\label{eq:clip}
+ 0\le Z-Y\le\mathcal D+
+ X_\ell\,\rho_h([1-2^{-h}\mathcal S_\ell,1]).
+\end{equation}
+For two independent fair prefix words the probability of their first
+disagreement in block $j+1$ is $2^{-N_j}F(n_{j+1})$. For fixed
+labels pick a disagreeing point in that block. Its signed contribution
+to their displacement has density bounded by $2^{j+1}/a$. For
+$K'=2^{-h}\widehat K_\ell$, Tonelli gives
+$\int |K'\cap(K'+x)|\,dx=|K'|^2$. A multiplicity of $k\ge1$
+loses at most $\binom{k}{2}$ when forming the union. The unordered
+pair factor is $2^{2N_h}/2$, and
+$2^{d+2N_h-2h-2\ell}=2^{-d}$. Thus
+\begin{equation}\label{eq:overlap}
+ \E(\mathcal D\mid\mathcal C,\widehat K_\ell)
+ \le a^{-1}2^{-d}X_\ell^2\sum_{j<h}M_jF(n_{j+1}).
+\end{equation}
+Here and below conditioning on the inner environment allows its span
+to be fixed as well. The same argument for one new first-descent
+segment gives
+\[
+ \E(X_k-X_{k+1}\mid\widehat\omega_k)\le c_0\,2^{-k}X_k^2,\qquad
+ c_0=\frac{1-e^{-1/2}}{2a(2e^{-1/2}-1)}.
+\]
+Indeed the segment has $\tau-1$ points, and
+$\E\sum_{j<\tau}M_j=(2e^{-1/2}-1)^{-1}$ by stopping the multiplicative
+drift at $\tau\wedge n$ (then $M_{\tau\wedge n}\le2$, $M_\tau=2$).
+The factor $F$ on the next ordinary block has mean $1-e^{-1/2}$.
+
+In \eqref{eq:overlap} and \eqref{eq:clip} first bound the reciprocal
+of $g_h$ by the count-only $G_h$, then average the locations.
+The identity $2^{-d}M_h=2^{O-h}$ gives the overlap part of $A$.
+For $(Z-W)/Z$ use
+$(X_\ell-X)/X_\ell+(g_h-g)/g_h$.
+Sum the last single-segment estimate; $X_k^2/X_\ell\le X_\ell$
+for $k\ge\ell$. The fair ordinary suffix has mean physical sum
+$1/(2a)$ in its own units; the removed prefix choices lie in the
+corresponding strip of random width $2^{-h}$ times that sum.
+The inner span term in \eqref{eq:clip} also has bounded mean uniformly
+in $\ell$. Together with $\sup_\ell\E X_\ell\le\E X_0<\infty$
+and $2^{-\ell}\le2\,2^{-h}$ this proves the conditional estimate.
+
+\emph{Tilting the stopped counts.}
+For $1/2\le r\le1$ let $Q^{(r)}$ assign independent Poisson counts
+of rate $\lambda=e^{-\theta_r}$ to the outer sequence. Its prefix
+likelihood is $\exp(\theta_r S_j-raj)$.
+Under either law $h<\infty$ by positive drift. Sum over $\{h=j\}$
+to get, for every nonnegative mark $D$,
+\begin{equation}\label{eq:tilt}
+ \E_P[2^{-rh}D]=2^{-z(r)d}\E_{\widetilde Q^{(r)}}[\lambda^O D].
+\end{equation}
+Here $\widetilde Q^{(r)}$ uses the tilted counts only through $h$;
+conditional locations, the independent inner reverse family and any
+outer ordinary continuation use their original kernels.
+
+Under this hybrid law $G_h,K_h,g^{-1},X_\ell^{\pm1},\mathcal S_\ell$
+have all fixed positive moments bounded uniformly in $d$. For the
+count envelopes let $J$ be the maximum of $5$ and the indices $i\ge6$
+with $n_i>2i$ on the relevant completed path. Its later span is at
+most $\sum_{i\ge6}2i\,2^{1-i}=7/8$.
+Both $G_h$ and the full ordinary-window inverse are bounded by
+$2^{N_J}$ on the outer path. Under blockwise independent
+$1+\Pois(1)$ domination this has all fixed moments: for $i>5$
+bound the $i$-th term by
+$(\E 2^{2bN_i})^{1/2}\PP(n_i>2i)^{1/2}$; the exponential first
+factor is summable against the factorial tail. For $K_h$ the
+$i$-th eligible index requires
+$\sum_{j\ge0}2^{-j}n_{i+j}\ge2^{i-2}$ on the \emph{pure} tilted
+extension. The left side has an exponential moment independent of
+$i$, so the tail pays for every power of $2^i$.
+Moreover $Y^{-1}$ has all fixed moments uniformly under the hybrid law.
+For the fully assembled true-window counts, the contribution to $U_d$
+before $h$ is bounded by $\sum_{j<h}2^{-j}\le2$ since $S_j<d$;
+the rest is an original $U_\ell$. Fix \emph{all} the counts, including
+$J$ on this path. Deleting the first $J$ blocks leaves a full suffix
+in the unit window. Applying the conditional assertion of
+Lemma~\ref{lem:rank} at that now fixed cut gives
+\[
+ \E(Y^{-m}\mid\text{counts})\le C_m(2^{N_J}U_d)^m.
+\]
+The two factors have all fixed moments, proving the assertion also for
+real powers. This does not use a stopping-time assertion at $J$.
+
+For $L_h$ let $D_j=\one_{\{h\ge j\}}2^{N_h-N_{h-j}-j}$, so
+$L_h=\sum_{j\ge1}D_j$. The pure tilted potential
+$G(s)=\sum_{k\ge0}Q^{(r)}(S_k=s)$ satisfies
+$G(s)\le G(0)\le(1-e^\lambda/4)^{-1}$ by first hitting and
+$\one_{\{S_k=0\}}\le2^{-S_k}$. On $\{h=k+j\}$ retain only
+$S_{k+j}\in\{d,d+1\}$. Conditional on the last $j$ counts, each
+endpoint prescribes one value of $S_k$; summing $k$ gives
+\begin{equation}\label{eq:rev}
+ \E_{Q^{(r)}}D_j^b\le2G(0)
+        [2^{-b}\exp\{\lambda(2^b-1)\}]^j.
+\end{equation}
+At $b=r$ the log of the bracket equals $e^u-1-2u$, where
+$u=\theta_r+\lambda-1$ and $ra=\theta_r+u$.
+Here $0<u<a$: $e^{-\theta}>1-\theta$ and $\theta_r<a$.
+Convexity below the chord on $[0,a]$ gives $e^u-1\le u/a<2u$.
+Thus choose $b>r$ with bracket $<1$, taking $b<1$ for $r<1$.
+Subadditivity for $b<1$ and Minkowski for $b>1$ give
+$\sup_d\E L_h^b<\infty$. H\"older with this strict margin handles any
+product of $L_h^r$ and marks having all moments; no independence of
+these marks is needed. In particular \eqref{eq:tilt} at $r=1$ proves
+the claim for $\E T_{\rm loss}$. The same calculation without division
+by $Z$ proves the absolute first-moment estimate: the overlap now uses
+$X_\ell^2$, the two strip terms use $X_\ell$ times the appropriate
+span, and the inner decrement uses $\E X_\ell^2$.
+
+\emph{The inverse-weighted crossing estimate.}
+Fix $s=p+1$. During an integration over a selected prefix point,
+delete that point and call the normalized remaining window $Y^-$.
+Since the added point is positive, its translated copy contributes
+at most the old window length. Thus $Y/2\le Y^-\le Y$ and $Y^-$
+is independent of the selected location conditional on everything
+else. Replace $Y^{-s}$ first by $(Y^-)^{-s}$; after the overlap
+integral or strip bound restore it at cost $2^s$. Deletion is indexed
+by labels independently of positions. After restoring the weight the
+environmental $Y$ is independent of the auxiliary word choices, which
+can now be summed. This gives
+\begin{align*}
+ \E[\mathcal D Y^{-s}]
+ &\le(2^s/a)\E[X_\ell^2Y^{-s}2^{-d}\sum_{j<h}M_j],\\
+ \E[(Z-Y-\mathcal D)_+Y^{-s}]
+ &\le2^s\E[2^{-h}K_h X_\ell\mathcal S_\ell Y^{-s}].
+\end{align*}
+The wide strip uses its trivial bound without deletion. Apply
+\eqref{eq:tilt} at $r=1$, the hybrid inverse moments and \eqref{eq:rev}.
+The mean-value theorem gives
+$\E(Y^{-p}-Z^{-p})\ll_p2^{-\gamma d}$.
+For the other term, expand exactly
+\[
+ W^{-p}-Z^{-p}
+ =g^{-p}(X^{-p}-X_\ell^{-p})+
+   X_\ell^{-p}(g^{-p}-g_h^{-p}).
+\]
+For one ordinary reverse segment the same delete-one integration, this
+time on the entire real line, bounds
+\[
+ \E[(X_k-X_{k+1})X_{k+1}^{-s}]
+ \ll_s2^{-k}\E[X_k^2X_{k+1}^{-s}\sum_{j<\tau} M_j]\ll_s2^{-k}.
+\]
+The sum is twice the ordinary occupation cost from height one, with
+all fixed moments by the ordered-time proof of Lemma~\ref{lem:rank};
+$X_k\le X_0$, $X_{k+1}^{-1}\le X^{-1}$. Summing the nonnegative
+decrements gives $\E(X^{-p}-X_\ell^{-p})\ll_p2^{-\ell}$ for fixed
+$\ell$. Conditional on the full outer sequence the inner family is
+independent. Apply \eqref{eq:tilt} with $g^{-p}\le2^{pN_J}$. For the
+second term use $g^{-p}-g_h^{-p}\le p g^{-p-1}(g_h-g)$, bounding
+the inverse by the count-only $2^{(p+1)N_J}$ before integration.
+A prefix choice displaced beyond the window lies in a strip of width
+$2^{-h}$ times the upper span of the ordinary continuation (with
+block upper lengths). Conditional on all outer counts the strip
+bound applies. Its width in suffix units has all fixed moments under the
+original continuation kernel. H\"older and \eqref{eq:tilt} give the
+same rate. Both $Y,W$ lie below $Z$, so the two inverse costs bound
+their absolute inverse difference.
+\end{proof}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bilingual working papers and reproducible proofs in discrete probability and arithmetic.">
+<title>离散概率与算术 · Discrete Probability &amp; Arithmetic</title>
+<link rel="stylesheet" href="site/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="site/style.css">
+<script defer src="site/vendor/katex/katex.min.js"></script>
+<script defer src="site/data.js"></script><script defer src="site/simulation.js"></script><script defer src="site/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#papers" data-en="Skip to papers" data-zh="跳至论文">跳至论文</a>
+<header class="mast"><div class="shell mast-inner">
+<a href="#top" class="brand" aria-label="Home"><span class="sig" aria-hidden="true">∑</span><span data-en="Discrete Probability & Arithmetic" data-zh="离散概率与算术">离散概率与算术</span></a>
+<nav><a href="#papers" data-en="Papers" data-zh="论文">论文</a><a href="#index" data-en="Index" data-zh="索引">索引</a><a href="#experiment" data-en="Experiment" data-zh="模拟">模拟</a><a href="#review" data-en="Review" data-zh="复核">复核</a></nav>
+<div class="pref"><button id="lang" type="button">English</button><button id="theme" type="button" aria-label="切换深浅模式">◐</button></div>
+</div></header>
+<main id="top" class="shell">
+<section class="hero">
+<div class="hero-text"><p class="kicker"><i></i><span data-en="Working papers" data-zh="研究论文集">研究论文集</span></p>
+<h1 data-en="Discrete probability & arithmetic" data-zh="离散概率与算术">离散概率与算术</h1>
+<p class="intro" data-en="Four papers on random subsums and local arithmetic, with proofs, numerical certificates and independent review." data-zh="四篇关于随机子和与局部算术的论文，附完整证明、数值证书与独立复核记录。">四篇关于随机子和与局部算术的论文，附完整证明、数值证书与独立复核记录。</p>
+<a class="action" href="#papers"><span data-en="Read the papers" data-zh="阅读论文">阅读论文</span> <span aria-hidden="true">↓</span></a>
+<p class="edition"><span data-en="Frozen at stage 56" data-zh="第 56 阶段冻结版">第 56 阶段冻结版</span> <b>·</b> v0.1.0-rc.2</p>
+</div>
+<figure class="hero-plate"><figcaption><span data-en="Poisson subsums" data-zh="泊松子和">泊松子和</span><em data-en="Finite realization" data-zh="有限样本">有限样本</em></figcaption><svg id="hero-plot" viewBox="0 0 490 218" role="img" aria-label="Finite subsum sets as more atoms are included"></svg>
+<div class="plate-foot"><span data-en="Subset sums on the unit interval" data-zh="单位区间内的子和">单位区间内的子和</span><a href="#experiment" data-en="Explore ↗" data-zh="探索 ↗">探索 ↗</a></div></figure>
+</section>
+<section id="papers" class="section"><div class="head"><div><p class="kicker" data-en="Manuscripts" data-zh="论文全文">论文全文</p><h2 data-en="Working papers" data-zh="研究论文">研究论文</h2></div><p class="muted" data-en="English original · Chinese reading edition" data-zh="英文原稿 · 中文阅读版">英文原稿 · 中文阅读版</p></div><div id="paper-grid" class="paper-grid"></div></section>
+<section id="index" class="section"><div class="head"><div><p class="kicker" data-en="Catalogue" data-zh="成果档案">成果档案</p><h2 data-en="Results & stages" data-zh="成果与阶段检索">成果与阶段检索</h2></div><a href="data/provenance.json" data-en="Archive fingerprints ↗" data-zh="档案校验值 ↗">档案校验值 ↗</a></div>
+<div class="tool-row"><label class="search-label"><span aria-hidden="true">⌕</span><input id="search" type="search" aria-label="搜索成果" placeholder="搜索编号、阶段、研究主题"></label><select id="filter" aria-label="成果类型"></select></div><p id="result-count" class="micro" aria-live="polite"></p><div id="results"></div><button class="soft" type="button" id="more"></button>
+<details class="lines"><summary data-en="Research lines and publication assessments" data-zh="研究方向与发表判断">研究方向与发表判断</summary><div id="lines"></div></details></section>
+<section id="dependencies" class="section"><div class="head"><div><p class="kicker" data-en="Proof structure" data-zh="证明结构">证明结构</p><h2 data-en="Proof dependencies" data-zh="证明依赖">证明依赖</h2></div><span class="muted" data-en="Direct dependencies → selected result" data-zh="直接依赖 → 选中命题">直接依赖 → 选中命题</span></div>
+<label class="inline-label"><span data-en="Inspect a result" data-zh="选择命题">选择命题</span> <select id="graph-select"></select></label><div class="graph" id="graph"></div><p id="graph-caption" class="micro"></p></section>
+<section id="history" class="section"><div class="head"><div><p class="kicker" data-en="Quantitative results" data-zh="定量结果">定量结果</p><h2 data-en="Convergence history" data-zh="收敛界的演进">收敛界的演进</h2></div><label class="inline-label"><span data-en="Show" data-zh="显示">显示</span> <select id="history-type"></select></label></div>
+<div class="history-layout"><div id="history-plot" class="chart"></div><div class="history-reading"><h3 id="history-title"></h3><p id="history-note"></p><div class="formula" id="history-formula"></div></div></div><div class="scroll-table"><table><thead id="history-head"></thead><tbody id="history-rows"></tbody></table></div></section>
+<section id="experiment" class="section"><div class="head"><div><p class="kicker" data-en="Interactive experiment" data-zh="交互实验">交互实验</p><h2 data-en="A Poisson subsum set" data-zh="生成一个泊松子和集">生成一个泊松子和集</h2></div><span class="tag" data-en="Simulation" data-zh="数值模拟">数值模拟</span></div>
+<p class="description" data-en="Take a Poisson process of intensity λ dx/x above the cutoff 2⁻ᵐ. The plot shows subset sums in [0,1]. Its coverage statistic thickens each finite point by the chosen radius." data-zh="按强度 λ dx/x 在截点 2⁻ᵐ 以上取泊松点，图中显示落在 [0,1] 的子和。覆盖比例按所选半径将各有限子和加厚后计算。">按强度 λ dx/x 在截点 2⁻ᵐ 以上取泊松点，图中显示落在 [0,1] 的子和。覆盖比例按所选半径将各有限子和加厚后计算。</p>
+<div class="experiment"><div class="controls"><label><span data-en="Intensity λ" data-zh="强度 λ">强度 λ</span><input id="intensity" type="number" min="0.3" max="4" step="0.01" value="1.44"></label><label><span data-en="Cutoff depth m" data-zh="截断深度 m">截断深度 m</span><input id="depth" type="number" min="2" max="12" step="1" value="7"></label><label><span data-en="Radius" data-zh="加厚半径">加厚半径</span><select id="radius"><option value="0.0005">0.0005</option><option value="0.002" selected>0.002</option><option value="0.01">0.01</option></select></label><label><span data-en="Seed" data-zh="随机种子">随机种子</span><input id="seed" type="number" min="0" max="4294967295" step="1" value="2026"></label><button class="action" type="button" id="next-seed"></button></div>
+<div class="sim-view"><svg id="sim-plot" viewBox="0 0 620 200" role="img" aria-label="Simulated Poisson atoms and their subset sums"></svg><div id="sim-stat" class="stats"></div><p id="sim-note" class="micro" aria-live="polite"></p></div></div></section>
+<section id="review" class="section"><div class="head"><div><p class="kicker" data-en="Evidence" data-zh="证据与来源">证据与来源</p><h2 data-en="Review & formalization" data-zh="独立复核与形式化">独立复核与形式化</h2></div><a id="review-link" href="proofs/original-nine.zh.md"></a></div><div id="review-grid" class="review-grid"></div></section>
+</main><footer><div class="shell"><span data-en="Discrete Probability & Arithmetic" data-zh="离散概率与算术">离散概率与算术</span><div><span>三色堇 (@LorinAvis)</span><a href="LICENSE.md" data-en="Licenses" data-zh="许可证">许可证</a><a href="CITATION.md" data-en="Citation" data-zh="引用说明">引用说明</a><a href="CONTRIBUTIONS.md" data-en="Contributions" data-zh="贡献说明">贡献说明</a><a href="CHANGELOG.md" data-en="Versions" data-zh="版本记录">版本记录</a></div></div></footer>
+<dialog id="reader"><div class="dialog-bar"><strong id="reader-title"></strong><a id="reader-open" target="_blank" rel="noopener"></a><button id="close-reader" type="button" aria-label="Close">×</button></div><iframe id="reader-frame" title="Paper PDF"></iframe></dialog>
+</body></html>

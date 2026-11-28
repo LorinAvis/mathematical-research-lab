@@ -1,0 +1,11 @@
+const assert = require("node:assert/strict");
+const m = require("../site/simulation.js");
+const a = m.sample(2026, 1.44, 7);
+assert.deepEqual(a, m.sample(2026, 1.44, 7));
+assert(a.length > 0 && a.every((x,i) => x>0 && x<=1 && x>=2**-7 && (i===0 || a[i-1]>x)));
+assert.deepEqual(m.subsums([]),[0]);
+assert.deepEqual(m.subsums([0.75,0.5,0.125]),[0,0.125,0.5,0.625,0.75,0.875]);
+assert.deepEqual(m.intervals([0,0.25,1],0.125),[[0,0.375],[0.875,1]]);
+assert(m.sample(0,4,12).length>16);
+assert.throws(()=>m.sample(-1,1,3),RangeError);
+console.log("Poisson sample reproducibility, cutoff, truncation and interval union checked.");

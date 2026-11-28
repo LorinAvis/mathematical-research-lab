@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.03in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\Ccal}{\mathcal C}
+\DeclareMathOperator{\Leb}{Leb}
+\allowdisplaybreaks
+\newcommand{\ProjectName}{{\special{pdf:code /Span << /ActualText <FEFF4E0982725807> >> BDC}\font\projectcjk="[SourceHanSerifSC-Regular.otf]" at 12pt\projectcjk 三色堇\special{pdf:code EMC}}}
+\hypersetup{pdfauthor={三色堇 (@LorinAvis)}}
+\title{Small values and threshold frequencies for conditioned Poisson subsum sets}
+\author{\ProjectName\ (@LorinAvis)\\{\small Project initiator}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\textit{AI systems contributed to the research, proofs, independent review and writing. See the accompanying contribution statement for individual roles.}\par\medskip
+Consider the compact set of all subsums of a scale-invariant Poisson
+sequence of lengths. We study the positive-conditioned layers indexed by
+the depth of the counting walk, and the Lebesgue measure that each layer
+places in the unit window. We give a two-sided small-value expansion,
+uniform in depth, and compute the leading growth of all real inverse
+moments. The sum over depths of the window exceedance probabilities has
+logarithmic main term and constant second term. We bound its remainder
+pointwise and throughout the scale norms $L^p([v,2v],dw/w)$, including
+the absolute-mean endpoint. The exponents come from first passage under a
+Poisson change of rate. Conditional interpolation produces a strictly
+larger exponent than interpolation of the two unconditional endpoints.
+\end{abstract}
+
+\section{The model and the results}
+Write $a=\log 2$, where $\log$ is the natural logarithm. Under $P$ let a
+Poisson point process of rate one on $[0,\infty)$ have counting function
+$N_s$. A point of time $s$ has length $2^{-s}$, so physical lengths have
+intensity $dx/(ax)$ on $(0,1]$. Write $n_i=N_i-N_{i-1}$, $i\ge1$.
+Conditional on the counts, independently labelled times inside each
+unit block are independent uniform points. The count laws below preserve
+this conditional distribution. Let $\xi_j=N_j-j$. Starting from an
+integer $z\ge1$, kill $z+\xi_j$ at zero. Its Doob transform $Q_z$ has
+finite-time likelihood
+\[
+  \one_{\{\min_{0\le i\le j}(z+\xi_i)>0\}}(z+\xi_j)/z
+\]
+with respect to $P$. This is consistent since the walk is centered and
+can step down by at most one. Define $P_d$, $d=0,1,\ldots$, by following
+an ordinary prefix to $\tau_d=\inf\{j:j-N_j=d\}$ and then attaching an
+independent, time-shifted $Q_1$ suffix. Thus $P_0=Q_1$. The ordinary
+centered walk with finite positive variance oscillates almost surely, by
+the law of the iterated logarithm, so $\tau_d<\infty$.
+
+For an environment $\omega$, with points at $s_i$, put
+\[
+ K(\omega)=\Big\{\sum_i e_i2^{-s_i}: e_i\in\{0,1\}\Big\},\quad
+ T=\Leb K,\qquad V=\Leb(K\cap[0,1]).
+\]
+Let $T_d,V_d$ have these observables' law under $P_d$, and let
+$Y_d=2^dV_d$. Every span $\sum_i2^{-s_i}$ is finite and has all positive
+moments, uniformly in $d$. Indeed the next count under $Q_z$ has the
+law of $\Pois(1)+\mathrm{Bernoulli}(1/z)$ with independent summands,
+by size biasing. Independent $1+\Pois(1)$ counts thus dominate the
+sequence block by block. The weighted sum with weights $2^{1-i}$
+has finite exponential moments. The image of the compact product
+$\{0,1\}^{\mathbb N}$ is compact. Finite subsum sets converge in
+Hausdorff distance, with error bounded by the remaining span, and
+decreasing neighborhood approximations make $T,V$ measurable.
+
+In an independent \emph{ordinary} environment, toss a fair independent
+coin for each point. Let $g$ be the probability, conditional on this
+environment, that the chosen sum is at most one. A reverse construction
+in Section~\ref{sec:phase} gives $X_d\downarrow X>0$ with
+$X_d\stackrel{\rm law}=2^d T_d$. Set $W=Xg$, $X$ independent of the
+whole environment used for $g$. The law of the lengths specifies a true
+window measure, with multiple representations counted only once.
+
+\begin{theorem}[Inverse moments and small values]\label{th:small}
+For $D$ ranging over $\{Y_d:d\ge0\}\cup\{W,g\}$, uniformly as real
+$q\to\infty$,
+\[
+ \log\E D^{-q}=q2^q+O(2^q\log q).
+\]
+Uniformly over the same family, as $t\to\infty$,
+\[
+ -\log\PP(D\le e^{-t})
+ =\frac{t}{a}\left(\log t-\log\log t-1+
+    O\!\left(\frac{\log\log t}{\log t}\right)\right).
+\]
+The formula holds with a strict inequality as well.
+\end{theorem}
+
+Our frequency counts layers by their exceedance probabilities. Define
+\[
+ H(v)=\sum_{d\ge0}\PP(Y_d>2^dv),\qquad
+ c=\tfrac12+\E\log_2 W,\qquad R(v)=H(v)-\log_2(1/v)-c.
+\]
+The expectation exists by Theorem~\ref{th:small} and the positive
+moments. The series is finite for $v>0$ since $\E Y_d\le\E X_0$.
+For $1/2\le r\le1$ let $\theta_r$ be the positive solution of
+\[
+   2\theta_r+e^{-\theta_r}-1=ra,\qquad z(r)=\theta_r/a .
+\]
+The left-hand side increases strictly from zero. Write
+$\gamma=z(1)$, $\alpha=z(1/2)$ and
+$\xi_p=z((1+1/p)/2)$ for $1\le p\le\infty$.
+
+\begin{theorem}[Threshold frequencies]\label{th:freq}
+For $0<v<1$ one has $|R(v)|\ll v^\alpha$. For $1\le p<\infty$
+and $0<v\le1/2$ one has
+\[
+ \left(\int_v^{2v}|R(w)|^p\,\frac{dw}{w}\right)^{1/p}
+       \ll_p v^{\xi_p}.
+\]
+At $p=1$ one can place the absolute value on each individual depth's
+tail difference before summing, with the same exponent $\gamma$.
+\end{theorem}
+
+Here $\alpha\simeq0.439394$, $\xi_2\simeq0.630339$ and
+$\gamma\simeq0.809866$. Differentiation gives
+$z'(r)=(2-e^{-\theta_r})^{-1}$ and $z''(r)<0$. Thus each interior
+exponent exceeds $(1-1/p)\alpha+\gamma/p$. The proof gives upper
+bounds on the remainder. Matching lower bounds and the best constants
+are open.
+
+\paragraph{Related work.}
+Peres, Simon and Solomyak \cite[Proposition 1.2(c)]{PSS} prove zero
+Lebesgue measure of the ordinary Poisson subsum set at physical
+intensity parameter $1/\log 2$. Our positive-conditioned laws give
+finite minimum depth to the counting walk, an event of ordinary
+probability zero. The entrance kernel itself has an exact predecessor.
+For an integer $m\ge0$, the measure $\nu_m$ of Green and Sawhney
+\cite[Definition 16.1, Lemmas 16.2--16.3 and (16.2)]{GS} equals
+$\sqrt{2/\pi}\,M_{m+1}$ in the notation of Section~\ref{sec:phase}.
+At the $j$th arrival $s_j$, survival means $s_i<i+m$ for $i\le j$,
+up to null boundary ties. The cylinder density of $M_{m+1}$ on this
+region is $(m+1+j-s_j)e^{-s_j}$; theirs multiplies it by $\sqrt{2/\pi}$.
+Consequently restriction to depth $D=m$ gives $\sqrt{2/\pi}\,P_m$.
+Their principal observable in Theorem 1.1 is a lattice membership probability,
+with a periodic leading coefficient. Lebesgue measure in a fixed real
+window and its distribution across the layers are different observables.
+The compensating entrance measure below is related to the class
+$(\Sigma)$ construction of Najnudel and Nikeghbali
+\cite[Theorem 2.4 and Proposition 2.9]{NN}. The ordered occupation
+estimate used for moments is a discrete instance of Kac's method
+\cite{FP}. Conditional threshold smoothing has a classical antecedent
+in Avikainen's estimate for indicator functions
+\cite[Theorem 3.4]{Av}. The conditioning at a balanced first passage,
+and the small values of the random \emph{conditional} fair-window
+probability, are essential to the rates here.
+
+\input{moments}
+\input{phase}
+\input{coupling}
+\input{bands}
+\input{constant-status}
+\appendix
+\input{numeric-8400}
+\input{numeric-inputs}
+\begin{thebibliography}{9}
+\bibitem{Av} R. Avikainen, On irregular functionals of SDEs and the
+Euler scheme, \emph{Finance Stoch.} \textbf{13} (2009), 381--401.
+\href{https://arxiv.org/abs/0712.3635}{Preprint, Theorem 3.4}.
+\bibitem{FP} P. J. Fitzsimmons and J. Pitman, Kac's moment formula and
+the Feynman--Kac formula for additive functionals of a Markov process,
+\emph{Stochastic Process. Appl.} \textbf{79} (1999), 117--134.
+\href{https://mathweb.ucsd.edu/~pfitz/downloads/kac/kac.html}{Authors' version}.
+\bibitem{GS} B. Green and M. Sawhney, The proportion of permutations
+fixing a $k$-set, preprint, 2026.
+\href{https://arxiv.org/abs/2604.28116}{arXiv:2604.28116}.
+\bibitem{NN} J. Najnudel and A. Nikeghbali, On some universal sigma
+finite measures and some extensions of Doob's optional stopping theorem,
+preprint, 2009.
+\href{https://arxiv.org/abs/0906.1782}{arXiv:0906.1782}.
+\bibitem{PSS} Y. Peres, K. Simon and B. Solomyak,
+Absolute continuity for random iterated function systems with overlaps,
+\emph{J. London Math. Soc.} (2) \textbf{74} (2006), 739--756.
+\href{https://arxiv.org/abs/math/0502200}{arXiv:math/0502200}.
+\end{thebibliography}
+\end{document}

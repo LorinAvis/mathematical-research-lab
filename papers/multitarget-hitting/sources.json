@@ -1,0 +1,66 @@
+{
+  "schema": 1,
+  "paper": "multitarget-hitting",
+  "historic_locator": "Paths are relative to the outer baseline and increment collection ZIP. Each SHA-256 is of the uncompressed member bytes or, for an archive digest, of the entire inner ZIP.",
+  "historical_archives": [
+    {
+      "archive": "research_archive/baselines/001-046/originals/formal_lab-第三十五阶段.zip",
+      "sha256": "fb4b8356d34d992e4b9bdfc90f7faae5ed756403105585754b401dad8d6ab147",
+      "members": [
+        {
+          "path": "formal_lab/stage35/hit-critical-target-v1.md",
+          "sha256": "576ffc071ec66f151d811377629339c799719684f3003d12940102c972b748cc"
+        },
+        {
+          "path": "formal_lab/stage35/hit-critical.md",
+          "sha256": "cbb411dea4d6751d86d23be303f75f111a1fc9bb81c7a45f475222f1b5c19d37"
+        },
+        {
+          "path": "formal_lab/stage35/hit-multiple-target-v1.md",
+          "sha256": "63affcf6669623a146a846d3c6229e4030ff2633557399f6ce34e558f0de534d"
+        },
+        {
+          "path": "formal_lab/stage35/hit-multiple.md",
+          "sha256": "8216dcae679f49e005a6030519b84e28b6dfd03742e2d3077a1866452f82f12f"
+        }
+      ]
+    },
+    {
+      "archive": "research_archive/baselines/001-046/originals/formal_lab-第三十六阶段.zip",
+      "sha256": "9ca862cf4301c5e5985d258e273c9d0684b24f9dd76d5d729abb883a7a3a717f",
+      "members": [
+        {
+          "path": "formal_lab/stage36/order-target-v1.md",
+          "sha256": "62b09e26062c73497099a298383db5f54a2c6f506d9f274aa812891e465a73ac"
+        },
+        {
+          "path": "formal_lab/stage36/order.md",
+          "sha256": "a1c25e4513dc252461ff4e2c47e52a70de17c6f6aaf4be1db5854e87dc5ca817"
+        },
+        {
+          "path": "formal_lab/stage36/coefficient-target-v1.md",
+          "sha256": "2cb8bd7cade913cb65e79364ca10e1d41bb219d55de30efb9872f6757ac32075"
+        },
+        {
+          "path": "formal_lab/stage36/coefficient.md",
+          "sha256": "9bf13ab2daac4fe4daadd0827c353e1f18a5f69d2340669cbcbc3df172295a93"
+        }
+      ]
+    }
+  ],
+  "python_check": "check_coupling.py",
+  "verification_files": [
+    {
+      "path": "check_coupling.py",
+      "sha256": "cc793c6008036137f491d7d153c8f8e6e8cf9738d334f520bc905a7a6b9f6756"
+    },
+    {
+      "path": "lean/SubsumIntersection.lean",
+      "sha256": "eb585f7ee195a67d4eea0624646578db4a4c0b603d2f475fd30ddbf54f96784b"
+    },
+    {
+      "path": "lean/receipt.json",
+      "sha256": "9b2d89e57064117273a9e520f3d3bc3031f74dc971bb232a22860b2367d4c7d8"
+    }
+  ]
+}

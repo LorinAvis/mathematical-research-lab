@@ -1,0 +1,200 @@
+{
+  "format_version": 1,
+  "gate_example": {
+    "contents": [
+      51,
+      55
+    ],
+    "slopes": [
+      2,
+      4
+    ],
+    "intercepts": [
+      1,
+      1
+    ],
+    "prime_bound": 31,
+    "split": 13,
+    "intervals": [
+      {
+        "interval": [
+          29,
+          449
+        ],
+        "size": 421,
+        "accepted": 57,
+        "partial_means": {
+          "13": "13/421",
+          "19": "11/421",
+          "31": "13/421"
+        },
+        "mixed": "3066/177241",
+        "remainder": "2407/177241"
+      },
+      {
+        "interval": [
+          738,
+          798
+        ],
+        "size": 61,
+        "accepted": 10,
+        "partial_means": {
+          "13": "0",
+          "19": "-4/61",
+          "31": "-4/61"
+        },
+        "mixed": "-14/3721",
+        "remainder": "-230/3721",
+        "accepted_samples": [
+          {
+            "t": 738,
+            "local_sign": -1,
+            "full_sign": -1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 744,
+            "local_sign": -1,
+            "full_sign": -1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 750,
+            "local_sign": 1,
+            "full_sign": -1,
+            "upper_primitive_exponents": [
+              [
+                19,
+                [
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          {
+            "t": 765,
+            "local_sign": 1,
+            "full_sign": 1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 768,
+            "local_sign": -1,
+            "full_sign": 1,
+            "upper_primitive_exponents": [
+              [
+                29,
+                [
+                  1,
+                  0
+                ]
+              ]
+            ]
+          },
+          {
+            "t": 774,
+            "local_sign": 1,
+            "full_sign": -1,
+            "upper_primitive_exponents": [
+              [
+                19,
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          },
+          {
+            "t": 780,
+            "local_sign": -1,
+            "full_sign": -1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 783,
+            "local_sign": -1,
+            "full_sign": -1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 795,
+            "local_sign": 1,
+            "full_sign": 1,
+            "upper_primitive_exponents": []
+          },
+          {
+            "t": 798,
+            "local_sign": 1,
+            "full_sign": -1,
+            "upper_primitive_exponents": [
+              [
+                31,
+                [
+                  0,
+                  1
+                ]
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "boundary_check": [
+    {
+      "primes": [
+        17,
+        19,
+        23
+      ],
+      "boundary_size": 418,
+      "first_moment_sum": 130,
+      "second_moment_sum": 156
+    },
+    {
+      "primes": [
+        29,
+        31
+      ],
+      "boundary_size": 418,
+      "first_moment_sum": 55,
+      "second_moment_sum": 59
+    }
+  ],
+  "full_valuation_example": {
+    "forms": [
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "interval": [
+      1,
+      120
+    ],
+    "primes": [
+      2,
+      3,
+      5,
+      7,
+      11
+    ],
+    "observed_atoms": 113,
+    "total_variation": "78758459359/95871930000"
+  },
+  "product_projections": {
+    "product_valuation_tv": "1227624995911/2353220100000",
+    "product_divisibility_tv": "19/462"
+  },
+  "first_form_only_tv": "13025207/67234860"
+}

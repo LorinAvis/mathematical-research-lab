@@ -1,0 +1,260 @@
+[
+  {
+    "id": "R55-SMALL",
+    "en": "Two-sided small-value asymptotics, uniformly in depth",
+    "title": "逐深度一致的小值概率双边渐近",
+    "stage": 55,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S55-ENERGY",
+      "S55-WINDOW-MOMENT"
+    ],
+    "source": "incoming55/moment/growth.md",
+    "container": "review-attachments",
+    "sha256": "00c073b099eb5031c5d4dff699c02ab29b77fac1b73b72696a0b6132dfeab528"
+  },
+  {
+    "id": "R56-LP",
+    "en": "Nonlinear exponents for all finite scale norms",
+    "title": "有限阶尺度范数的非线性指数",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S56-COND-TAIL",
+      "S56-INV-COUPLE",
+      "S56-EXT55-ENDPOINT"
+    ],
+    "source": "scale/report.md",
+    "container": "review-attachments",
+    "sha256": "547a4ee054ee26059674de706c49a284ba749e0673ced15d1cb587f936f30eba"
+  },
+  {
+    "id": "R56-8400",
+    "en": "An explicit all-threshold constant of 8400",
+    "title": "全阈值显式常数 8400",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S56-POINT",
+      "R55-3675"
+    ],
+    "source": "point/explicit.md",
+    "container": "review-attachments",
+    "sha256": "2e802eb271bc655e14e2d758b083faacce71f432fd464ac404fa08bdb3e9c6e0"
+  },
+  {
+    "id": "R56-7900",
+    "en": "Depth-count improvement to 7900",
+    "title": "保留第九层起算的常数 7900",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R56-8400",
+      "R55-3675"
+    ],
+    "source": "proofs/constant-7900.md",
+    "container": "release",
+    "sha256": "e5128098eee8357cc2de18a1f08d6e72b33e1f76ee91a1976a891f42b97c9f7e"
+  },
+  {
+    "id": "R55-4500",
+    "en": "Explicit pointwise beta budget 4500",
+    "title": "较高旧指数的显式常数 4500",
+    "stage": 55,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S55-FREQUENCY"
+    ],
+    "source": "incoming55/frequency/improvement.md",
+    "container": "review-attachments",
+    "sha256": "7324e63be48541bedc678ce4e9686550fa0df6baa4ba0e409e4c0bcfc4845836"
+  },
+  {
+    "id": "R56-PHASE-DIM",
+    "en": "A smaller exceptional-phase dimension at the pointwise exponent",
+    "title": "由有限阶范数缩小相位例外集的维数上界",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R56-LP",
+      "S56-PHASE"
+    ],
+    "source": "scale/report.md",
+    "container": "review-attachments",
+    "sha256": "547a4ee054ee26059674de706c49a284ba749e0673ced15d1cb587f936f30eba"
+  },
+  {
+    "id": "R56-PHASE-SHARP",
+    "en": "Sharp exceptional-phase dimension in a comparison family",
+    "title": "比较概率族实现例外相位的维数上界",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R56-PHASE-DIM",
+      "S56-PHASE-BARRIER"
+    ],
+    "source": "phase/sharpness.md",
+    "container": "review-attachments",
+    "sha256": "f774a01723da8daaa5860895c8b56c4d56c5bfb4b65de74a9721f999d9ee62aa"
+  },
+  {
+    "id": "R56-SPECTRAL",
+    "en": "An Abel boundary criterion and a smooth lacunary counterexample",
+    "title": "真实矩谱的 Abel 必要条件与光滑边界比较反例",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S56-SPECTRAL-BARRIER",
+      "S56-INV-COUPLE"
+    ],
+    "source": "phase/spectral.md",
+    "container": "review-attachments",
+    "sha256": "2d95f2e5f110f33c8f74ffe7cd3f19abc0765fc7ec47251698d2d8cff90fe848"
+  },
+  {
+    "id": "R56-LOCAL-PHASE",
+    "en": "Longer one-sample phase with two retained gates",
+    "title": "同一商上保留两道门槛和更长的真实相位",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "correlation",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S56-ARITH-GATE",
+      "S56-ARITH-SPLIT"
+    ],
+    "source": "arithmetic/report.md",
+    "container": "review-attachments",
+    "sha256": "e37a9711805ee164555510c3282cb44adb10813042e70e31fc36189bb7cd203d"
+  },
+  {
+    "id": "RC-WINDOW-6850",
+    "en": "Release addendum: remove fictitious shallow rows",
+    "title": "定稿补遗：扣除虚拟浅层，得到 6850",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R56-7900"
+    ],
+    "source": "proofs/publication-addenda.md",
+    "container": "release",
+    "sha256": "b31165a6d2dd394295950f52b728120062270e475b9bbba5a4b89c2f9e867af4"
+  },
+  {
+    "id": "RC-ENERGY-ERROR",
+    "en": "Explicit energy remainder for every t ≥ 1",
+    "title": "定稿补遗：每个 t ≥ 1 的显式能量误差常数",
+    "stage": 26,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-energy",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S26-TAIL"
+    ],
+    "source": "proofs/publication-addenda.md",
+    "container": "release",
+    "sha256": "b31165a6d2dd394295950f52b728120062270e475b9bbba5a4b89c2f9e867af4"
+  },
+  {
+    "id": "RC-GATE-LOWER",
+    "en": "Matching lower examples for gate changes and local smoothing",
+    "title": "定稿审稿新推导：门槛变化与双窗平滑的匹配下界",
+    "stage": 56,
+    "type": "review_supplement",
+    "status": "referee_derivation",
+    "topic": "correlation",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R56-LOCAL-PHASE",
+      "S55-LAW-SCALE"
+    ],
+    "source": "proofs/referee-arithmetic.md",
+    "container": "release",
+    "sha256": "9ecc3d9dfeaa9b81cd7dcac1c5e54d0c34a052939ccf2b6c9c6e04d40e8c0920"
+  },
+  {
+    "id": "R55-3675",
+    "en": "Logarithmic transport budget at the beta exponent",
+    "title": "对数运输预算给出旧指数常数 3675",
+    "stage": 55,
+    "type": "review_supplement",
+    "status": "paper_checked",
+    "topic": "prob-frequency",
+    "tags": [
+      "strengthening"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "R55-4500",
+      "S55-RELATIVE"
+    ],
+    "source": "formal_lab/review55/transport.md",
+    "container": "historical",
+    "sha256": "b429fb6975cde664c30fab164fd1fcb52ac92d9e3cc6045953eef8338c6c1d7b"
+  }
+]

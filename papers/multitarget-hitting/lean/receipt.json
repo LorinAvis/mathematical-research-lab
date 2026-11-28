@@ -1,0 +1,32 @@
+{
+  "lean": "4.19.0",
+  "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+  "source": "lean/SubsumIntersection.lean",
+  "source_sha256": "eb585f7ee195a67d4eea0624646578db4a4c0b603d2f475fd30ddbf54f96784b",
+  "declarations": {
+    "IndependentReview.continuous_subsum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentReview.reachable_iInter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentReview.targets_iInter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "IndependentReview.targetWindow_measure_limit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "coverage": [
+    "The positive finite right derivative is obtained analytically.",
+    "The Lean source proves continuity of the subsum map, commutation with decreasing intersections and convergence of the target-window measure."
+  ]
+}

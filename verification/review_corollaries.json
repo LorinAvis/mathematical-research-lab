@@ -1,0 +1,16 @@
+{
+  "window": {
+    "virtual_row_coefficient_lower": 8000,
+    "main": "5707.186474",
+    "remaining_fast": "325.252702",
+    "far": "792.841276",
+    "initial": "8.457838",
+    "small_thresholds": "6833.738289",
+    "large_thresholds": "6678.361784",
+    "constant": 6850
+  },
+  "energy": {
+    "error_coefficient": "2/(1-log(2))",
+    "upper": "6.517783"
+  }
+}

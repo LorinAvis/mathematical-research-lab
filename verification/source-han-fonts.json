@@ -1,0 +1,33 @@
+{
+  "license": "OFL-1.1",
+  "fonts": [
+    {
+      "file": "SourceHanSerifSC-Regular.otf",
+      "family": "Release Serif",
+      "weight": 400,
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/2.003R/OTF/SimplifiedChinese/SourceHanSerifSC-Regular.otf",
+      "sha256": "78aa7a328fd974df2d688c8a9fd74a33d8334dfa84ab24d9d11efb2ffc464117"
+    },
+    {
+      "file": "SourceHanSerifSC-Bold.otf",
+      "family": "Release Serif",
+      "weight": 700,
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/2.003R/OTF/SimplifiedChinese/SourceHanSerifSC-Bold.otf",
+      "sha256": "706b8c0de2deff6cbc0c87e2cdedfd33a78b7ffd76cebb4549012f197ba611fe"
+    },
+    {
+      "file": "SourceHanSansSC-Regular.otf",
+      "family": "Release Sans",
+      "weight": 400,
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/2.004R/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf",
+      "sha256": "84bbd4ace91d327b3ad1a581c688196278a4e41308520176f419180064e4af2b"
+    },
+    {
+      "file": "SourceHanSansSC-Bold.otf",
+      "family": "Release Sans",
+      "weight": 700,
+      "url": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/2.004R/OTF/SimplifiedChinese/SourceHanSansSC-Bold.otf",
+      "sha256": "3baae4d7da5af78133c2db849814e1c0ca962e490f681714922cc499c6aeb355"
+    }
+  ]
+}

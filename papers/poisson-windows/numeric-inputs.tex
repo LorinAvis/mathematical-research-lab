@@ -1,0 +1,226 @@
+\section{Low-order inputs to the numerical estimate}\label{app:inputs}
+The bounds used in Appendix~\ref{app:numeric} are
+\begin{gather*}
+ \E X^{-1}<3.069075,\qquad \E g^{-1}<2.437,\qquad
+ \sup_d\E Y_d^{-1}<274,\\
+ \E T_{\rm loss}\le273\,2^{-\gamma d},\qquad |R(v)|\le3675v^{\gamma/2}.
+\end{gather*}
+We include the reduction to elementary integrals and finite sums.
+Run \texttt{verify.py --full} to check these inputs, including the
+Fourier grid and the signed-count enumeration.
+
+\paragraph{Whole-line inverse moment.}
+Let $H_d$ denote the expected $L^2$ energy of the conditional fair
+law under $P_d$. Use an independent pair of coin labellings on one
+environment, and \(D_y\) for their difference on a suffix of depth
+$y$. Convolve their difference at zero with a centered Gaussian of
+variance tending to zero. The conditional Fourier transforms are
+squared absolute values and the Gaussian multipliers increase to one.
+Consequently an upper bound on the limiting expected zero density gives
+the same upper bound on the expected $L^2$ energy, by Plancherel and
+monotone convergence. Equivalently the fair laws have densities a.s.
+under a finite bound. Cauchy--Schwarz gives $(2^dT_d)^{-1}\le
+2^{-d}\int f_d^2$.
+
+In one block a signed disagreeing point has density
+$\one_{\{1/2<|x|<1\}}/(2a|x|)$, squared norm $s=1/(2a^2)$,
+and characteristic function
+$\phi(t)=1-[\operatorname{Cin}(t)-\operatorname{Cin}(t/2)]/a$,
+where $\operatorname{Cin}(t)=\int_0^t(1-\cos x)\,dx/x$.
+The future fair-difference characteristic function is bounded in
+absolute value by the ordinary kernel $e^{-\operatorname{Cin}(t)/(2a)}$:
+generate the actual future by adding points to an ordinary sequence,
+and observe that each point contributes $(1+\cos(tx))/2\in[0,1]$
+before averaging. If the number of disagreements is $j=2,3$ or
+$\ge4$, Fourier inversion therefore bounds the zero density by
+\[
+ c_j\le s-\frac1\pi\int_0^{40}\phi(t)^2
+       [1-|\phi(t)|^{j-2}e^{-\operatorname{Cin}(t/2)/(2a)}]\,dt ,
+\]
+using $j=4$ throughout the last case and
+$\pi^{-1}\int_0^\infty|\phi|^2=s$. In this display $c_j$ denotes
+the actual cost; use the respective upper bounds $.658718,.520148,
+.439029$ below. On cells of width $1/64$, monotonicity of
+$\operatorname{Cin}$ and its alternating series through the 93rd/94th
+terms enclose each interval. The absolute terms decrease from there
+for $t\le40$. Only a lower bound on the saving integral is needed.
+
+For one disagreement the zero-density cost is at most $1/a$ times
+the probability that the future difference in its own units has
+absolute value at least one. A Gaussian smoothing first, followed by
+dominated convergence, includes equality at the boundary. Under $Q_y$
+this probability is at most $P_*+Q_*/y$, with
+$(P_*,Q_*)=(.138232,.214992)$. Here is the finite computation.
+For the first seven ordinary blocks prefix difference $D'$ let
+$A_*=\{|D'|\ge15/16\}$. Relative to ordinary counts the prefix
+likelihood under $Q_y$ is at most $1+(N_7-7)_+/y$.
+The seven-block tail costs at most $16^2/(2a4^7)$ by Chebyshev:
+ordinary plus at most one independent-location point per block gives
+fair-difference variance $\le1/(2a)$ in suffix units, uniformly in
+the initial state. Evaluate upper bounds on $\PP(A_*)$ and
+$\E[(N_7-7)_+\one_{A_*}]$ by subtracting certified safe cases from
+1 and $7\PP(\Pois(7)=7)$, respectively. The positive, negative and
+neutral counts have independent rates $1/4,1/4,1/2$. Conditional on
+each sign's count $k\le13$, each labelled time has $7\cdot128$
+equiprobable log subintervals. Round upper lengths upwards to $1/1024$.
+Coefficients of the $k$-th power of the cell-size polynomial enumerate
+the rounded sums. For two rounded totals $i,j$, measured in grid units,
+and sign counts $k,l$, keep only cells with
+$|i-j|/1024+\max(k,l)(a/128+1/1024)<15/16$. Discard both sign
+totals $\ge6$ and neutral counts $>34$ when counting safe configurations.
+All these restrictions only reduce the safe mass. This is the
+integer calculation in \texttt{collision.py}.
+
+Put $u=e^{-1/2}$. For a present height $y$, count $J\sim\Pois(1)$
+under the ordinary law and use
+$\E[(y+J-1)\binom Jj2^{-J}]
+=u(y+j-\tfrac12)/(2^j j!)$ (where $\binom Jj$ is the binomial
+coefficient). Summing the disagreement alternatives after inserting
+the Doob likelihood gives the upper affine numerator $A_0y+A_1$,
+with
+\begin{align*}
+ A_0&=c_4(1-3u/2)+u(c_2-c_4)/8+u(c_3-c_4)/48+P_*u/(2a),\\
+ A_1&=c_4u/4+3u(c_2-c_4)/16+5u(c_3-c_4)/96+
+                       (P_*+2Q_*)u/(4a).
+\end{align*}
+Here the prefix full-matching weight combines with physical scaling as
+$2^{j-N_j}$. In the ordinary walk killed at 0 from $n$,
+\[
+ F_n(t)=\E_n\sum_{j<\tau}t^{n+\xi_j}
+       =(1-t^n)/(e^{t-1}/t-1),\quad 0<t<1,
+\]
+by the bounded stopping argument of Lemma~\ref{lem:rank}.
+Combining the Doob and matching weights from initial height one and
+summing the two affine terms uses $2F_1(1/2)$ and $F_1'(1/2)$.
+It gives $H_0\le A_0(1-u)/(2u-1)^2+A_1/(2u-1)\le2.0458770671$.
+Termwise differentiation is allowed in a neighborhood of $1/2$ by
+domination using $F_1(t)$ with slightly larger $t<1$. A uniform
+per-block Gaussian bound $1/a$ against the finite occupation sum
+justifies passing the smoothing limit through the first-disagreement
+sum.
+
+For the ordinary prefix from $n$ let $b$ solve $4b=e^{b-1}$ in $(0,1)$.
+The first-descent generating function follows by conditioning on the
+initial ordinary count and decomposing the remaining descent, so
+$\E4^{-\tau_n}=b^n$. Fair labels give
+$\E D_y^2=[1+(1-b)b^y]/(4a)$: the ordinary variance is $1/(4a)$;
+an added $Q_1$ point at block $i$ has expected occurrence
+$\E_{Q_1}(1/z_{i-1})=P(\tau_1>i-1)$. Sum the resulting square
+lengths with weights $4^{1-i}$, then scale the additional variance
+by $\E4^{-\tau_y}$. In a block with exactly one disagreement, the
+matching count $J'\sim\Pois(1/2)$ is independent and the next depth
+is $y+J'$. With Chebyshev for the single disagreement and the Fourier
+constants for multiple disagreements the block cost is
+$B_0+B_1 b^y$, where
+\begin{align*}
+ B_0&=u/(8a^2)+uc_2/8+uc_3/48+c_4(1-79u/48),\\
+ B_1&=u(1-b)e^{(b-1)/2}/(8a^2).
+\end{align*}
+Summing full-matching factors until the ordinary descent, then paying
+the conditioned base energy, gives
+$2^{-n}H_n\le H_0+B_0F_n(1/2)+B_1F_n(b/2)$.
+Let $n\to\infty$ in the inverse bound. The resulting upper bound for
+$\E X^{-1}$ is $3.06907449494$. Both geometric terms are kept until
+this limit.
+
+\paragraph{The outer inverse and the true window.}
+For a physical intensity parameter $\theta=1/a$ the ordinary span
+$S$ has cumulants $\theta/j$. Put $p_x=e^{-\gamma_E x}/\Gamma(1+x)$.
+For the Poisson span at parameter $x$ its distribution on $[0,1]$
+has CDF $p_x s^x$: absence of points in $(s,1]$ yields the power by
+scaling, and its coefficient follows by matching the large-$t$
+Laplace transform
+$\exp[-x\int_0^t(1-e^{-y})\,dy/y]\sim e^{-\gamma_E x}t^{-x}$.
+The contribution of $(1,\infty)$ is exponentially small. In particular
+$p=\PP(S\le1)=p_\theta$, $m=\E g=p_{\theta/2}$ by thinning.
+For the deletion count $D_2$ of \emph{actual} points the marginal law
+in Appendix~\ref{app:numeric} gives
+$\E2^{D_2}=p+e^{-1}\E[(1+S)^\theta\one_{S>1}]$.
+Complementary fair sums are independent after averaging, by Poisson
+splitting. Given the environment, the probability both lie in the
+window is $(2g-1)_+$ (for $S\le2$ their union is certain, for
+$S>2$ their intersection is empty). Thus $\E(2g-1)_+=m^2$.
+For $S\le2$ use $1/g\le3-2g$ on $1/2\le g\le1$, and otherwise
+use $g^{-1}\le2^{1+D_2}$, to get
+$\E g^{-1}\le2\E2^{D_2}-m^2$.
+The Hermite polynomial of degree four matching $(1+s)^\theta$ at
+$s=0$ and doubly at $1,3$ majorizes it: its error has sign of
+the negative fifth derivative times $s(s-1)^2(s-3)^2$.
+Its expected value from the four cumulants is below $3.764538$.
+On $S\le1$ use
+$(1-z)^\theta\ge1-\theta z+\theta(\theta-1)z^2/2$ for
+$z=(1-S)/2$. The conditional law has CDF $s^\theta$.
+Consequently
+\[
+ \E2^{D_2}\le 3.764538/e+
+ p\left(\frac{\theta}{2(1+\theta)}
+    -\frac{\theta(\theta-1)}{4(1+\theta)(2+\theta)}\right).
+\]
+The convergent product
+$p_x=\prod_{n\ge1}(1+x/n)e^{-x/n}$ yields
+$p<.34030$, $m>.72238$. This proves $\E g^{-1}<2.437$ and
+$\E W^{-1}<7.5$. In Lemma~\ref{lem:prefix} for $q=1$ replace the
+crude $I'_1$ by $I=3.069075$. Retain three initial blocks, mark
+block 4 if $n_4>2$ and block $i\ge5$ if $n_i>i$.
+After the last mark the remaining upper span is at most one.
+The proof of \eqref{eq:caps} gives $\sup_d\E Y_d^{-1}\le2I B_*$,
+where $B_*=e^3+e^4\PP(\Pois(2)>2)+\sum_{j\ge5}e^j\PP(\Pois(2)>j)$.
+The infinite tail is the full geometric identity
+$(\exp(2(e-1))-1)/(e-1)$ minus its first five terms; $2IB_*<274$.
+This also gives $\Delta_d(t)\le274t$.
+
+\paragraph{First-order relative loss.}
+Let $\kappa=e^{-\theta_1}$ and let $r_1$ solve $2r_1=e^{r_1-1}$.
+As in the variance computation, $\E2^{-\tau_\ell}=r_1^\ell$,
+and mean summation of ordinary and added points gives
+$\E\mathcal S_\ell=[1+(1-r_1)r_1^\ell]/a$. Hence
+$\E X_\ell\le2.553$ and $\E\mathcal S_\ell<1.446179$ when
+$\ell\ge4$. At this tilt the deletion and strip estimates above give
+$\|G_h\|_2<4.77$, $\|K_h\|_2<12.34$ (use
+$\E G_h^2\le4\E(1+\mathcal S_\kappa)^{3\kappa/a}$).
+For the overlap dominate $G_h$ by $\sum_{i=3}^h2^{N_i}\one_{A_i}$,
+where $A_3$ is certain and $A_i$ are the marked blocks just defined.
+This applies for $d\ge9$, hence $h\ge5$. Write $p_i(x)$ for
+the probability of $A_i$ with $\Pois(x)$ counts. The positive sums
+\begin{align*}
+ B_*'&=\sum_{i\ge3}e^{\kappa i}p_i(2\kappa)<6.64,\\
+ J&=\sum_{i\ge3}e^i p_i(2)\sum_{j<i}(2/e)^j<115.1,\qquad
+ J'=\sum_{i\ge4}e^ip_i(2)(2/e)^{i-1}<8.5
+\end{align*}
+are bounded by the factorial tail. For $j<i$, multiplying the
+mark by $M_j$ tilts blocks $j+1,\ldots,i$ to rate two. The mean of
+$F(n_{j+1})$ is $1-e^{-1}$ unless $j+1=i\ge4$, where we use one.
+This gives $(1-e^{-1})J+e^{-1}J'<76$. For $j\ge i$, the mean
+$1-u$ factors out conditional on the past; summing the drift of
+$M_{j\wedge h}$ gives the terminal multiplier $(1-u)/(2u-1)$
+times $M_h$. This stopped process is bounded by $2^d$ as
+$M_j=2^{S_j-j}$; for $h>0$ the terminal overshoot is at most
+one and $h\ge1$. Under \eqref{eq:tilt} $2^{-d}M_h$ then costs
+at most $2\kappa\,2^{-\gamma d}$. The four normalized contributions
+(edge including the ordinary continuation, early overlap, late overlap,
+inner loss) are bounded respectively by
+\[
+ (\bar S+1/(2a))4.77\cdot12.34,\quad
+ (\bar X/a)\,76(2\kappa)^{-9},\quad
+ (\bar X/a)\,(1-u)2\kappa B_*'/(2u-1),\quad
+ 2c_0\bar X(2\kappa).
+\]
+Their sum is below $273$. For $d\le8$, $T_{\rm loss}\le2$ suffices.
+
+\paragraph{The low-frequency transition.}
+Unconditionally the two one-sided strip arguments of
+\eqref{eq:cstrip} give $\Delta_d(t)\le31.5\,2^{-\beta d}$ and
+$\Delta_d(t)\le299.3\sqrt t\,2^{-\beta d}$.
+For the latter, use the unconditional physical density bound
+$M=2\E W^{-1}<15$ and $\Delta_d(t)/t\le274$:
+integrating $y/(t+y)$ over the crossed mass gives
+\[
+ \E T_{\rm loss}\ge\frac{\Delta_d(t)^2}{t}
+ \int_0^1\frac{u\,du}{15+274u}>\frac{\Delta_d(t)^2}{328t}.
+\]
+Here $273\cdot328<299.3^2$. At $t=2^d v$, sum the lesser of
+these two actual bounds. The same equal-endpoint convexity calculation
+as in Appendix~\ref{app:numeric} gives a coefficient
+$(299.3)^{2\beta}(31.5)^{1-2\beta}[(2^{1/2-\beta}-1)^{-1}
++(1-2^{-\beta})^{-1}]<195.1\cdot18.78$. Add $7.5v$ to
+obtain $|R(v)|\le3675v^\beta$ for $0<v<1$.

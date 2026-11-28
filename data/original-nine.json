@@ -1,0 +1,206 @@
+[
+  {
+    "id": "S24-EDGE-CURVE-EQ",
+    "statement": "下极限至少是 p_*·P(Z≥w/(√2 log 2))。与对应上界合并得到极限等号。",
+    "direct_dependencies": [
+      "S24-EDGE-CURVE",
+      "S24-EDGE-CRITICAL",
+      "S24-EULER"
+    ],
+    "source": "stage24/profile.md",
+    "source_sha256": "5e1756a02fe5e2f59cc0ba94e36861aa6d77b0fab1d3418eb31f706be54eda22",
+    "monograph": "monographs/probability-hitting.md",
+    "monograph_line": 906,
+    "proof": [
+      "stage24/profile.md"
+    ],
+    "proof_lines": [
+      1,
+      40
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第二十四阶段.zip",
+    "first_archive_sha256": "455d93cb95397ca7c371fda44165f134c2a9e683d8f232e1ce77683fec91bb41",
+    "historical_member": "formal_lab/stage24/profile.md"
+  },
+  {
+    "id": "S26-TAIL",
+    "statement": "t Pr(H>t) 趋于 k₀=e^-γ/[π(1−log2)]；截断随机能量 E min(H,T) 的对数首项以及临界分数阶矩留数均为 k₀。",
+    "direct_dependencies": [
+      "S26-LOW",
+      "S26-MOMENT"
+    ],
+    "source": "stage26/tail.md",
+    "source_sha256": "3772bd4a1340cb9310f4e1d6ba4433fa26306de72b38e04c66c94f47cff111ab",
+    "monograph": "monographs/probability-energy.md",
+    "monograph_line": 114,
+    "proof": [
+      "stage26/tail.md"
+    ],
+    "proof_lines": [
+      1,
+      34
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第二十六阶段.zip",
+    "first_archive_sha256": "d723afb28367676237456f7330cd934a48f22df7f57a9144e35163108f8434d7",
+    "historical_member": "formal_lab/stage26/tail.md"
+  },
+  {
+    "id": "S35-DIMENSION",
+    "statement": "几乎每个形状在自身几乎所有点精确维数为自然对数 log 2，两个维数阈值相同。",
+    "direct_dependencies": [
+      "S35-REVERSE",
+      "S34-SHAPE",
+      "S34-SUPPORT",
+      "S34-DIMENSION",
+      "S34-DIM-LAW"
+    ],
+    "source": "stage35/dimension.md",
+    "source_sha256": "e5efd8b93a0285e2dcce9b167d2ebd78f238a5d158ad422126d85ef17ea71ca4",
+    "monograph": "monographs/probability-spectrum.md",
+    "monograph_line": 699,
+    "proof": [
+      "stage35/dimension.md"
+    ],
+    "proof_lines": [
+      1,
+      37
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第三十五阶段.zip",
+    "first_archive_sha256": "fb4b8356d34d992e4b9bdfc90f7faae5ed756403105585754b401dad8d6ab147",
+    "historical_member": "formal_lab/stage35/dimension.md"
+  },
+  {
+    "id": "S35-HIT-CRITICAL",
+    "statement": "临界及以下 p=0；临界右邻域有 c(λ−λc)≤p(λ)≤C(λ−λc)，故双侧不可微。",
+    "direct_dependencies": [
+      "S35-RESPONSE",
+      "S34-DRIFT"
+    ],
+    "source": "stage35/hit-critical.md",
+    "source_sha256": "cbb411dea4d6751d86d23be303f75f111a1fc9bb81c7a45f475222f1b5c19d37",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 34,
+    "proof": [
+      "stage35/hit-critical.md"
+    ],
+    "proof_lines": [
+      1,
+      47
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第三十五阶段.zip",
+    "first_archive_sha256": "fb4b8356d34d992e4b9bdfc90f7faae5ed756403105585754b401dad8d6ab147",
+    "historical_member": "formal_lab/stage35/hit-critical.md"
+  },
+  {
+    "id": "S36-COEFFICIENT",
+    "statement": "真实同时命中率在 λc 处有有限正右导数 C(y)，含截断误差 O(exp(−B)) 的条件长度期望公式。",
+    "direct_dependencies": [
+      "S36-ORDER",
+      "S35-HIT-CRITICAL",
+      "S35-HIT-MULTIPLE"
+    ],
+    "source": "stage36/coefficient.md",
+    "source_sha256": "9bf13ab2daac4fe4daadd0827c353e1f18a5f69d2340669cbcbc3df172295a93",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 175,
+    "proof": [
+      "stage36/coefficient.md"
+    ],
+    "proof_lines": [
+      1,
+      39
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第三十六阶段.zip",
+    "first_archive_sha256": "9ca862cf4301c5e5985d258e273c9d0684b24f9dd76d5d729abb883a7a3a717f",
+    "historical_member": "formal_lab/stage36/coefficient.md"
+  },
+  {
+    "id": "S41-CLUSTER",
+    "statement": "Q₁ 下单位窗可达比例具有 [0,1] 全支持；在一条典型点列上，预定半径的可达比例集合的聚点恰为 [0,1]。对与零分离的固定非空开区间，从间距 y 起的访问概率为常数倍 1/y。",
+    "direct_dependencies": [
+      "S41-ENDPOINT",
+      "S41-GAPS-ZOOM"
+    ],
+    "source": "stage41/cluster.md",
+    "source_sha256": "83a97474092243a48e44358cc3ac982562a46751be5b84143e57771d94b65acf",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 1138,
+    "proof": [
+      "stage41/cluster.md"
+    ],
+    "proof_lines": [
+      1,
+      36
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第四十一阶段.zip",
+    "first_archive_sha256": "ab3f5ce03794c2a56d19dab8c04db458b6858e44ed2249b4c176064452beabe9",
+    "historical_member": "formal_lab/stage41/cluster.md"
+  },
+  {
+    "id": "S41-ENDPOINT",
+    "statement": "几乎必然，二进半径的可达比例有下极限 0、上极限 1，其平均趋零。经未来最低点重启，Q₁ 下正概率的尾事件几乎必然无限次重现。",
+    "direct_dependencies": [
+      "S41-GAPS-ZOOM",
+      "S40-BARRIER"
+    ],
+    "source": "stage41/endpoint.md",
+    "source_sha256": "509a9ca8b3357a97e3701626cdadee60e8d9c0d1e67f173aeb5a08cf661974cd",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 1065,
+    "proof": [
+      "stage41/endpoint.md"
+    ],
+    "proof_lines": [
+      1,
+      32
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第四十一阶段.zip",
+    "first_archive_sha256": "ab3f5ce03794c2a56d19dab8c04db458b6858e44ed2249b4c176064452beabe9",
+    "historical_member": "formal_lab/stage41/endpoint.md"
+  },
+  {
+    "id": "S41-FREQUENCY",
+    "statement": "第 j 个半径可达占比超过 v 的概率渐近 cᵥ/√j，前 J 个尺度的次数期望渐近 2cᵥ√J，cᵥ 正有限并独立于 b。给出收敛级数与逐路径带对数上界。",
+    "direct_dependencies": [
+      "S41-ENDPOINT",
+      "S41-GAPS-ZOOM"
+    ],
+    "source": "stage41/frequency.md",
+    "source_sha256": "f816290a7a09c40c18ca84bed6774a10f8a5ea41eaac582eefeebb2bc3c43fcc",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 1102,
+    "proof": [
+      "stage41/frequency.md"
+    ],
+    "proof_lines": [
+      1,
+      31
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第四十一阶段.zip",
+    "first_archive_sha256": "ab3f5ce03794c2a56d19dab8c04db458b6858e44ed2249b4c176064452beabe9",
+    "historical_member": "formal_lab/stage41/frequency.md"
+  },
+  {
+    "id": "S42-RENEWAL",
+    "statement": "固定任意 B>0、0<v<1，真实条件子和集在指定二进网点的超阈次数 H_J(v) 几乎必然等于 J^(1/2+o(1))，且除以 √J 后依分布趋于 2H_v|G|。有限多个预给阈值共享同一个标准正态绝对值因子，各对次数比几乎必然趋于其 H 常数之比。",
+    "direct_dependencies": [
+      "S41-ENDPOINT",
+      "S41-FREQUENCY",
+      "S41-NEXT"
+    ],
+    "source": "stage42/renewal.md",
+    "source_sha256": "89d136f357f408e636fc238be6ce8c4728a01766b068123082b701ed46ee9630",
+    "monograph": "monographs/probability.md",
+    "monograph_line": 1179,
+    "proof": [
+      "stage42/renewal.md"
+    ],
+    "proof_lines": [
+      1,
+      35
+    ],
+    "first_archive": "baselines/001-046/originals/formal_lab-第四十二阶段.zip",
+    "first_archive_sha256": "ab1e1592ad746cdc9f61ae5620f89e427fcc954555442a316b883b6dfe0bf3c5",
+    "historical_member": "formal_lab/stage42/renewal.md"
+  }
+]

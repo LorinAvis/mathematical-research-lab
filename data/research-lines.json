@@ -1,0 +1,214 @@
+[
+  {
+    "en": "Divisor windows with arithmetic weights",
+    "zh": "带算术权的除数窄窗",
+    "ids": [
+      "S24-EDGE-CURVE-EQ"
+    ],
+    "reviewed": [
+      "S24-EDGE-CURVE-EQ"
+    ],
+    "note": [
+      "Gaussian-window predecessors concern different sampling measures. Separate the arithmetic transfer lemma.",
+      "前人高斯窗使用不同抽样测度。可将真实算术转移引理单列。"
+    ]
+  },
+  {
+    "en": "Subsum energy and its second-order tail",
+    "zh": "子和能量与二阶尾项",
+    "ids": [
+      "S26-TAIL",
+      "S27-TAIL",
+      "S27-STRICT",
+      "S28-MARK",
+      "S28-TAIL",
+      "S28-COEFF"
+    ],
+    "reviewed": [
+      "S26-TAIL"
+    ],
+    "note": [
+      "Paper 4 proves the leading constant. Higher-order archival extensions have separate proof records and need independent review for publication.",
+      "第四篇证明首项。二阶系数与有理夹界有单独的历史证明，发表前需另作独立审查。"
+    ]
+  },
+  {
+    "en": "Moving targets conditioned on high energy",
+    "zh": "大能量条件下的移动目标",
+    "ids": [
+      "S28-HIT-CRITICAL",
+      "S29-WINDOW",
+      "S29-WINDOW-UNIFORM",
+      "S29-MULTI",
+      "S29-OCCUPATION",
+      "S30-CLUSTER"
+    ],
+    "reviewed": [],
+    "note": [
+      "The conditioning and moving targets differ from the fixed finite targets of paper 2. Archival follow-up.",
+      "此处有大能量条件，目标随尺度移动，与第二篇的固定目标不同。属于有待单独外审的成果线。"
+    ]
+  },
+  {
+    "en": "Correlations, thin windows and spectra",
+    "zh": "相关、薄窗与高频谱",
+    "ids": [
+      "S30-THIN-SHARP",
+      "S31-BALLOT",
+      "S32-SPECTRUM",
+      "S32-FRONT",
+      "S33-LOCALIZATION",
+      "S33-SPECTRAL-RATE",
+      "S34-SHAPE",
+      "S34-SINGULAR",
+      "S35-DIMENSION"
+    ],
+    "reviewed": [
+      "S35-DIMENSION"
+    ],
+    "note": [
+      "The exact dimension in the original nine has a separate independent review. The surrounding spectral and correlation claims have archival locators.",
+      "最初九项中的精确维数另有独立复核。周边频谱和相关命题提供历史原证定位。"
+    ]
+  },
+  {
+    "en": "Critical hitting and barrier estimates",
+    "zh": "临界命中与障碍估计",
+    "ids": [
+      "S35-HIT-CRITICAL",
+      "S36-COEFFICIENT",
+      "S37-SLOPE-LOWER",
+      "S38-BARRIER",
+      "S39-BARRIER",
+      "S40-BARRIER"
+    ],
+    "reviewed": [
+      "S35-HIT-CRITICAL",
+      "S36-COEFFICIENT"
+    ],
+    "note": [
+      "Paper 2 gives a right derivative at criticality. Later numerical bounds on its coefficient are separate results.",
+      "第二篇证明临界点右导数。随后各期得到的系数数值界另属后续成果。"
+    ]
+  },
+  {
+    "en": "Pathwise coverage and renewal counts",
+    "zh": "路径覆盖与更新计数",
+    "ids": [
+      "S41-ENDPOINT",
+      "S41-CLUSTER",
+      "S41-FREQUENCY",
+      "S42-RENEWAL",
+      "S43-PROB",
+      "S44-UPPER",
+      "S45-SPAN",
+      "S46-TAIL"
+    ],
+    "reviewed": [
+      "S41-ENDPOINT",
+      "S41-CLUSTER",
+      "S41-FREQUENCY",
+      "S42-RENEWAL"
+    ],
+    "note": [
+      "Prepare a companion to the frequency paper on conditioned paths, cluster values and the renewal clock.",
+      "条件路径、聚点与更新时钟适合写成频率论文的姊妹篇。"
+    ]
+  },
+  {
+    "en": "Random lengths, phases and small thresholds",
+    "zh": "随机窗长、相位与小阈值",
+    "ids": [
+      "S49-INTERVAL",
+      "S50-DENSITY",
+      "S50-LOGMASS",
+      "S51-LIMIT",
+      "S51-UNIFORM",
+      "S52-FACTOR",
+      "S52-RATE",
+      "S54-INVERSE",
+      "S55-FREQUENCY",
+      "S56-POINT",
+      "S56-EXT55-ENDPOINT"
+    ],
+    "reviewed": [
+      "S49-INTERVAL",
+      "S50-DENSITY",
+      "S50-LOGMASS",
+      "S51-LIMIT",
+      "S51-UNIFORM",
+      "S52-FACTOR",
+      "S52-RATE",
+      "S54-INVERSE",
+      "S55-FREQUENCY",
+      "S56-POINT",
+      "S56-EXT55-ENDPOINT"
+    ],
+    "note": [
+      "Paper 1 gives the small-value law and the finite scale norms, including the new pointwise budget.",
+      "第一篇给出小值概率、有限阶尺度范数及新的逐点常数。"
+    ]
+  },
+  {
+    "en": "Exceptional phases and spectral barriers",
+    "zh": "例外相位与谱障碍",
+    "ids": [
+      "S55-MELLIN",
+      "S56-PHASE",
+      "S56-TYPICAL",
+      "S56-PHASE-BARRIER",
+      "S56-SPECTRAL-BARRIER"
+    ],
+    "reviewed": [
+      "S56-PHASE",
+      "S56-TYPICAL",
+      "S56-PHASE-BARRIER",
+      "S56-SPECTRAL-BARRIER"
+    ],
+    "note": [
+      "Model consequences and comparison examples. A natural boundary for comparison distributions leaves continuation for the actual spectrum open.",
+      "包括模型推论和比较分布反例。真实矩谱能否跨越临界线仍开放。"
+    ]
+  },
+  {
+    "en": "Affine valuations and signed local constraints",
+    "zh": "仿射赋值与局部门槛",
+    "ids": [
+      "S54-GATED-SHELL",
+      "S55-LAW-SCALE",
+      "S55-SHORT",
+      "S55-OUTER",
+      "S56-ARITH-SPLIT",
+      "S56-ARITH-GATE"
+    ],
+    "reviewed": [
+      "S55-LAW-SCALE",
+      "S56-ARITH-SPLIT",
+      "S56-ARITH-GATE"
+    ],
+    "note": [
+      "Paper 3 distinguishes the signed local theorem from the same-quotient residual problem.",
+      "第三篇证明局部有符号定理。同商尾相位仍有剩余项。"
+    ]
+  },
+  {
+    "en": "Arithmetic reductions and their boundaries",
+    "zh": "算术相关归约及其边界",
+    "ids": [
+      "S32-ARITH",
+      "S34-ARITH",
+      "S37-ARITH",
+      "S39-CUBE",
+      "S40-SPECTRUM",
+      "S43-TRANSFER",
+      "S44-SIEVE",
+      "S45-BOX",
+      "S46-DILATE"
+    ],
+    "reviewed": [],
+    "note": [
+      "Conditional reductions in the parent programme. The index retains their hypotheses and provenance. Full cancellation is open.",
+      "母项目中的条件归约。索引保留原证位置与依赖，完整抵消仍开放。"
+    ]
+  }
+]

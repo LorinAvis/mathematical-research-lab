@@ -1,0 +1,13 @@
+# 离散概率与算术
+
+拟公开署名 **三色堇（@LorinAvis）**（项目发起人） · 仓库 `LorinAvis/mathematical-research-lab` · [许可范围](LICENSE.md) · [AI 贡献](CONTRIBUTIONS.md)
+
+本地发布候选 **v0.1.0-rc.2** 以第 56 阶段封存档案和最新独立审查为基线。打开[双语网站](index.html)可阅读四篇英文论文和中文阅读版，检索各阶段、查看直接依赖、比较历次收敛界，或运行有限泊松子和模拟。[四篇全文与源码](README.md)
+
+第一篇给出真实随机窗的小值概率双边渐近、绝对平均临界端点、逐点指数和有限阶尺度范数。ChatGPT 提交的 7900 推论已经两种求和预算验证，使用第 56 期独立审查的逐层常数。第二篇考察同一环境中的有限多目标命中。第三篇保留同一个真实商与两道计数门槛，列出尚未控制的剩余相位。第四篇计算平方能量尾的显式首项。[7900 复核](proofs/chatgpt-7900.zh.md)
+
+最初九项的详报逐一列明假设、推导缺口、补证、反例和相近文献。20 个历史候选另有发表位置建议。归档登记、外审新增定理、已知结果和开放问题均有各自的来源。完整模型的部分推导依靠纸笔证明，Lean 范围以逐条编译收据为准。[九项审查](proofs/original-nine.zh.md) · [累计成果索引](RESULTS.zh.md) · [形式化范围](verification/lean.json)
+
+定稿交叉复核另取得两项改善。随机窗误差可取 6850，能量尾误差项的系数可取小于 6.518 的显式值。两项均有证明与有理数收据。第一篇还明确标出 Green–Sawhney 的整数入口律与本文所用入口律的精确对应。[定稿补证](proofs/publication-addenda.md) · [定稿数值收据](verification/review_corollaries.json)
+
+本地复验可运行 `python -B tools/verify.py --full` 和 `node tools/test_simulation.cjs`。需要核对原件时，可将封存文件交给只读档案核对程序。发布库只保存原件定位、摘要和精选的证明源码。项目许可已按发起人授权范围登记，候选包待最终公开确认。[来源指纹](data/provenance.json) · [贡献披露](CONTRIBUTIONS.md) · [发布说明](PUBLICATION.md)

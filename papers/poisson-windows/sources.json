@@ -1,0 +1,422 @@
+{
+  "schema_version": 1,
+  "hash_algorithm": "SHA-256",
+  "member_hashes": "Raw uncompressed member bytes. A nested member is resolved inside its parent archive.",
+  "archives": [
+    {
+      "name": "formal_lab-第五十六阶段.zip",
+      "sha256": "051af5c6a05226190aa35d211dc4697bb7a10f0936f447b7057483056ab7338c",
+      "members": [
+        {
+          "member": "formal_lab/stage41/frequency.md",
+          "sha256": "f816290a7a09c40c18ca84bed6774a10f8a5ea41eaac582eefeebb2bc3c43fcc",
+          "used_for": "original depth and fair-law energy"
+        },
+        {
+          "member": "formal_lab/stage50/prob-energy.md",
+          "sha256": "c06cca820c40a2bfd9029fd02bce126f0c4a5d15ecc4e60fba642ccbbb143a13",
+          "used_for": "original depth and fair-law energy"
+        },
+        {
+          "member": "formal_lab/stage51/prob-tail.md",
+          "sha256": "758f088ad02f17ae9880bd883d2e1df75e0ff9aec0006530c06a8518256c8bb3",
+          "used_for": "original depth and fair-law energy"
+        },
+        {
+          "member": "formal_lab/stage51/limit.md",
+          "sha256": "379d4a45467b36c71c5a4722f1a1569d410de6b53377094e596b6a10947b8e19",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage51/entrance.md",
+          "sha256": "75cad2364053a154b39ca9d3ebf23206f987825612463b678169eabf0f761d42",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage51/lean-depth.md",
+          "sha256": "f1d01cffc6cb684b72c109f99678b0899e4b9c30d415f0f8e8e91180a0e4e110",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage51/lean-uniform.md",
+          "sha256": "763b5c8bb6b010979886173b6c5b52f701f0a5b03551816bfed9504875e28ae8",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage51/profile.md",
+          "sha256": "4473c3cc9f19978e951e443ac54bf2ffee2b64c76f52b6014321e1ea034323eb",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage52/factor.md",
+          "sha256": "4274d1de477e84d111c8f30763c7e57e23d989a18bd2d4201ca667d82f457d9e",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage52/rate.md",
+          "sha256": "15f064c8ee9e8b3604608b2676f5960d98644e3f8a1a0183dd7debedcd780546",
+          "used_for": "reverse construction, continuous cut, phase and reference counting"
+        },
+        {
+          "member": "formal_lab/stage52/external-log.md",
+          "sha256": "fd6431f6b1d14dc1e753fefe68a3b58dcdeea478c37228b2b1fce441284a6580",
+          "used_for": "low-order energy and outer-factor estimates"
+        },
+        {
+          "member": "formal_lab/stage52/external-050.zip",
+          "sha256": "9584f6e78758713b4aaa56625de506e46ab1af41a105fbb2d45044dadc188710",
+          "used_for": "low-order energy and outer-factor estimates",
+          "members": [
+            {
+              "member": "numerical/report.md",
+              "sha256": "17c322e90dc9e1cbf2f072ff57fac16de0a420b9fd91933f796080caa6b77638",
+              "used_for": "independent Fourier and signed-count certificate"
+            },
+            {
+              "member": "numerical/energy.py",
+              "sha256": "2642cda33b1586b7f4aa2bb2e19fc5f0e9db92e23a1da27eef505800c4a6a708",
+              "used_for": "independent Fourier and signed-count certificate"
+            },
+            {
+              "member": "numerical/energy.json",
+              "sha256": "3a5be9aa6bcfa1259d45810e379a8b1d7858f07c16aca6de11d5aa8dfce30f85",
+              "used_for": "independent Fourier and signed-count certificate"
+            }
+          ]
+        },
+        {
+          "member": "formal_lab/stage53/energy-proof.md",
+          "sha256": "b1f55dd601900c21ade01cba6290cfe6fa47045ea7ea4546903d5c60153be707",
+          "used_for": "low-order energy and outer-factor estimates"
+        },
+        {
+          "member": "formal_lab/stage53/incoming/51.zip",
+          "sha256": "3265d65546bd9114f7213a8ba3a616524868b784d40699f811b2aa81632d25a8",
+          "used_for": "low-order energy and outer-factor estimates",
+          "members": [
+            {
+              "member": "phase/report.md",
+              "sha256": "f8af51ba2d67ace229e0d47369500b426ce6a3f04d93a27f590df4de36a37b3a",
+              "used_for": "independent uniform factor"
+            }
+          ]
+        },
+        {
+          "member": "formal_lab/stage53/incoming/52.zip",
+          "sha256": "51b4c4a80bba8e7943322f8ea9b69f936ab3cc0fd6ed11916891d999c67a0934",
+          "used_for": "low-order energy and outer-factor estimates",
+          "members": [
+            {
+              "member": "factor/report.md",
+              "sha256": "309cb4146e091a2cfe10f593d4b78273815a6e07a0eb527d963eeea54d44a7b5",
+              "used_for": "Green inverse moment and factor comparison"
+            },
+            {
+              "member": "factor/constant_check.py",
+              "sha256": "ce06f64f6593edbde641f69cfbb7514424bd4df2fa881d62265a0580b30095af",
+              "used_for": "Green inverse moment and factor comparison"
+            },
+            {
+              "member": "factor/constant-check.json",
+              "sha256": "d3c00e57e6be830747177c0fdf4c76c061ace71b8796497998685a4c6ef81768",
+              "used_for": "Green inverse moment and factor comparison"
+            }
+          ]
+        },
+        {
+          "member": "formal_lab/stage55/ext-density.md",
+          "sha256": "86aa2950aa977a90cb062344a56287f4d88798060e3101cf60b9bd97780efb4f",
+          "used_for": "low-order energy and outer-factor estimates"
+        },
+        {
+          "member": "formal_lab/stage55/incoming/53.zip",
+          "sha256": "209517462b984f371dc12175c8475fa529b6b85abf662457cb09200f33948b89",
+          "used_for": "low-order energy and outer-factor estimates",
+          "members": [
+            {
+              "member": "physical/report.md",
+              "sha256": "f9515fc431ecafae67958f65f6e5c9100d162679a9a47d7466885d1512c8c9a3",
+              "used_for": "quartic outer inverse estimate and implementation"
+            },
+            {
+              "member": "physical/physical_check.py",
+              "sha256": "e2da57f5bab69fffd1035b11ed9298e02002327102d69ce7acc16db78505728a",
+              "used_for": "quartic outer inverse estimate and implementation"
+            },
+            {
+              "member": "physical/physical-check.json",
+              "sha256": "a91dac05457145abef0829c703424f72ebdc54dc2ddf94136238fdfd22e0a6a0",
+              "used_for": "quartic outer inverse estimate and implementation"
+            }
+          ]
+        },
+        {
+          "member": "formal_lab/stage54/window.md",
+          "sha256": "3f0917bfdef1054841059ab5b36792f6ad5b65a5c3aa700b7110889ff0a2420e",
+          "used_for": "preliminary first-passage window and bound on reciprocal"
+        },
+        {
+          "member": "formal_lab/stage54/stop-moment.md",
+          "sha256": "c54b7293cdace2c7d1d4fb278034c313e183646253687afccd7badc02d433925",
+          "used_for": "preliminary first-passage window and bound on reciprocal"
+        },
+        {
+          "member": "formal_lab/stage54/stop-check.py",
+          "sha256": "3d9bc47555c9af85d5f9e69f1b6810ec6b96caa4f88479ca4a5a6583691d1ac9",
+          "used_for": "preliminary first-passage window and bound on reciprocal"
+        },
+        {
+          "member": "formal_lab/stage54/stop-run.json",
+          "sha256": "68c5840f68efcd163ec4f98655eb3deb2555b60e94c65be001ec3e11636cef5b",
+          "used_for": "preliminary first-passage window and bound on reciprocal"
+        },
+        {
+          "member": "formal_lab/review54/paper.md",
+          "sha256": "2bc789f83e54f595ea0058dff057353ae3a3e044cb0322a21da9eb9cd0f9d5da",
+          "used_for": "frozen first integrated manuscript"
+        },
+        {
+          "member": "formal_lab/review54/paper.html",
+          "sha256": "27b43943b9185a3f6f2f8c481c58888cf9dc03fe6ce4982088b272b51b4b6a4c",
+          "used_for": "frozen first integrated manuscript"
+        },
+        {
+          "member": "formal_lab/stage55/moment-energy.md",
+          "sha256": "f967ee64e80bc866d5cbf9688d0e9f0dbe78eab0e907340436e16b4f391f8549",
+          "used_for": "rank estimate, finite-window moments and relative coupling"
+        },
+        {
+          "member": "formal_lab/stage55/moment-window.md",
+          "sha256": "d38479d281ad887809c4fe10fc943f23953d17979d3528d630ebbce3d88185e5",
+          "used_for": "rank estimate, finite-window moments and relative coupling"
+        },
+        {
+          "member": "formal_lab/stage55/relative.md",
+          "sha256": "0247703a1ea9d80eee696423567c896f06fe681096271a148bd3dc703f61e693",
+          "used_for": "rank estimate, finite-window moments and relative coupling"
+        },
+        {
+          "member": "formal_lab/stage55/frequency.md",
+          "sha256": "e5d993ef43a1d181d78f3e90800783981372fab758a8964ad3b0a88c2e52e2e8",
+          "used_for": "rank estimate, finite-window moments and relative coupling"
+        },
+        {
+          "member": "formal_lab/review55/model-inputs.md",
+          "sha256": "622de9fc70b4c6fb417b6533da070df6555922bef1e541a57a8a1540980b03bc",
+          "used_for": "rechecked quantitative inputs and logarithmic transport proposal"
+        },
+        {
+          "member": "formal_lab/review55/inputs-check.py",
+          "sha256": "3cc4bd72c8d2c79835583b1193c1a02531e4cec604a14d7046ec270f63665584",
+          "used_for": "rechecked quantitative inputs and logarithmic transport proposal"
+        },
+        {
+          "member": "formal_lab/review55/transport.md",
+          "sha256": "b429fb6975cde664c30fab164fd1fcb52ac92d9e3cc6045953eef8338c6c1d7b",
+          "used_for": "rechecked quantitative inputs and logarithmic transport proposal"
+        },
+        {
+          "member": "formal_lab/review55/log-check.py",
+          "sha256": "7d4b42778bb5a23b1db5ba4aafa04381a11fe70f88b286b8573b16c12f85b602",
+          "used_for": "rechecked quantitative inputs and logarithmic transport proposal"
+        },
+        {
+          "member": "formal_lab/stage56/point.md",
+          "sha256": "9b1e268fd332f081e9100c5936c40f7ad6e0c13876340a7ef8493c6080f81fb9",
+          "used_for": "pointwise exponent and received absolute-mean endpoint"
+        },
+        {
+          "member": "formal_lab/stage56/absolute.md",
+          "sha256": "9f922426aa5a5b5592804309332c3d25b197ace8f486e3117ec68b38d5c9fd61",
+          "used_for": "pointwise exponent and received absolute-mean endpoint"
+        },
+        {
+          "member": "formal_lab/stage56/mean-endpoint.md",
+          "sha256": "5773c768b610a225c824945ae4ed1579ccc6ba9bc62d234ccd3e3132ec1b6931",
+          "used_for": "pointwise exponent and received absolute-mean endpoint"
+        },
+        {
+          "member": "formal_lab/mathlib_profile/UniformPhaseBudget.lean",
+          "sha256": "4258adb18f502581c067d7264e09ca91d5ba0c73ff51243f1fb8227661c24bcf",
+          "used_for": "original formal statements on uniform factors and relative strips"
+        },
+        {
+          "member": "formal_lab/mathlib_profile/RelativeStrip.lean",
+          "sha256": "27cfa746780e70451922a9d855c29ebc69af2b92c37d9cef2a1725ef099ae0b5",
+          "used_for": "original formal statements on uniform factors and relative strips"
+        }
+      ]
+    },
+    {
+      "name": "第55阶段独立审查附件.zip",
+      "sha256": "282694e70577654ecf4de602b2eb5cf7f401328aba6e8c2f1590c7046693c49f",
+      "members": [
+        {
+          "member": "moment/growth.md",
+          "sha256": "00c073b099eb5031c5d4dff699c02ab29b77fac1b73b72696a0b6132dfeab528",
+          "used_for": "two-sided depth-uniform small values"
+        },
+        {
+          "member": "moment/report.md",
+          "sha256": "eb8b7ea2c5bb900c042feeadcb75e2907b9f0be0433d11775cbe4c0e6a5c86c8",
+          "used_for": "two-sided depth-uniform small values"
+        },
+        {
+          "member": "moment/PrefixCapacity.lean",
+          "sha256": "c6528b31d35aab2d53f97862c5cf61f9cef0da394b9dea7c593e6bca36cc8614",
+          "used_for": "two-sided depth-uniform small values"
+        },
+        {
+          "member": "moment/checks.json",
+          "sha256": "a4f8bd2c34708ff523b5bf0fdfcd1e42a22d43f54487a84a8a0deb0b716540c3",
+          "used_for": "two-sided depth-uniform small values"
+        },
+        {
+          "member": "endpoint/report.md",
+          "sha256": "9101fc9c0cd4013b13e2ddc0d8bc4377698c9c3843c9fab957e255fc15537c3f",
+          "used_for": "reciprocal-weighted coupling and critical absolute mean"
+        },
+        {
+          "member": "endpoint/CriticalBands.lean",
+          "sha256": "4e127d42451f331a5903ae95f7e418bd15c33af1e9999ff21f38283e8b7c5b54",
+          "used_for": "reciprocal-weighted coupling and critical absolute mean"
+        },
+        {
+          "member": "endpoint/lean-receipt.json",
+          "sha256": "887fe2fe5aa3c4d0f7a1d88f7da0fc26ab376a659ed6f798a7a5e24ffd23e8ca",
+          "used_for": "reciprocal-weighted coupling and critical absolute mean"
+        },
+        {
+          "member": "frequency/improvement.md",
+          "sha256": "7324e63be48541bedc678ce4e9686550fa0df6baa4ba0e409e4c0bcfc4845836",
+          "used_for": "first-order quantitative budgets"
+        },
+        {
+          "member": "frequency/check_budget.py",
+          "sha256": "131c6cd0a23048e90763313bd04ecba8fcf57a36d4f29a9231792c7ab0a91755",
+          "used_for": "first-order quantitative budgets"
+        },
+        {
+          "member": "frequency/budget.json",
+          "sha256": "5396c8bde37ea7215698f5d1ccc394b9a7bdca0caaddc7e9a205951dbef159cf",
+          "used_for": "first-order quantitative budgets"
+        },
+        {
+          "member": "frequency/RelativeLayer.lean",
+          "sha256": "7693730853176cc0f36a624e8a476a46eb00fa63f3480cc5254d7424101956ed",
+          "used_for": "first-order quantitative budgets"
+        },
+        {
+          "member": "frequency/lean-check.json",
+          "sha256": "30520e4ae71fcb2deda4786dd6edb0ab845829bc444741a5b6ac91b2cfa46e3a",
+          "used_for": "first-order quantitative budgets"
+        }
+      ]
+    },
+    {
+      "name": "第56阶段独立审查附件.zip",
+      "sha256": "45d25df9e2930a1934a3adf76553a4825b33e568b4b6b1aaf03640ed52e53431",
+      "members": [
+        {
+          "member": "point/explicit.md",
+          "sha256": "2e802eb271bc655e14e2d758b083faacce71f432fd464ac404fa08bdb3e9c6e0",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "point/report.md",
+          "sha256": "a46c088c62b13a3a96e3ee14f26ccf288d05208693a7af0906486f5a92fad534",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "point/check_point.py",
+          "sha256": "df2ec1ffe8358b3c8cb984f432605f9d59a575aa41bc7d5295e618c70c80b61b",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "point/point-check.json",
+          "sha256": "08ec6e4765295f590dbcd2456aefec7cb49faf0689541cd49b88bc557faa51ef",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "point/PointCore.lean",
+          "sha256": "35872352c9016094294b525b2016ccf6a8bfd4d3367726b5ee2de707684a1f3b",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "point/lean-check.json",
+          "sha256": "0a27b18bdfb31e240b7bb4a4f399617fd7c8a03c9c19eb3c6ae4dc011b0bfeeb",
+          "used_for": "conditional physical and logarithmic crossings and 8400"
+        },
+        {
+          "member": "scale/report.md",
+          "sha256": "547a4ee054ee26059674de706c49a284ba749e0673ced15d1cb587f936f30eba",
+          "used_for": "continuum of finite scale exponents"
+        },
+        {
+          "member": "scale/literature.md",
+          "sha256": "43d3f28c87950cb2e46a50cd2ce74bb31d0b5c82b9022bb136a21117511aaf18",
+          "used_for": "continuum of finite scale exponents"
+        },
+        {
+          "member": "scale/WindowRates.lean",
+          "sha256": "a0a3e76ba690d81ee7e50e9638fd7c8946fc31962c1fe68fba4e754620611a4a",
+          "used_for": "continuum of finite scale exponents"
+        },
+        {
+          "member": "scale/lean-receipt.json",
+          "sha256": "32f8cf94596d00bf6ab4899ce71e3555615fa57816750e6eac29995dc51ba149",
+          "used_for": "continuum of finite scale exponents"
+        },
+        {
+          "member": "scale/checks.py",
+          "sha256": "355199cb65320e4fa48c739eb19b56d1596964a6a0a560542f56f1aaa25cb0d0",
+          "used_for": "continuum of finite scale exponents"
+        },
+        {
+          "member": "scale/bounds.json",
+          "sha256": "666c55bfad374755573c783513cd506b6ef5126422db1e830297fecf3eb0f141",
+          "used_for": "continuum of finite scale exponents"
+        }
+      ]
+    }
+  ],
+  "publication_sources": [
+    {
+      "relative_to": "publication_repository_root",
+      "path": "verification/budget8400.py",
+      "sha256": "1cfbe7558fbabda4d54a09c727ae748c37b1841b3a9be5d7908b0050249c68b8"
+    },
+    {
+      "relative_to": "publication_repository_root",
+      "path": "verification/verify7900.py",
+      "sha256": "f6abb26cf59001bbc141c3438b8a3b15351e0f3aee9c31ef1a6d42eb79017176"
+    }
+  ],
+  "literature": [
+    {
+      "title": "Peres, Simon and Solomyak",
+      "theorem": "Proposition 1.2(c), ordinary critical subsum set",
+      "url": "https://arxiv.org/abs/math/0502200"
+    },
+    {
+      "title": "Green and Sawhney",
+      "theorem": "Theorem 1.1 and Lemmas 7.2-7.3 treat permutation membership. Definition 16.1, Lemmas 16.2-16.3 and equation (16.2) give the same integer-height entrance kernel up to the factor sqrt(2/pi).",
+      "url": "https://arxiv.org/abs/2604.28116"
+    },
+    {
+      "title": "Najnudel and Nikeghbali",
+      "theorem": "Theorem 2.4 and Proposition 2.9, sigma-finite measure and pushforward",
+      "url": "https://arxiv.org/abs/0906.1782"
+    },
+    {
+      "title": "Fitzsimmons and Pitman",
+      "theorem": "Kac moment formula, ordered occupation times",
+      "url": "https://mathweb.ucsd.edu/~pfitz/downloads/kac/kac.html"
+    },
+    {
+      "title": "Avikainen",
+      "theorem": "Theorem 3.4, indicator approximation under density bounds",
+      "url": "https://arxiv.org/abs/0712.3635"
+    }
+  ]
+}

@@ -1,0 +1,780 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{hidelinks,pdftitle={Prime valuations of affine forms and signed averages with counting constraints}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\law}{\mathcal L}
+\newcommand{\Cov}{\operatorname{Cov}_0}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\om}{\omega}
+\DeclareMathOperator{\lcm}{lcm}
+
+\newcommand{\ProjectName}{{\special{pdf:code /Span << /ActualText <FEFF4E0982725807> >> BDC}\font\projectcjk="[SourceHanSerifSC-Regular.otf]" at 12pt\projectcjk 三色堇\special{pdf:code EMC}}}
+\hypersetup{pdfauthor={三色堇 (@LorinAvis)}}
+\title{Prime valuations of affine forms and signed averages\\with counting constraints}
+\author{\ProjectName\ (@LorinAvis)\\{\small Project initiator}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textit{AI systems contributed to the research, proofs, independent review and writing. See the accompanying contribution statement for individual roles.}\par\medskip
+For a fixed number of primitive integral affine forms on an interval of length
+at least \(\lfloor y^U\rfloor\), we compare all their prime valuations at \(p\le y\)
+with a model using one common \(p\)-adic input per prime. Uniformly over interval
+locations and coefficients, the worst total variation distance has logarithm
+\(-(1+o(1))U\log U\) when \(U\to\infty\) and \(U\log U=o(\log y)\).
+We then consider complex phases on the same integer sample, subject to two
+constraints on products of prime-divisor counts. On intervals of length at least
+\(y\), a conditional first- and second-moment argument bounds the probability
+of a change of the constraints by \(O((1+\log R)/\sqrt R)\), where \(R\) is
+the order of the expected count in the upper band. This allows us to retain
+the original constraints and a growing range of the actual prime phases.
+We also give a separate bound after resampling a terminal band, with an explicit
+remainder and weights suitable for summation over congruence classes. A finite
+example with two affine forms distinguishes the full signed average from the
+one obtained by erasing the terminal phase.
+\end{abstract}
+
+\section{Introduction}
+
+For a prime \(p\) one integer supplies the input to all congruences
+\(A_i(t)\equiv0\pmod{p^e}\). This remains true when roots of different
+affine forms coincide. Inputs at distinct primes become independent in the
+usual local model. Our first question concerns the error when the prime,
+the power and the index \(i\) are all recorded. Our second question concerns
+the average of an oscillating phase when the \emph{actual} numbers of prime
+divisors at several indices determine whether the sample is counted.
+
+For \(A(t)=t\), Tenenbaum obtained a more precise total variation asymptotic,
+including its fixed-ratio profile \cite[Th.~1 and Lem.~7]{Tenenbaum}.
+His formulation in terms of additive functions contains the full valuation
+vector: the truncated function for \(f(n)=\log n\) encodes the smooth part
+injectively. Kubilius had already constructed a \emph{labelled} model for the
+primes hitting distinct shifts. For ordinary primes outside a finite exceptional
+set he estimated the error uniformly over unions of labelled atoms by
+\(O(e^{-cU})\) \cite[\S5, pp.~113--114 of the Russian edition]{Kubilius}.
+U\v zdavinis studied joint distributions of additive functions on integral
+polynomials \cite{Uzdavinis}. Gorodetsky gives a general full-valuation theorem
+for a single sieve sequence and a quantitative divisibility-indicator result for
+a fixed polynomial \cite[Th.~2.3, Cor.~2.5]{Gorodetsky}. Replacing several forms
+by their product loses the label of a prime at the different roots. Conversely,
+arbitrary \emph{uniform} shifts suffice for our unrestricted affine supremum,
+as Proposition~\ref{p:shifts} shows. The comparison here concerns the
+combination of labelled prime powers, coinciding roots, uniform coefficients,
+and the leading logarithmic constant. We do not assert priority for that
+combination. Ford's quantitative Poisson approximation for disjoint prime sets
+of a random integer \cite[Th.~1]{Ford} is closely related to the local
+calculation used in our signed bounds.
+Tenenbaum also obtained pointwise upper bounds for the joint numbers of
+distinct prime factors of polynomial values on short intervals,
+in the range of counts up to a fixed multiple of their mean
+\cite[main theorem, eq.~(2)]{TenenbaumJoint}. Those bounds concern
+unlabelled totals within each polynomial. Here every prime has a recorded
+label and exponent, and the observations can have alternating signs.
+
+Section~\ref{sec:law} proves the comparison and its limitations.
+Sections~\ref{sec:gates}--\ref{sec:one} treat the two counting constraints.
+Section~\ref{sec:weights} distinguishes a bound on one interval from a bound
+that survives absolute summation over many intervals. Appendix~\ref{sec:data}
+gives a reproducible finite example. All logarithms are natural. Constants may
+depend on parameters explicitly held fixed. We use the classical Mertens estimates
+\[
+ \sum_{p\le x}\frac1p=\log\log x+B+O((\log x)^{-2}),\qquad
+ \prod_{p\le x}(1-1/p)\asymp1/\log x,
+\]
+and \(\pi(x)\ll x/\log x\) for \(x\ge3\); see
+\cite[Ths.~1, 5, 7]{Rosser}. We also use Stirling's formula.
+
+\section{A uniform labelled valuation comparison}\label{sec:law}
+
+Fix an integer \(k\ge1\). Let \(I\) consist of \(J\) consecutive integers
+and put \(A_i(t)=a_i t+b_i\), with \(a_i,b_i\in\Z\), \((a_i,b_i)=1\),
+and \(A_i(t)>0\) on \(I\). If \(t\) is uniform on \(I\), let
+\[
+ X_y(t)=(v_p(A_i(t)))_{p\le y,\ 1\le i\le k}.
+\]
+For each \(p\le y\) take an independent Haar-uniform \(T_p\in\Z_p\);
+define \(X_y^*=(v_p(A_i(T_p)))_{p,i}\). Its value at a zero of an individual
+nonconstant form can be assigned arbitrarily on that null set. Let
+\(\TV(\mu,\nu)=\sup_E|\mu(E)-\nu(E)|\). A bounded complex observable of
+modulus at most one has expectation difference at most \(2\TV\).
+Write \(\mathcal E_k(y,U)\) for the supremum of the distance over all
+these forms and intervals with \(J\ge\lfloor y^U\rfloor\).
+
+\begin{theorem}\label{t:law}
+If \(y\to\infty,\ U\to\infty,\ U\log U=o(\log y)\), then
+\[
+ \lim\frac{\log\mathcal E_k(y,U)}{U\log U}=-1 .
+\]
+There is no height or root-separation assumption. For every fixed \(U=C>0\)
+the supremum has positive lower limit, and for \(0<C\le1\) it tends to one.
+\end{theorem}
+
+\begin{proof}
+We first bound the distance from above. Write
+\(Y_0=\exp(6U\log U)\), which is below \(y\) eventually.
+At \(p\le Y_0\) cap the valuation at \(e_p=\lfloor\log Y_0/\log p\rfloor\).
+At \(Y_0<p\le y\) retain the cap \(e_p=1\).
+In either law, the chance of changing the vector is
+\[
+ O_k(Y_0^{-1/2}+y/J).
+\tag{1}\label{eq:cap}
+\]
+At \(p\le\sqrt{Y_0}\), a primitive form has at most one root modulo
+\(p^{e_p+1}>Y_0\). For \(p>\sqrt{Y_0}\) sum \(p^{-2}\).
+The interval contributes at most \(1/J\) per possible congruence. If
+\(p\mid a_i\), that form has no root at \(p\).
+
+Work in the convolution algebra of finite signed measures on the coordinate
+lattice with its \(\ell^1\)-norm. For a prime \(p\) let \(z_p\) be the point
+mass at its capped vector, embedded at the \(p\)-coordinates, and put
+\(a_p=z_p-\delta_0\). At each level \(e\le e_p\) telescope the point mass at
+the vector capped at \(e\) against that capped at \(e-1\). Their difference
+is zero outside the union of at most \(k\) root classes modulo \(p^e\);
+on each such class its coefficient is a difference of two point masses.
+Thus \(a_p\) is an explicit sum of congruence indicators with coefficient
+norm at most two. Merged roots make one simultaneous update. Let \(b_p\)
+be the corresponding nonnegative sum of coefficient norms times their
+indicators. Then \(\|a_p\|_1\le b_p\) and \(\E_*b_p\le2k/(p-1)\).
+
+For a layer of primes and a degree \(m\), truncate
+\(\prod_p(\delta_0+a_p)\) to its elementary terms of degree at most \(m\);
+call the result \(T\). Expanding in increasing prime order and leaving the
+remaining point masses unexpanded at the \((m+1)\)-st selected factor gives
+\[
+ \left\|\prod_p z_p-T\right\|_1\le
+ E:=\sum_{|S|=m+1}\prod_{p\in S} b_p,\qquad
+ \E_*E\le\frac{(\sum_p\E_* b_p)^{m+1}}{(m+1)!}.
+\tag{2}\label{eq:stop}
+\]
+Here and below \(\E_*\) denotes the independent-prime model. For a collection
+of disjoint layers, telescope their products using \(\|T_j\|_1\le1+E_j\).
+The total pointwise error is bounded by \(E_*=\prod_j(1+E_j)-1\).
+Independence of the layers gives \(\E_*E_*=\prod_j(1+\E_*E_j)-1\).
+
+In the layer \(p\le Y_0\) take \(m_0=\lceil3U\rceil\).
+The mass \(\sum\E_*b_p\) is \(O_k(\log\log Y_0)=O_k(\log U)\), so
+its error is at most \(\exp(-(3-o(1))U\log U)\).
+Fix \(0<\epsilon<1\), put \(r=\lfloor(1-\epsilon)U\rfloor\), and set
+\(\rho=\max(2,\log(r+2))\).
+The high layers have upper endpoints \(Z_j=y^{\rho^{-j}}\), lower endpoints
+\(\max(Y_0,Z_j^{1/\rho})\), and degree \(r+j\), starting with \(j=0\).
+The lower endpoint is open. Mertens' estimate bounds \(\sum\E_*b_p\)
+on a layer by \(D=C_k(1+\log\rho)\). For \(r\) sufficiently large the sum
+of the high errors is bounded by
+\[
+ \sum_{j\ge0}\left(\frac{eD}{r+1}\right)^{r+j+1}
+       =\exp(-(1-o(1))r\log r).
+\tag{3}\label{eq:high}
+\]
+Increasing the degree with \(j\) makes this bound uniform even when \(U\)
+tends to infinity arbitrarily slowly. Equation~\eqref{eq:stop} now controls
+the product of errors to the same order.
+
+It remains to transfer both \(\prod T_j\) and \(E_*\) to the interval.
+Each of their expanded monomials specifies one congruence for every selected
+prime, hence a single CRT class. Its interval probability differs from its
+model probability by at most \(1/J\). In the low layer the total absolute
+coefficient sum of all available local terms is \(\le2kY_0\), because distinct
+prime powers are distinct integers. In high layer \(j\) it is \(\le2kZ_j\).
+The absolute coefficients of either layer's truncated polynomial or
+\(1+E_j\) therefore sum to at most \((1+2kZ)^{m+1}\) with the corresponding
+endpoint \(Z\). If \(N_H\) is the number of high layers, the logarithm of the
+numerator of each combined CRT error is bounded by
+\[
+ O_k(U^2\log U)
+  +\log y\sum_{j\ge0}(r+j+1)\rho^{-j}
+  +O_k((r+N_H+1)N_H+U).
+\tag{4}\label{eq:crt}
+\]
+The series is \((r+1)/(1-\rho^{-1})+\rho^{-1}/(1-\rho^{-1})^2=(1+o(1))r\).
+Also \(N_H=O(1+\log\log y)\), so both outside terms in \eqref{eq:crt} are
+\(o(U\log y)\). Since \(J\ge\lfloor y^U\rfloor\), the CRT loss is
+\(\ll y^{-\epsilon U/2}\) eventually. Apply this estimate to the positive
+majorant as well as to the signed main polynomial: the true expectation
+of the majorant is at most its small model expectation plus the CRT loss.
+Together with \eqref{eq:cap}--\eqref{eq:high}, this gives the upper
+logarithmic limit \(\le-(1-\epsilon)\). Let \(\epsilon\downarrow0\).
+
+For the lower bound take \(A_i(t)=t+i-1,\ 1\le t\le J=\lfloor y^U\rfloor\).
+Fix \(0<\alpha<1\) and put \(h=\lfloor U/\alpha\rfloor+1\).
+The first coordinate cannot have \(h\) distinct prime divisors in
+\((y^\alpha,y]\). Their product would exceed \(y^U\). In the model put
+\(S=\sum_{y^\alpha<p\le y}p^{-1}\) and \(P_0=\prod_{y^\alpha<p\le y}(1-1/p)\).
+Then \(S\to\log(1/\alpha)\) and \(P_0\to\alpha\). The model probability
+of exactly \(h\) hits is at least \(P_0 e_h((1/p)_p)\), where \(e_h\) is
+the elementary symmetric polynomial. Draw \(h\) indices independently
+with weights \(1/(pS)\). The probability of any collision is at most
+\(\binom h2/(S y^\alpha)=o(1)\), so
+\(e_h\ge(1-o(1))S^h/h!\). Consequently the lower logarithmic limit is
+\(\ge-1/\alpha\). Let \(\alpha\uparrow1\). The same event with \(U=C\)
+fixed gives a positive lower limit.
+
+If \(0<C\le1\), then \(J\le y\). The first coordinate, encoded as its
+smooth part \(\prod_{p\le y}p^{v_p}\), is uniform on \(1,\ldots,J\).
+Its model assigns \(a_y/d\) to each \(y\)-smooth integer \(d\), where
+\(a_y=\prod_{p\le y}(1-1/p)\). The overlap of the two measures is
+\(\sum_{d\le J}\min(1/J,a_y/d)\ll a_y(1+\log(1/a_y))+J^{-1}=o(1)\),
+by splitting at \(\lfloor a_yJ\rfloor\). The joint distance is at least the
+projection distance, which tends to one.
+\end{proof}
+
+\begin{proposition}\label{p:shifts}
+For each finite \(y,J,k\), the unrestricted coefficient supremum at length
+\(J\) equals the supremum over the forms \(m+t_i\), \(1\le m\le J\), with
+distinct nonnegative integral shifts \(t_i\).
+\end{proposition}
+\begin{proof}
+Write the original input as \(n_0+m\) and cap all valuations at \(T\).
+For each \(i\), impose \(t_i\equiv a_i^{-1}A_i(n_0)\pmod{p^T}\) whenever
+\(p\le y,\ p\nmid a_i\). CRT supplies such a shift; adding multiples of
+\(\prod_{p\le y}p^T\) makes the shifts nonnegative and distinct. At
+\(p\mid a_i\) the primitive affine valuation is identically zero, so mask
+that coordinate. This map of the capped shift array gives exactly the capped
+affine array, in both laws; translation by \(n_0\) preserves Haar measure.
+Total variation contracts. For each fixed instance the interval has finite
+support and the model probability of exceeding the cap tends to zero.
+Let \(T\to\infty\), then take the supremum. The other inequality is inclusion.
+The shifts may depend on \(T\), so this argument makes no height assertion.
+\end{proof}
+
+The supremum in Theorem~\ref{t:law} is essential. If
+\(a=\prod_{p\le y}p\) and \(A_i(t)=a(t+i)+1\), all recorded coordinates in
+both laws vanish. Fixing \(k\) is essential as well. For \(A_i(t)=t+i\),
+\(0\le i<k\), every \(p\le k\) reveals \(t\bmod p\) by the first hit offset.
+For \(k=\lceil2U\log y\rceil\le y,\ J=\lfloor y^U\rfloor\), the true input
+uses at most \(J\) residues modulo \(Q=\prod_{p\le k}p\); the model is uniform
+there. The prime number theorem gives \(\log Q\sim k\), so the distance is
+at least \(1-J/Q\to1\). A fixed power bound on the values of the forms must
+also allow the chosen interval length: for the lower-bound witnesses the
+maximum is \(J+k-1\).
+
+\section{Two bands of primes and two samples}\label{sec:gates}
+
+Throughout the remaining sections fix \(k\ge1,\ K>0,\ D_0>2\). As
+\(M\to\infty\), let
+\[
+\begin{gathered}
+ L=e^M,\qquad R=\lceil\log M\rceil,\qquad s\asymp R/\log R,\\
+ y=\exp(L/s),\quad z=y^{1/R},\quad H=\exp(L/M^K),\quad B=L^{D_0}.
+\end{gathered}
+\]
+Thus \(B<H<z<y\) eventually. On an interval \(I\) of \(J'\) consecutive
+integers take positive values \(X_i(t)=g_iA_i(t)\), with \(g_i\) a positive
+integer and \(A_i(t)=a_it+b_i\) primitive. Assume \(a_i\ne0\) and
+\(\Delta_{ij}=a_ib_j-a_jb_i\ne0\) for \(i\ne j\). Choose an integer \(E\ge1\)
+divisible by every prime factor of \(\prod_i g_i|a_i|\prod_{i<j}|\Delta_{ij}|\),
+with \(\log E\le cL\) for a fixed \(c\). Write \(\mathcal P_i\) for a
+possibly empty set of designated primes in \((H,y]\); require \(p\mid g_i\)
+whenever \(p\in\mathcal P_i\). In applications these contents arise upon
+restricting forms to a congruence class that already enforces the tags.
+The phases \(f_i(p)\) have modulus one. For \(B<p\le y,\ p\nmid E\) suppose
+\[
+ f_i(p)=\xi_i=-\exp(i\tau_i/\sqrt M),\qquad |\tau_i|\le T_0
+\]
+for a fixed \(T_0\). Extra exceptional primes may be included in \(E\).
+
+For a complete nonnegative valuation array \(v=(v_{pi})\), let
+\[
+ n_i(v)=\sum_{H<p\le y}\one_{v_{pi}>0},\qquad
+ n'_i(v)=\sum_{B<p\le H}\one_{v_{pi}>0}.
+\]
+The acceptance indicator \(G(v)\) requires all of the following:
+\begin{enumerate}
+\item At every \(p\le y\) at most one coordinate has positive exponent. At
+  \(B<p\le H\) every exponent is at most one. For \(p\in\mathcal P_i\) the
+  exponent at coordinate \(i\) equals one.
+\item For integers \(m_0\ge0,\ m_1\ge\ell\ge1\) and real caps \(C_H,C_L\),
+  \[
+  \min_i n_i\ge m_0,\quad \prod_i n_i\le C_H,\qquad
+  \min_i n'_i\ge m_1,\quad \prod_i\binom{n'_i}{\ell}\le C_L .
+  \]
+\end{enumerate}
+All these thresholds and the tag sets may vary between instances. They are
+chosen before \(t\) is sampled. Bounds below are uniform in these choices.
+The complete observable is
+\[
+ Z(t)=G((v_pX_i(t))_{p,i})\prod_{p\le y,i} f_i(p)^{v_pX_i(t)} .
+\]
+For \(z\le Y\le y\) split the \emph{primitive} valuations of \(A_i(t)\) into
+\(D_Y(t)\) for \(p\le Y\) and \(U_Y(t)\) for \(Y<p\le y\). Given arrays
+\(d,h\) of these respective sizes, let \(F_Y(d,h)\) compute \(G\) and the
+complete phase after concatenating \(d,h\) and adding all \(v_p(g_i)\).
+In particular \(Z(t)=F_Y(D_Y(t),U_Y(t))\). Setting \(h=0\) retains all
+deterministic contents and can change the acceptance indicator.
+
+\begin{lemma}\label{l:smooth}
+For \(Y=y^{1/V},\ 1\le V\le R\), the independent-prime model through \(Y\)
+satisfies
+\[
+ \sup_h\left|\E_*F_Y(D_Y^*,h)\right|\ll (MR)^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Fix \(h\), all states at primes dividing \(E\), and all those outside
+\((B,H]\cup(H,Y]\). These states may already make acceptance impossible.
+Otherwise their phases, restrictions and count offsets are fixed. At a
+remaining prime the \(k\) roots are distinct modulo \(p\) and each lifts
+uniquely at every power. The probability of any valuation at least two is
+at most \(k/p^2\). The law of the valuation vector is within \(O_k(p^{-2})\)
+in total variation of \(k\) independent \(\Pois(1/p)\) variables. Indeed
+the no-hit probabilities are \(1-k/p\) and \(e^{-k/p}\); the probability
+of the unit atom at a specified coordinate is \(p^{-1}-p^{-2}\) in the
+first law and \(e^{-k/p}/p\) in the second. All other atoms have combined
+mass \(O_k(p^{-2})\) in each law. Independent coupling over the remaining
+primes and \(\sum_{p>B}p^{-2}\ll B^{-1}\) bound the replacement error.
+In the Poisson version impose no further prime-level restrictions on these
+remaining variables, take counts to be their sums, and the phase to be
+the product of \(\xi_i\) to those sums. This agrees with the original
+observable whenever all paired states are equal and each has total at
+most one. The extra cost of the complementary Poisson states is \(O_k(B^{-1})\).
+
+There are \(O_c(L)\) exceptional primes. Their reciprocal sum above \(B\)
+is \(O_c(L/B)\). Mertens' formula gives the following means per coordinate
+in the two independent bands:
+\[
+\begin{aligned}
+ \mu_L&=M-(K+1)\log M+O(1)\asymp M,\\
+ \mu_H&=K\log M-\log s-\log V+O(1)\asymp R .
+\end{aligned}
+\]
+For example \(\log\log B=\log M+\log D_0\), whereas
+\(\log\log Y=M-\log s-\log V\).
+Condition on all but one coordinate in each band. The remaining count in
+each is Poisson. Its permitted values form an integer interval, possibly
+empty or unbounded: the lower cap is a lower ray and the upper product is
+nondecreasing on the allowed lower ray. Deterministic offsets preserve
+this description even if the other factors vanish. For an integer
+interval \(I_0\) and a Poisson mass sequence \(w_n\) of mean \(\mu\ge1\),
+discrete summation by parts gives
+\[
+ \left|\sum_{n\in I_0}w_n\xi_i^n\right|
+ \le {4\over |1-\xi_i|}\max_n w_n \ll_{T_0}\mu^{-1/2}.
+\]
+The partial geometric sums are bounded by \(2/|1-\xi_i|\). The truncated
+unimodal sequence extended by zero has total variation at most \(2\max w_n\);
+Stirling's formula bounds its maximum. The last two counts are independent,
+each with its own interval, so the two estimates multiply. All estimates are
+independent of the fixed states and \(h\).
+\end{proof}
+
+\begin{theorem}\label{t:split}
+Fix \(C>0\) and \(J'\ge y^C\). If \(Y=y^{1/V}\) and \(V=R\), or
+\(V=(1/(2C)+\epsilon)R/\log R\) with fixed \(\epsilon>0\), then
+\[
+ \sup_h|\E_t F_Y(D_Y(t),h)|\ll_{C,\epsilon}(MR)^{-1/2}.
+\]
+For independent \(t,t'\) uniform on the same interval define
+\[
+ \Gamma_{I,Y}=\E_t Z(t)-\E_{t,t'}F_Y(D_Y(t),U_Y(t')).
+\]
+Then \(\E_t Z(t)=\Gamma_{I,Y}+O_{C,\epsilon}((MR)^{-1/2})\).
+\end{theorem}
+\begin{proof}
+Set \(W=CV\). We have \(\log J'\ge W\log Y\), \(W\to\infty\) and
+\(W\log W=o(\log Y)\). Theorem~\ref{t:law} transfers the expectation
+in Lemma~\ref{l:smooth} to the real lower marginal at a cost at most
+\(\exp(-(1-o(1))W\log W)\), uniformly in \(h\). For \(V=R\) this is
+\(O_{C,A}(M^{-A})\) for every fixed \(A\). For the second choice
+\(W\log W=(1/2+C\epsilon+o(1))R\), which again absorbs the desired
+\(\sqrt R\) factor. Average the fixed-\(h\) estimate against the
+upper marginal on the independent sample. The definition of \(\Gamma_{I,Y}\)
+gives the identity claimed. The conditional distribution of \(D_Y(t)\)
+given \(U_Y(t)\) never enters this estimate.
+\end{proof}
+
+For longer intervals the same argument estimates the full phase on one input.
+In fact, if \(J'\ge y^W,\ W\to\infty,\ W\log W=o(\log y)\), apply
+Lemma~\ref{l:smooth} with \(Y=y\), and Theorem~\ref{t:law} at \(y\).
+This gives
+\[
+ |\E Z|\ll (MR)^{-1/2}+\exp(-(1-o(1))W\log W).
+\]
+For example, write \(u=e^L\), fix \(A,\eta,\theta>0\), and set
+\(s=8(1+\lceil(A+5)R/\log R\rceil)/\eta\). If \(J'\ge u^\theta\),
+then \(W=\theta s\) and the second summand is
+\(M^{-8(A+5)\theta/\eta+o(1)}\). An exponent strictly greater than
+\(1/2\) absorbs the entire second term into the first.
+
+The strict slack in the enlarged split of Theorem~\ref{t:split} matters
+if the transfer uses total variation without information on the observable.
+At \(W=CV=R/(2\log R)\), take \(J'=\lceil y^C\rceil\) and the first form
+\(t\) on \(1\le t\le J'\). In the lower-bound argument of
+Theorem~\ref{t:law} use the prime range \((Y^\alpha,Y]\) with
+\(\alpha=1-1/\log W\) and
+\(h=\lfloor(\log J')/(\alpha\log Y)\rfloor+1\).
+It is impossible for a real input to have \(h\) hits. Here
+\[
+ h=W+W/\log W+O(W/(\log W)^2+1),\qquad
+ S=(1+O(1/\log W))/\log W .
+\]
+The collision error \(O(h^2/(S Y^\alpha))\) is \(o(1)\), and
+\(\log P_0=O(1)\). Taking the logarithm of \((1-o(1))P_0S^h/h!\)
+gives a lower bound
+\[
+ -W(\log W+\log\log W+o(1))
+   =-R/2+(\log 2+o(1))W .
+\]
+Indeed \(h\log h=W\log W+W+o(W)\), and the \(+h\) in Stirling's
+formula cancels the extra \(W\). This probability exceeds
+\((MR)^{-1/2}\) by a factor tending to infinity. Thus a general
+total variation error cannot yield the stated rate at equality.
+The question for these particular signed observables at equality remains open.
+
+\section{The original constraints on a single sample}\label{sec:one}
+
+Write \(G(t)=G((v_pX_i(t))_{p,i})\). For \(z\le Y\le y\) let
+\[
+ Z^{(Y)}(t)=G(t)
+   \prod_{p\le y,i} f_i(p)^{v_pg_i}
+   \prod_{p\le Y,i} f_i(p)^{v_pA_i(t)} .
+\]
+Here every acceptance decision through \(y\) uses the actual \(t\).
+Write \(G^0(t)\) for the indicator obtained by putting the primitive
+valuations above \(z\) equal to zero while keeping all contents.
+
+\begin{theorem}\label{t:gate}
+For \(J'\ge y\), with \(a=1+\log R\),
+\[
+ \Prob_I(G\ne G^0)\ll a/\sqrt R .
+\]
+Moreover, whenever \(V\to\infty,\ V\le R,\ Y=y^{1/V}\), one has
+\[
+ |\E_I Z^{(Y)}|
+ \ll {a\over\sqrt R}+{1\over\sqrt{MR}}
+      +\exp(-(1-o(1))V\log V).
+\tag{5}\label{eq:one}
+\]
+In particular \(V=(1/2+\epsilon)\log R/\log\log R\) gives
+\(O_\epsilon(a/\sqrt R)\) for any fixed \(\epsilon>0\).
+\end{theorem}
+
+\begin{proof}
+Let \(N\) be the actual vector of high counts and \(N^0\) the vector
+with upper primitive valuations set to zero as in \(G^0\). Let \(K(t)\)
+be the number of distinct \(z<p\le y\) dividing at least one \(A_i(t)\).
+Then \(N^0\le N\le N^0+K\mathbf 1\) coordinatewise. Write
+\(\mathcal B_b\), \(b\ge1\) integral, for the event that one of
+\(\one_{\min_i n_i\ge m_0}\), \(\one_{\prod_i n_i\le C_H}\) takes
+different values at \(N^0\) and \(N^0+b\mathbf 1\). These indicators
+are respectively increasing and decreasing. A change between \(N^0\)
+and \(N\) is therefore covered by \(\mathcal B_b\) if \(K\le b\).
+
+Let \(\delta=R^{-1/2}\). Suppose \(d=1\), or \(d\) is one or two distinct
+primes above \(z\) multiplied together, with \(d\le y^{1-\delta}\).
+On any congruence class \(t\equiv v\bmod d\) we claim that for every fixed
+\(D>0\)
+\[
+ \Prob_I(\mathcal B_b\mid t\equiv v\bmod d)
+ \ll \min(1,b/\sqrt R)+O_D(R^{-D}).
+\tag{6}\label{eq:conditional}
+\]
+Indeed the class contains at least \(\lfloor J'/d\rfloor\ge y^\delta/2\)
+consecutive quotient values. For each \(q\le z\), multiplication by
+\(d\) followed by translation by \(v\) preserves Haar measure on \(\Z_q\).
+The reparametrized forms remain primitive at every \(q\le z\): a prime
+dividing both transformed coefficients must divide \(d\). Removing their
+possible contents is multiplication by units at all these \(q\). Theorem
+~\ref{t:law} applies with prime bound \(z\) and input length at least
+\(z^{\sqrt R/2}\), with error \(O_D(R^{-D})\). Its model for the lower
+array equals the unconditioned model. In this model follow the path from
+\(N^0\) to \(N^0+b\mathbf1\) that adds \(b\) to one coordinate at a time.
+At each of the \(k\) steps, for either of the two indicators and for fixed
+other counts, at most \(b\) consecutive values of the remaining count can
+cross a boundary. For a constant indicator the set is empty. Conditioning
+on exceptional primes and replacing the ordinary primes in \((H,z]\) by
+Poisson counts as in Lemma~\ref{l:smooth} gives a largest mass
+\(O(R^{-1/2})\) and total replacement error \(O_k(B^{-1})\). A union over
+\(2k\) steps proves \eqref{eq:conditional}.
+
+The probability of any primitive hit in the top range
+\(y^{1-\delta}<p\le y\) is
+\[
+ \ll_k \sum_{y^{1-\delta}<p\le y}(p^{-1}+J'^{-1})
+ \ll\delta+1/\log y .
+\]
+Here the reciprocal sum is \(-\log(1-\delta)+O((\log y)^{-2})\).
+For the remaining ranges write
+\[
+ \mathcal S=(z,y^{1/3}],\qquad \mathcal T=(y^{1/3},y^{1-\delta}],
+\]
+and let \(K_S,K_T\) count distinct primitive hits in them. Their sums of
+prime reciprocals are \(O(a)\) and \(O(1)\). Each specified root class has
+mass at most \(1/d+1/J'\le2/d\). For one prime there are at most \(k\)
+such classes and for two at most \(k^2\). Two primes of \(\mathcal S\)
+have product at most \(y^{2/3}\le y^{1-\delta}\), so
+\eqref{eq:conditional} applies to all the indicated terms. With
+\(u_b=\min(1,b/\sqrt R)+R^{-D}\), summing over these actual classes gives
+\[
+ \E[K_S^2\one_{\mathcal B_b}]\ll_D a^2 u_b,\qquad
+ \E[K_T\one_{\mathcal B_b}]\ll_D u_b,\qquad \E(K_S+K_T)\ll a .
+\tag{7}\label{eq:moments}
+\]
+The diagonal in the square uses a single prime. The off-diagonal uses
+ordered distinct pairs. The last estimate follows by summing the
+unconditional one-prime bounds.
+
+After the top range is excluded, discard \(\max(K_S,K_T)\ge\sqrt R\) at
+cost \(O(a/\sqrt R)\). If the maximum is zero, the counts agree. Otherwise
+choose dyadic \(b\) with \(b\le\max(K_S,K_T)<2b\). A change is covered by
+\(\mathcal B_{4b}\). For \(b\le a\), sum \eqref{eq:conditional} directly
+at \(d=1\), costing \(O(a/\sqrt R)\). For \(a<b<\sqrt R\), use
+\eqref{eq:moments} divided by \(b^2\) for \(K_S\ge b\) and by \(b\) for
+\(K_T\ge b\). The first costs \(O(a^2/\sqrt R)\sum_{b>a,\ \mathrm{dyadic}}1/b
+=O(a/\sqrt R)\). The second costs \(O(1/\sqrt R)\) on each of
+\(O(\log R)\) scales. Taking \(D>3\) absorbs the remaining errors.
+
+The low counts and low square tests never change. At \(p>z\), a shared
+primitive hit divides a nonzero \(\Delta_{ij}\). A collision with content
+or a change in the exact-exponent test at a designated prime also requires
+\(p\mid E\) and a primitive hit. If a pair of contents already clashes, or a
+designated content exponent exceeds one, both sieve readings there fail.
+Thus the extra cost of all upper sieve changes is
+\(O_{k,c}(L/z+L/J')\), by the one-root bound and the number of prime
+divisors of \(E\). Together these estimates prove the first assertion.
+
+Multiply the gate comparison by the actual unit phase used in \(Z^{(Y)}\).
+The expected change is bounded by \(\Prob(G\ne G^0)\). The resulting
+observable uses only the random states at \(p\le Y\). Its model transfer
+cost is the last term of \eqref{eq:one} by Theorem~\ref{t:law}, since
+\(J'\ge y=Y^V\) and \(V\log V=o(\log Y)\). In the model, the phase
+from \(z<p\le Y\) now separates as an independent factor of mean modulus
+at most one. The remaining lower mean is bounded by Lemma~\ref{l:smooth}
+at \(Y=z,h=0\), with the contents retained. This gives \eqref{eq:one}.
+For the stated choice of \(V\), one has
+\(V\log V=(1/2+\epsilon+o(1))\log R\).
+\end{proof}
+
+An elementary weaker estimate on longer intervals helps explain the role of
+the conditional moments in the proof. For a fixed integer \(j\ge1\) and
+\(J'\ge y^j\), the initial split \(Y=z\) gives
+\[
+ |\E Z^{(z)}|\ll_j
+       \bigl((1+\log R)/\sqrt R\bigr)^{j/(j+1)} .
+\]
+Indeed with the same hit count \(K\), for \(1\le h\le j\), summing root
+classes for \(h\) distinct primes gives
+\(\E\binom Kh\ll_{k,j} a^h+y^h/J'\). The reciprocal terms factor,
+and there are at most \(y^h\) tuples before the class endpoint loss.
+Expanding \(K^j\) in falling factorials yields \(\E K^j\ll_j a^j\).
+For each integer \(b\ge1\), a gate change costs at most
+\(\Prob(K>b)+\Prob(\mathcal B_b)\) plus the exceptional-prime cost in the
+proof above. Use Markov's inequality and \eqref{eq:conditional} at \(d=1\),
+then take \(b=\lceil(a^j\sqrt R)^{1/(j+1)}\rceil\). For the mean with
+frozen gates apply Theorem~\ref{t:split} at \(Y=z,h=0\), where \(h\)
+here denotes the fixed zero upper array. Theorem~\ref{t:gate} gains the
+better exponent at \(J'\ge y\) by bounding hits on the boundary itself.
+
+For this choice of \(V\) the reciprocal-prime mass of \((z,y]\) is
+\(\log R+o(1)\); that of the erased range \((Y,y]\) is only
+\(\log V+o(1)=O(\log\log R)\). Even the exact vanishing of the partial
+mean can coexist with a nonzero full mean, as Appendix~\ref{sec:data}
+illustrates. Write
+\[
+ \Psi_Y(t)=\prod_{Y<p\le y,i}f_i(p)^{v_p A_i(t)},\qquad
+ \Cov(X,W)=\E[(X-\E X)(W-\E W)] .
+\]
+This covariance is bilinear, with no complex conjugate. Direct
+multiplication gives the exact identity
+\[
+ \E Z=\Cov(Z^{(Y)},\Psi_Y)+(\E Z^{(Y)})(\E\Psi_Y).
+\tag{8}\label{eq:cov}
+\]
+Theorem~\ref{t:gate} bounds the product on the right; the covariance
+remains an arithmetic question. It differs from the two-sample remainder
+\(\Gamma_{I,Y}\), where the acceptance tests themselves see the resampled
+upper states.
+
+\begin{corollary}\label{c:period}
+Under the hypotheses of Theorem~\ref{t:gate}, let \(h(t)\) be a
+complex \(Q\)-periodic function of modulus at most one. If
+\(1\le Q\le J'/(2y)\) and \(\log Q=O(L)\), the bound \eqref{eq:one}
+also holds for \(|\E_I h(t)Z^{(Y)}(t)|\).
+\end{corollary}
+\begin{proof}
+Each class modulo \(Q\) contains at least \(\lfloor J'/Q\rfloor\ge y\)
+consecutive quotient values. Extract the content of \(A_i(r+Qn)\) on that
+class. The new prime divisors of its content divide \(Q\), and those of
+its leading coefficient or determinants divide \(QE\) (the determinants
+before making the forms primitive are \(Q\Delta_{ij}\)). Thus the height
+hypothesis holds with \(QE\); an originally designated tag stays in the
+content. The part of these newly extracted contents at \(p>Y\) would
+contribute a constant unit to the reparametrized partial phase. Correct
+by its inverse to recover the original phase. Apply the theorem on each class,
+multiply by its fixed factor, and sum with its actual relative size.
+\end{proof}
+
+\section{Summing classes with their original weights}\label{sec:weights}
+
+Here is one situation in which Theorem~\ref{t:split} estimates a sum over
+many intervals. Let a finite collection of indices have nonnegative
+weights \(\pi_\alpha\) adding to at most one. For each \(\alpha\) take an
+ambient interval of \(J\) consecutive integers and an integer \(P\ge1\),
+both permitted to depend on \(\alpha\). Fix a residue modulo \(P\), and
+let \(D_{\max}\le \exp(c_1L)\) with fixed \(c_1>0\). Use squarefree \(m\)
+whose prime factors exceed \(y\), with \((m,P)=1\). A marking \(\sigma\)
+assigns each prime of \(m\) one of \(k\) labels. For each fixed
+\((\alpha,m,\sigma)\), assume that at most one residue class modulo \(Pm\)
+is retained, extending the given residue modulo \(P\). In the affine-root
+application each selected prime and label determines at most one root,
+so this uniqueness follows from the Chinese remainder theorem. Write
+\(I_{\alpha,m,\sigma}\) for the quotient
+interval on this class, of length \(J'\). Its mass when normalized by
+\(J/P\) is exactly \(PJ'/J\). Assume uniform instances of Section~\ref{sec:gates}
+on the retained classes, with the same \(M,s\) and fixed-constant bounds.
+Let \(|c_{\alpha,m,\sigma}|\le2^{\om(m)}\). Either phase and either counting
+cap may vary by complete class. They are fixed throughout each interval.
+
+\begin{proposition}\label{p:weight}
+For a fixed \(C>0\), put
+\[
+ D_C=\min(D_{\max},\lfloor J/(P\lceil y^C\rceil)\rfloor).
+\]
+Choose either split from Theorem~\ref{t:split}. Sum over any deterministic
+subsets of these complete marked classes with \(1\le m\le D_C\), with
+weights \(\pi_\alpha c_{\alpha,m,\sigma}PJ'/J\). The difference between the
+weighted full average and the weighted \(\Gamma_{I_{\alpha,m,\sigma},Y}\)
+is \(O_{C,\epsilon}((1+s)^{2k}/\sqrt{MR})\).
+\end{proposition}
+\begin{proof}
+On every such class \(J'\ge\lfloor J/(Pm)\rfloor\ge\lceil y^C\rceil\)
+and \(PJ'/J\le 1/m+P/J\le2/m\). There are at most \(k^{\om(m)}\)
+markings for \(m\). Apply Theorem~\ref{t:split} and sum absolutely using
+\[
+ \sum_{m\le D_C}{(2k)^{\om(m)}\over m}
+ \ \le\prod_{y<p\le D_C}(1+2k/p)\ \ll_{k,c_1}(1+s)^{2k},
+\]
+where the sum is restricted to the stated squarefree rough integers.
+For \(D_C>y\), Mertens' estimate bounds the logarithm of the product by
+\(2k\log(\log D_C/\log y)+O_k(1)\); for \(D_C\le y\) it is empty.
+Finally sum \(\pi_\alpha\).
+\end{proof}
+
+For example \(k=28\) gives exponent \(56\). Suppose a separate reduction
+has already paid an absolute error \(e_0=o(b^2)\) and one needs an error
+small relative to \(\Delta=b^2((1+s)/\sqrt M)^{-h}\), where \(h\ge0\)
+is fixed and \(b\gg M^{-C_0}\). The error from
+Proposition~\ref{p:weight} divided by \(\Delta\) is at most a constant times
+\[
+ M^{2C_0-(h+1)/2}(1+s)^{2k+h}/\sqrt R .
+\]
+It tends to zero if \(4C_0<h+1\); the paid \(e_0\) also gives
+\(o(\Delta)\). If an original signed sum of order \(\Delta\) includes
+shorter classes \(m>D_C\), its reduction leaves the weighted remainders
+and the original shorter-class sum. At least one of these terms must have
+modulus of order at least \(\Delta\). A choice of tags made to retain such
+a sum at one cutoff has to be fixed before applying the proposition; a
+different cutoff may require different tags. By contrast the error obtained
+by directly multiplying the single-class \(O((1+\log R)/\sqrt R)\) bound
+by \((1+s)^{2k}\) need not even tend to zero. The present results leave
+open cancellation of the signed remainders and of the shorter-class sum.
+
+\appendix
+\section{Exact finite calculations}\label{sec:data}
+
+Set \(y=31,\ z=13\) and take \(X_1=51(2t+1)\), \(X_2=55(4t+1)\).
+Use the low band \(\{3,5,7\}\) and the high band \(7<p\le31\).
+For all primes through 31 forbid shared hits; in the low band forbid
+squared factors. Require \(v_{17}(X_1)=v_{11}(X_2)=1\). Require both
+counts in each band to be at least one, their product at most two in
+the low band and at most three in the high band. All \(f_i(p)=-1\).
+This is a finite instance of the observation rules with explicit prime
+bands, used to test an identity rather than an asymptotic lower bound.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Interval & Accepted & \(\E Z^{(13)}\) & \(\E Z^{(19)}\) & \(\E Z\) & \(\Gamma_{I,13}\)\\
+\midrule
+\(29\)--\(449\)  &57& \(13/421\)& \(11/421\)& \(13/421\)& \(2407/177241\)\\
+\(738\)--\(798\) &10& \(0\)& \(-4/61\)& \(-4/61\)& \(-230/3721\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two independently resampled means are \(3066/177241\) and \(-14/3721\).
+On the second interval \(t=750,774,798\) change sign from positive to
+negative when the terminal phase is restored, at primes \(19,19,31\).
+At \(t=768\) the sign changes from negative to positive at \(29\).
+The same ten samples pass the original acceptance tests for every choice
+of phase endpoint. This refutes the proposed finite implication
+\(\E Z^{(13)}=0\Rightarrow\E Z=0\).
+
+For a second check, let \(1\le t\le120\), \(y=11\) and take
+\((t,t+2,3t+1)\). The full-array total variation distance, with no cap
+on prime powers, is \(78758459359/95871930000\). To reproduce it,
+enumerate the empirical atoms \(x\) and let \(m(x)\) be their frequencies.
+For each prime set \(e=1+\max_i x_{pi}\) and count residues \(r\bmod p^e\)
+matching the exponents exactly. Their fraction is the model mass at that
+prime; the product over primes is \(m^*(x)\). Since all empirical mass is
+on this finite support, the total variation distance is
+\(1-\sum_x\min(m(x),m^*(x))\). This includes model mass outside the
+empirical support without a tail truncation.
+
+In this very same experiment put \(P(t)=t(t+2)(3t+1)\). Upon forgetting
+the angle labels, the law of \((v_p(P(t)))_{p\le11}\) has distance
+\(1227624995911/2353220100000\) from its shared-input local model.
+Further projecting onto \((\one_{p\mid P(t)})_{p\le11}\) reduces this to
+\(19/462\). The first-coordinate distance for \(t\) alone is
+\(13025207/67234860\). These four distances refer to different tests.
+For example, at \(p=7\) the inputs \(7,5,2\) give a single exponent one
+at the first, second, and third labels respectively. Their product
+divisibility indicators at \(7\) coincide. The last projection of \(P\)
+illustrates the observable of Gorodetsky's Corollary~2.5 (which omits
+a fixed initial segment of primes in its general statement), while the
+first-coordinate example has the observable of Tenenbaum's Theorem~1.
+The finite figures illustrate these projections without testing their
+asymptotic constants.
+
+The accompanying \texttt{verify.py} recomputes these fractions, the
+individual sign changes and the mixed means using integer arithmetic.
+\texttt{certificate.json} records its output. The Lean file in
+\texttt{lean/} proves four auxiliary finite statements: a lower bound on
+weighted draws without replacement, the overlap identity, detection of a
+monotone-box boundary, and the weighted moment inequality on actual
+congruence cells. The CRT truncation, the asymptotic comparisons, and the
+Poisson summation arguments above have paper proofs.
+
+\begin{thebibliography}{99}
+\bibitem{Ford} K. Ford, Joint Poisson distribution of prime factors in sets,
+\emph{Math. Proc. Cambridge Philos. Soc.} \textbf{173} (2022), 189--200.
+\href{https://doi.org/10.1017/S0305004121000499}{Journal};
+\href{https://arxiv.org/abs/2006.12650}{arXiv:2006.12650}.
+\bibitem{Gorodetsky} O. Gorodetsky, A Kubilius model for sieve-theoretic
+sequences, \emph{Anal. Math.} (2026).
+\href{https://doi.org/10.1007/s10476-026-00178-w}{Journal};
+\href{https://arxiv.org/abs/2608.14190}{arXiv:2608.14190}.
+\bibitem{Kubilius} J. Kubilius, \emph{Probabilistic Methods in the Theory
+of Numbers}, 2nd Russian ed., Vilnius, 1962.
+English translation, Translations of Mathematical Monographs \textbf{11},
+Amer. Math. Soc., 1964.
+\href{https://doi.org/10.1090/mmono/011}{AMS edition}.
+\bibitem{Rosser} J. B. Rosser and L. Schoenfeld, Approximate formulas for
+some functions of prime numbers, \emph{Illinois J. Math.} \textbf{6} (1962),
+64--94. \href{https://doi.org/10.1215/ijm/1255631807}{Journal}.
+\bibitem{Tenenbaum} G. Tenenbaum, Crible d'\'Eratosth\`ene et mod\`ele de
+Kubilius, in \emph{Number Theory in Progress}, de Gruyter, 1999,
+1099--1129. \href{https://tenenb.perso.math.cnrs.fr/PPP/EK.pdf}{Author's corrected text}.
+\bibitem{TenenbaumJoint} G. Tenenbaum, Note sur les lois locales conjointes
+de la fonction nombre de facteurs premiers, \emph{J. Number Theory}
+\textbf{188} (2018), 88--95.
+\href{https://doi.org/10.1016/j.jnt.2018.01.005}{Journal};
+\href{https://arxiv.org/abs/1710.04877}{arXiv:1710.04877}.
+\bibitem{Uzdavinis} R. V. U\v zdavinis, On the joint distribution of values
+of additive arithmetic functions of integral polynomials (Russian),
+\emph{Trudy Akad. Nauk Litov. SSR Ser. B}, no.~1(21) (1960), 5--29.
+Bibliographic details in \cite[ref.~25]{Gorodetsky}.
+\end{thebibliography}
+\end{document}

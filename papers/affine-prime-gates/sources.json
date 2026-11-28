@@ -1,0 +1,146 @@
+{
+  "format_version": 1,
+  "hash_algorithm": "SHA-256 on unmodified member bytes",
+  "scope": "Source provenance for this paper. Archived materials are identified, not redistributed. All archive names and member names are relative identifiers.",
+  "archives": [
+    {
+      "archive": "formal_lab-第五十六阶段.zip",
+      "role": "Original arithmetic manuscripts and recorded finite example",
+      "sha256": "051af5c6a05226190aa35d211dc4697bb7a10f0936f447b7057483056ab7338c",
+      "members": [
+        {
+          "member": "formal_lab/stage49/law.md",
+          "sha256": "a88aa6a49b82de18bdf5f73597ef62ced920c9aced9456f54f142bcc06e8e9cc"
+        },
+        {
+          "member": "formal_lab/stage49/law-target-v1.md",
+          "sha256": "732d406a39c561ce40b9f164189133a87803e446fc4a0acd12f780ab961f1b5e"
+        },
+        {
+          "member": "formal_lab/stage49/band.md",
+          "sha256": "34c008b14ff49490cf46631c2425de73fb3d36b93fa8e243f569233a60a4c396"
+        },
+        {
+          "member": "formal_lab/stage49/smooth.md",
+          "sha256": "cc5cc153a1d23423ef98860fa14ce1e4c6a3044e81c328695be18caa516e0200"
+        },
+        {
+          "member": "formal_lab/stage50/arith-mark.md",
+          "sha256": "0628bb9de5bfb01e936d6793b5630ce17ed22c66fecb2738d0d35437d9c38e92"
+        },
+        {
+          "member": "formal_lab/stage51/arith-pivot.md",
+          "sha256": "7a52847d6adb383b166c43a85fe6ba9e9b03a61250d9e1ef8047d2b50758a315"
+        },
+        {
+          "member": "formal_lab/stage53/arith-tags.md",
+          "sha256": "5fa64c66498a0a95614fa88407e31ef2c3f9e264b311b0efea450bf7847e1ba3"
+        },
+        {
+          "member": "formal_lab/stage54/arith-shell-target-v1.md",
+          "sha256": "10036f84394dc82ed919cace7ed14224c5917d96e8fc03a481541c4d59296e17"
+        },
+        {
+          "member": "formal_lab/stage54/arith-shell.md",
+          "sha256": "0d9ea6da86164fac56e3ec3f036b14ad573904bf4af9e5ed51a77bddb246c0dc"
+        },
+        {
+          "member": "formal_lab/stage55/arith-law-target-v1.md",
+          "sha256": "41fa373ed26056ad77a7456371381cf257a65c70bdd967f26f7ca37bb8bdecad"
+        },
+        {
+          "member": "formal_lab/stage55/arith-law.md",
+          "sha256": "914463f25aee93ef00eca39a73964dcda6fbc710350bf9483fe45423df23c2b8"
+        },
+        {
+          "member": "formal_lab/stage55/arith-shell.md",
+          "sha256": "38da21c3ab067ea1c7f6fb6749458b4697d52fe72c4ab851c9943f7170b8322a"
+        },
+        {
+          "member": "formal_lab/stage55/arith-outer-target-v1.md",
+          "sha256": "fb2c48a268dc5946ddf957f7a6987ec95992299889ddc28d4b786df4aa9234b3"
+        },
+        {
+          "member": "formal_lab/stage55/arith-outer.md",
+          "sha256": "275417031ec71304297807ca6020864827dde03d0d060b290ccae48fccc2e9c8"
+        },
+        {
+          "member": "formal_lab/stage56/arith-target-v1.md",
+          "sha256": "a96f45ceaeb40860bb581353e8a07d5a62c36270db62bcfa7096153ddede77fd"
+        },
+        {
+          "member": "formal_lab/stage56/arith-split.md",
+          "sha256": "eb76669fee00dc9c8282f16ac93c34e5b0f8b6db840f0fce2c3f58cad4481c19"
+        },
+        {
+          "member": "formal_lab/stage56/arith-gate.md",
+          "sha256": "2471ea300565146e52d25cf68c697d82424ee46eee4eaf53e628305f23f17064"
+        },
+        {
+          "member": "formal_lab/stage56/arith-run.json",
+          "sha256": "5812d95dfa71c32c9f1dc081fb4f146beddb545612d2d3a5e5e17493de0c0862"
+        }
+      ]
+    },
+    {
+      "archive": "第48至49阶段独立审查附件.zip",
+      "role": "Independent mathematical review and verification records",
+      "sha256": "858d65d9458da582e5dd375eb2a6bb91676f9ded60865e21724fdc4b00d6b6af",
+      "members": [
+        {
+          "member": "arithmetic49/report.md",
+          "sha256": "f8349c560f0bfa267dc47d61803dfdca4c0a1d05e6add37d1d0ec0fff4c7cb3c"
+        }
+      ]
+    },
+    {
+      "archive": "第54阶段独立审查附件.zip",
+      "role": "Independent mathematical review and verification records",
+      "sha256": "05bce579d6b40b85739179eab9ba794eb8a09e9820c703646ec9b0e354ec2d64",
+      "members": [
+        {
+          "member": "arithmetic/report.md",
+          "sha256": "fbbfb94ad68404d4b0505e696b961b9e2a62033920f4a3883060d7a7fa539e62"
+        }
+      ]
+    },
+    {
+      "archive": "第55阶段独立审查附件.zip",
+      "role": "Independent mathematical review and verification records",
+      "sha256": "282694e70577654ecf4de602b2eb5cf7f401328aba6e8c2f1590c7046693c49f",
+      "members": [
+        {
+          "member": "arithmetic/report.md",
+          "sha256": "4b13df3abc9b05b284996e9b81cbbd3aeb6d0035a54066f38ea049677678850f"
+        },
+        {
+          "member": "arithmetic/finite_checks.json",
+          "sha256": "4bf0c3e885f0554d11f6f52ac377cb2e460d0907eafdcff595836d27ca20f543"
+        },
+        {
+          "member": "arithmetic/LawScale.lean",
+          "sha256": "7db17029989fd8a91fe3ab45b8e86435eaac24ed7980ee783913878fc0f53f43"
+        }
+      ]
+    },
+    {
+      "archive": "第56阶段独立审查附件.zip",
+      "role": "Independent mathematical review and verification records",
+      "sha256": "45d25df9e2930a1934a3adf76553a4825b33e568b4b6b1aaf03640ed52e53431",
+      "members": [
+        {
+          "member": "arithmetic/report.md",
+          "sha256": "e37a9711805ee164555510c3282cb44adb10813042e70e31fc36189bb7cd203d"
+        },
+        {
+          "member": "arithmetic/finite_checks.json",
+          "sha256": "b2eb9d868d425b189a06fe538147408d9c980a0a16cf58d1128e3aae6ec55209"
+        },
+        {
+          "member": "arithmetic/GateMoment.lean",
+          "sha256": "8c97ba508e7c3ce5da4a5348152a70d4969d9edbf98a56551f60f87c3f2211d9"
+        }
+      ]
+    }
+  ]
+}

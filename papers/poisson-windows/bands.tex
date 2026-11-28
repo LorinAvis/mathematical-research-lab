@@ -1,0 +1,80 @@
+\section{Tail crossings on a logarithmic band}\label{sec:bands}
+\begin{proof}[Proof of Theorem~\ref{th:freq}]
+Write $\Delta_d(x)=|\PP(Y_d>x)-\PP(W>x)|$.
+First let $p=1$. For fixed $y,w>0$ their indicators differ on the
+half-open interval between them. Its log length inside $[t,2t]$ is
+at most $|y-w|/t$, and also at most $2t|y^{-1}-w^{-1}|$, by
+$1/x\le2t/x^2$ on the band. Tonelli and Lemma~\ref{lem:loss} give
+\[
+ \int_t^{2t}\Delta_d(x)\,\frac{dx}{x}
+       \ll2^{-\gamma d}\min(t,t^{-1}).
+\]
+Put $t=2^dv$, $L=\log_2(1/v)$, and sum separately over $d<L$
+and $d\ge L$. The two geometric sums are
+$O(v\,2^{(1-\gamma)L})$ and $O(v^{-1}2^{-(1+\gamma)L})$.
+The reference correction in Section~\ref{sec:phase} is $O(v)$ on the
+band. This proves the absolute-mean endpoint.
+
+For $1<p\le\infty$, let $N=\{1/2\le Y/W\le2\}$. Given the stopped
+counts define
+\[
+ J(x)=\PP(N,\ \min(Y,W)\le x<\max(Y,W)\mid\mathcal C).
+\]
+Pathwise $T_{\rm loss}\ge1-\min(Y,W)/\max(Y,W)$. Thus
+$\int J(x)\,dx/x\le2A$ since $b\le2(1-e^{-b})$ for
+$0\le b\le\log2$. On a near crossing, $W\in[x/2,2x]$, and
+\[
+ T_{\rm loss}\ge\tfrac12|\log(W/x)|,\qquad
+ T_{\rm loss}\ge |W-x|/(2x).
+\]
+The second inequality follows from $1-W/x$ on $W\le x$ and
+$1-x/W$ on $W>x$.
+
+By Proposition~\ref{prop:phase}, conditionally on the stopped counts
+$W=B'2^{U_0}$, where $B'=Bg$ and $U_0$ is independent of
+$(B',\mathcal C)$. Its physical density has the version
+\[
+ f(w\mid\mathcal C)=\frac1{aw}\PP(w/2<B'\le w\mid\mathcal C)
+  \le C_m w^{m-1}\E(W^{-m}\mid\mathcal C),\qquad w>0 .
+\]
+Endpoints can be interchanged a.e.; here $(B')^{-m}\le2^m W^{-m}$.
+The density of $\log W$ is at most $1/a$. Put
+$B_m=1+\E(W^{-m}\mid\mathcal C)$. On $x\in[t,2t]$ split the near
+crossings at $|W-x|\le u$: the inside probability is
+$\le C_m t^{m-1}B_m u$ by restricting to $[x/2,2x]$, while the
+outside probability is $\le2x A/u$. Optimize over $u>0$ and repeat
+in log coordinates with the uniform log-density bound to obtain
+\[
+ \sup_{[t,2t]}J\le C_m A^{1/2}\min(1,t^{m/2}B_m^{1/2}).
+\]
+If $A=0$ the bound is immediate. Apply
+$\int J^p\le(\sup J)^{p-1}\int J$ before taking expectation. With
+$r=(1+1/p)/2$ and $k=m(1-1/p)/2$ this yields
+\[
+ \|J\|_{L^p([t,2t],dx/x)}
+ \le C_m A^r\min(1,t^k B_m^{(1-1/p)/2}).
+\]
+For $p=\infty$ use the displayed pointwise supremum bound; it
+holds at each threshold individually. Apply Lemma~\ref{lem:loss},
+\eqref{eq:tilt} with this $r$, and \eqref{eq:rev}. The extra $B_m$
+has every fixed moment under the hybrid law by conditional Jensen,
+the moment bound for $X^{-1}$, and the last-excess estimate for
+$g^{-1}$. Treat the two alternatives of the minimum separately.
+H\"older with $b/r>1$, followed by Minkowski, gives
+\[
+ \|\E J\|_{L^p([t,2t],dx/x)}
+ \le C_{m,p}\,2^{-\xi_p d}\min(1,t^k).
+\]
+For far crossings, $T_{\rm loss}\ge1/2$ and
+$\min(Y,W)\le2t$. Lemma~\ref{lem:loss} and the original, untilted
+inverse moments give the pointwise band bound
+$C_j\min(2^{-\gamma d},t^j)$ for every fixed positive integer $j$.
+For $t=2^dv$, choose $k>\xi_p$. Splitting the near sum at $d=L$
+gives $O_p(v^{\xi_p})$. Splitting the far sum at
+$d=jL/(j+\gamma)$ gives $O_j(v^{j\gamma/(j+\gamma)})$; since
+$\xi_p<\gamma$, choose a fixed $j$ making this exponent larger than
+$\xi_p$. Each integer rounding affects only a constant. Sum the
+nonnegative bounds, apply the triangle inequality on the band, then
+add the $O(v)$ reference correction. The argument for $p=\infty$
+also applies to $1/2<v<1$ and bounds the individual $R(v)$.
+\end{proof}

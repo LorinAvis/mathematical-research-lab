@@ -1,0 +1,174 @@
+\section{Inverse moments and rare prefixes}\label{sec:mom}
+\begin{lemma}[Occupation and pivot bounds]\label{lem:rank}
+Let $U_d=\sum_{j\ge0}2^{j-N_j-d}$. Then $\E_{P_d}U_d^m\le m!27^m$
+and, for every integer $m\ge1$,
+\[
+ \E(2^dT_d)^{-m}\le I_m,\qquad
+ I_m=2^{m(m+1)/2}(108/a)^m.
+\]
+For any deterministic block-count sequence of infinite total count
+and finite dominating span, the conditional inverse moment of its
+whole-line length is at most
+\[
+ C_m\left(\sum_{j\ge0}2^{j-N_j}\right)^m,\qquad
+ C_m=2^{m(m+1)/2}(4/a)^m/m! .
+\]
+\end{lemma}
+\begin{proof}
+The costs are $2^{-y}$ from ordinary height $y=d+N_j-j\ge1$ and
+$2^{1-z}$ from conditioned height $z=1+d+N_j-j\ge1$.
+Before ordinary killing, $2^{-y}$ has conditional next value
+$2e^{-1/2}2^{-y}$. Stop at the minimum of the first zero and $n$,
+then let $n$ increase. The stopped variable is bounded by one and ends
+at one, so the mean accumulated cost is
+$(1-2^{-y})/(2e^{-1/2}-1)<5$. From a visit to conditioned height $b$,
+the chance of taking two points and thus going to $b+1$ is
+$(b+1)/(2eb)$. The chance of ever returning from $b+1$ is at most
+$b/(b+1)$ by the likelihood on first-hitting paths. Consequently the
+expected number of visits to $b$ from any state is at most $2eb$.
+The conditioned cost has mean at most $\sum_b2^{1-b}2eb=8e$.
+Starting in either state, the full future mean cost is less than 27.
+Summing products of $m$ costs at weakly increasing times gives at most
+$27^m$ by induction, conditioning on the first time and allowing the next
+one to be equal. Tonelli's theorem and the $m!$ permutations give the
+claimed moment bound.
+
+Condition on all block counts. Sample $m$ independent pairs of fair
+labellings of the \emph{same} point sequence. For point number $s$ (in
+exchangeable, position-independent order inside its block), its vector
+of differences has independent coordinates with maximum atom $1/2$.
+On a $k$-dimensional subspace there are $k$ coordinates determining all
+the others. Thus the conditional probability that a new column does not
+increase rank is at most $2^{-(m-k)}$. Full rank is reached a.s. If
+$s_1<\dots<s_m$ are its successive rank-increasing indices, the
+probability of prescribed indices is at most
+$2^{m(m+1)/2-\sum_i s_i}$, by multiplying these bounds between
+successive pivots. Conditional on all labels and all nonpivot positions,
+the difference vector is a translate of an integer, nonsingular linear
+map of the pivot positions. Its determinant has absolute value at least
+one. In block $j(s)+1$ a point has density at most $2^{j(s)+1}/a$.
+Thus the chance that all differences lie in $[-\delta,\delta]$ is at
+most $(4\delta/a)^m\prod_i2^{j(s_i)}$ given the chosen labels.
+Sum over successive pivots, using
+\[
+ \sum_s 2^{j(s)-s}
+ =\sum_{j\ge0}2^j\!\!\sum_{N_j<s\le N_{j+1}}\!2^{-s}
+ \le\sum_{j\ge0}2^{j-N_j}
+\]
+and the bound $(\sum x_s)^m/m!$ on the elementary symmetric sum.
+If $p_k$ are the grid-cell probabilities of the fair law for fixed
+positions, its $m$ same-cell collision probabilities multiply to
+$(\sum p_k^2)^m$. Each collision entails a difference at most $\delta$.
+The number $n$ of occupied cells satisfies
+$1\le n\sum p_k^2$ and $n\delta\le|K+[-2\delta,2\delta]|$.
+Taking $\delta\downarrow0$, compactness and Fatou give the conditional
+claim, including the exclusion of zero length whenever the displayed
+bound is finite. Multiply by $2^{-dm}$ and use the occupation bound.
+\end{proof}
+
+\begin{lemma}[A deterministic cut]\label{lem:prefix}
+At an integer $j$, let $T^{(j)}$ be the whole-line length of the suffix
+in its own units. For an event $B$ determined by the first $j$ blocks,
+real $q>0$, $u=2^q$ and $I'_q=I_{\lceil q\rceil}^{q/\lceil q\rceil}$,
+\[
+ \E_{P_d}\!\left[(2^{j-d}/T^{(j)})^q\one_B\right]
+ \le \frac{u I'_q}{u-1}\E_P[u^{N_j}\one_B].
+\]
+\end{lemma}
+\begin{proof}
+On the full path space $zQ_z=\sum_{k=0}^{z-1}P_k$. To see this, fix
+a cylinder of length $j$ and let $m=-\min_{0\le i\le j}\xi_i$.
+The density of $P_k$ relative to an ordinary prefix is one for $k>m$,
+$1+m+\xi_j$ for $k=m$, and zero for $k<m$. Summation gives the
+Doob density times $z$ if $m<z$, and zero otherwise. The formula
+extends from cylinders by uniqueness for finite measures. Before the
+first drop to $-d$ the remaining depth is $\ell=d+N_j-j$, the prefix
+likelihood is one and $\E T_\ell^{-q}\le I'_q u^\ell$ by
+Lemma~\ref{lem:rank}. On surviving switched paths the prefix likelihood
+is $z=1+d+N_j-j$. Its suffix under $Q_z$ has inverse moment at most
+$I'_q(u^z-1)/(z(u-1))$. Multiplying by $u^{j-d}$ gives the stated
+bound on the two disjoint branches relative to the same $P$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:small}]
+Temporarily index blocks from zero. For $1<b<2$ let $c_b=1-b/2$ and
+$b_j=\lfloor c_b b^j\rfloor$. After the last block exceeding its cap,
+the remaining span in the original units is at most
+$\sum_{j\ge0}2^{-j}b_j\le1$. Let $J$ be the number of blocks through
+that last excess, zero if there was none. The independent Poisson-plus-one
+domination and summable factorial tails imply $J<\infty$ a.s. Discard
+all choices in the first $J$ blocks. For $Y_d$ this retains
+$2^{d-J}T^{(J)}$ and for $g$ it costs at most a factor $2^{N_J}$ in
+the reciprocal. For $J=j+1$ remove the future restrictions, retaining
+only the excess in block $j$. Apply Lemma~\ref{lem:prefix} at the
+\emph{deterministic} time $j+1$. Tilting by $u^{N_{j+1}}$ gives mass
+$A^{j+1}$ and changes each count to $Z\sim\Pois(u)$, where
+$A=\exp(u-1)$. Thus
+\begin{equation}\label{eq:caps}
+ \sup_d\E Y_d^{-q}\le \frac{uI'_q}{u-1}
+ \left(1+\sum_{j\ge0} A^{j+1}\PP(Z>b_j)\right).
+\end{equation}
+The same upper bound for $g$ holds without the prefactor, by the
+ordinary count tilt and the rejection just described. For $W=Xg$,
+independence and $\E X^{-q}\le I'_q$ give the required transfer.
+The last inequality follows from monotone convergence in the reverse
+construction below. For $p_0=(u-1)/\log b$, the sum in
+\eqref{eq:caps} is at most
+$A^2(A-1)^{-1}c_b^{-p_0}\E Z^{p_0}$, by summing the geometric
+series over $c_b b^j<Z$. Use $x^{p_0}\le(p_0/e)^{p_0}e^x$ and
+$\E e^Z=e^{u(e-1)}$. For $q\ge4$ take $b=2(1-1/q)$, so
+$c_b=1/q$ and $p_0=u/a+O(u/q)$. Taking logarithms yields
+$qu+O(u\log q)$ since $\log I'_q=O(q^2)$.
+
+For the reverse inequality, take $j$ ordinary blocks and write
+$N=N_j$. Every chosen prefix point is at least $2^{-j}$, so a prefix
+of sum at most one contains at most $2^j$ points. Encoding its sorted
+labels and padding with zeros gives at most $(N+1)^{2^j}$ admissible
+choices. In particular $g\le2^{-N}(N+1)^{2^j}$. Restrict to the
+event $A_j$ that the first block has at least $j$ points. For $d\ge1$
+all these prefixes are ordinary, with remaining depth $\ell=d+N-j$.
+For $d=0$ the prefix likelihood is $z=1+N-j$ and the component
+$P_{z-1}$ of $Q_z$ has weight $1/z$. Restricting to this component
+cancels the likelihood exactly. On the resulting ordinary-prefix
+branch,
+\[
+ Y_d\le (N+1)^{2^j}2^{-N}X_\ell .
+\]
+Each admissible word has an entire translated suffix of length
+$2^{-j-\ell}X_\ell$; taking its union only decreases the volume.
+Here $X_\ell$ is independently sampled at the prescribed depth and
+$\E X_\ell\le\E X_0$ by Section~\ref{sec:phase}. After the $u^N$
+tilt let $p_j=\PP(\Pois(u)\ge j)$. Jensen's inequality for the inverse
+moment, the exponential and the logarithm then gives
+\[
+ \log\inf_d\E Y_d^{-q}\ge
+ (u-1)j+\log p_j-q2^j\log(1+uj/p_j)-q\log\E X_0.
+\]
+Indeed $\E(N\mid A_j)\le uj/p_j$ under the tilt. The same lower
+bound for $g$ holds with the last term omitted; $W$ follows by
+independence and Jensen. With
+$j=\lfloor q-3\log_2(q+1)\rfloor$, $p_j\to1$, giving
+$qu-O(u\log q)$ uniformly.
+
+For either small-value event take $q=(\log t-\log\log t)/a$ in
+Markov's inequality. Its log-probability upper bound gives the asserted
+lower bound on $-\log\PP$. In the opposite direction choose
+\[
+ j=\left\lfloor(\log t-4\log\log t)/a\right\rfloor,\quad
+ n=\left\lceil(t+t/(\log t)^2)/a\right\rceil,\quad
+ C=\max(1,2\E X_0).
+\]
+Given $N=n$, the first-block count is $\mathrm{Bin}(n,1/j)$, whose
+mean is much larger than $j$ and whose variance is at most its mean;
+therefore $\PP(A_j\mid N=n)\to1$. Also
+$\log C+2^j\log(n+1)<an-t$ eventually. On the ordinary-prefix
+branch the cost for $Y_d$ of additionally restricting $X_\ell\le C$
+is a conditional probability at least $1/2$. The corresponding event
+for $W$ uses the independent $X\le C$, and $g$ needs only the prefix.
+Hence even the strict small-value probability is at least
+$(1-o(1))e^{-j}j^n/(2n!)$, uniformly in $d$. Stirling's formula
+gives $n\log(n/j)-n+j+O(\log n)$ for its negative logarithm up to an
+additive bounded term. Substitution of $j,n$ gives the claimed constant
+$-1$ and error $O(t\log\log t/\log t)$. The Markov bound has the
+same error, completing the proof.
+\end{proof}

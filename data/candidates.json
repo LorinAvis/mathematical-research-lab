@@ -1,0 +1,182 @@
+[
+  {
+    "id": "S24-EDGE-CURVE-EQ",
+    "en": "A narrow divisor window for three arithmetic weights",
+    "zh": "两种算术符号及合计的完整临界命中曲线",
+    "assessment": [
+      "Weighted extension of the Gaussian divisor window. The complete quotient shell is essential; a single row has a counterexample. Separate paper after spelling out transfer.",
+      "加权推广。须在整个商壳上转移，固定单行有反例。宜在补齐转移细节后独立成文。"
+    ]
+  },
+  {
+    "id": "S26-TAIL",
+    "en": "Exact quadratic-energy tail",
+    "zh": "条件能量的大值概率精确首项",
+    "assessment": [
+      "Model theorem. Implicit renewal supplies the general limit; evaluating the same-environment numerator supplies the constant. Paper 4.",
+      "模型定理。隐更新定理给出极限形式，同环境移位重叠给出数值常数。见第四篇。"
+    ]
+  },
+  {
+    "id": "S35-DIMENSION",
+    "en": "Exact dimension of the limiting high-energy spectrum",
+    "zh": "高能量极限频谱的精确局部维数",
+    "assessment": [
+      "Model theorem. Local dimension is log 2 almost everywhere for the limiting spectral measure. Combine with construction of the microscopic limit.",
+      "模型定理。极限谱测度几乎处处的局部维数为 log 2。宜与微观极限构造合刊。"
+    ]
+  },
+  {
+    "id": "S35-HIT-CRITICAL",
+    "en": "Right-hand linear order of critical hitting",
+    "zh": "Arratia 命中概率的右侧线性阶",
+    "assessment": [
+      "Strengthens the qualitative transition for a fixed target. Combine with the finite-target coefficient in paper 2.",
+      "将定性相变加强为右侧线性阶。与多目标系数合为第二篇。"
+    ]
+  },
+  {
+    "id": "S36-COEFFICIENT",
+    "en": "First-order coefficient for finitely many targets",
+    "zh": "固定有限靶集的首项系数",
+    "assessment": [
+      "Model theorem. All targets use one environment; repeated targets impose the same event. Paper 2.",
+      "模型定理。所有目标共享同一环境，重复目标对应同一个事件。见第二篇。"
+    ]
+  },
+  {
+    "id": "S41-CLUSTER",
+    "en": "Dyadic coverage has the full unit interval as its cluster set",
+    "zh": "预定二进尺度上的可达比例聚点恰为单位区间",
+    "assessment": [
+      "Geometric strengthening for a conditioned path. Combine with the endpoint and counting theorems.",
+      "条件路径上的几何加强，可与端点振荡和计数定理合刊。"
+    ]
+  },
+  {
+    "id": "S41-ENDPOINT",
+    "en": "Recurrence and both oscillatory endpoints",
+    "zh": "单位间距尾的再现及零端密度的完整振荡",
+    "assessment": [
+      "The model-specific positive-area construction and restart give zero and one as endpoints. Companion to paper 1.",
+      "正面积构造和重启给出两端振荡。宜作第一篇的姊妹稿。"
+    ]
+  },
+  {
+    "id": "S41-FREQUENCY",
+    "en": "A one-time high-coverage frequency",
+    "zh": "高占比尺度单时刻概率的精确平方根渐近",
+    "assessment": [
+      "Identifies the coefficient for actual coverage. A check of the transition from any fixed positive barrier is required.",
+      "识别真实覆盖频率的系数。须保留任意正障碍到整数网点的过渡证明。"
+    ]
+  },
+  {
+    "id": "S42-RENEWAL",
+    "en": "Pathwise growth and a half-normal limit for coverage counts",
+    "zh": "临界子和集高占比尺度计数的逐路径指数与半正态极限",
+    "assessment": [
+      "Model transfer from a known renewal clock. Keep conditioning, time scale and coefficient together.",
+      "将已有更新时钟的极限传给真实计数，须保留条件律、尺度和同一系数。"
+    ]
+  },
+  {
+    "id": "S49-INTERVAL",
+    "en": "Full support and unique quantiles at fixed depth",
+    "zh": "固定深度覆盖率的全支持与分位数唯一性",
+    "assessment": [
+      "Model-specific regularity. Combine with continuity and absolute continuity results.",
+      "模型专属的正则性，与连续性及绝对连续性合写。"
+    ]
+  },
+  {
+    "id": "S50-DENSITY",
+    "en": "Absolute continuity of fixed-depth coverage",
+    "zh": "每个固定深度的窗内覆盖率有概率密度",
+    "assessment": [
+      "Model-specific distribution theorem. A density need not be everywhere continuous.",
+      "模型专属分布定理，所给密度按几乎处处意义理解。"
+    ]
+  },
+  {
+    "id": "S50-LOGMASS",
+    "en": "A BV density for logarithmic whole-line mass",
+    "zh": "整线子和集对数质量的 BV 密度",
+    "assessment": [
+      "Regularity theorem. Distinguish whole-line length from the length clipped to a unit window.",
+      "正则性定理。对象是整线质量的对数，单位窗截取需要另行论证。"
+    ]
+  },
+  {
+    "id": "S51-BALANCE",
+    "en": "Conditional balance at the window endpoint",
+    "zh": "窗端与窗内覆盖率的条件恒等式",
+    "assessment": [
+      "Model identity, naturally a lemma in the window programme.",
+      "模型内的条件恒等式，适合作为随机窗合稿引理。"
+    ]
+  },
+  {
+    "id": "S51-DEPTHSHIFT",
+    "en": "An exact depth shift from an empty prefix",
+    "zh": "空前缀导致的精确深度转移",
+    "assessment": [
+      "Model identity from the prefix law. Useful as a structural lemma.",
+      "从空前缀得到的深度转移恒等式，适合作为结构引理。"
+    ]
+  },
+  {
+    "id": "S51-ENTRANCE",
+    "en": "Multiplicative entrance identity at a real cut",
+    "zh": "全深度和在任意实数切口的乘积分解",
+    "assessment": [
+      "Factorization theorem for the summed depth law. The cut is a real parameter.",
+      "对全深度和的分解定理，切口可以取任意实数。"
+    ]
+  },
+  {
+    "id": "S51-LIMIT",
+    "en": "Product limit for normalized depth windows",
+    "zh": "归一化深度观测的乘积极限",
+    "assessment": [
+      "Model limit and coupling behind the frequency expansion in paper 1.",
+      "真实观测的模型极限和耦合，作为第一篇频率展开的基础。"
+    ]
+  },
+  {
+    "id": "S51-THRESHOLD",
+    "en": "Small thresholds and uniform inverse moments",
+    "zh": "小阈值主项和深度一致负矩",
+    "assessment": [
+      "Leading threshold law for the model. Later rates and constants are indexed separately.",
+      "模型的小阈值主项。后续指数与常数另附源证。"
+    ]
+  },
+  {
+    "id": "S51-UNIFORM",
+    "en": "Uniform logarithmic phase and the constant term",
+    "zh": "均匀对数相位与小阈值常数项",
+    "assessment": [
+      "The phase cancels a potential periodic term. Combine with the product construction in paper 1.",
+      "均匀相位消除周期项。与反序乘积分解合入第一篇。"
+    ]
+  },
+  {
+    "id": "S52-FACTOR",
+    "en": "An independent uniform factor in the reverse coupling",
+    "zh": "反序耦合内的独立均匀因子",
+    "assessment": [
+      "Equivalent phase factorization also appeared in the stage-51 review. Counted once.",
+      "与第 51 阶段外审的相位分解等价，登记一次。"
+    ]
+  },
+  {
+    "id": "S52-RATE",
+    "en": "An explicit power remainder for small thresholds",
+    "zh": "小阈值频率渐近式的显式幂次误差",
+    "assessment": [
+      "First explicit rate in this series. Stronger later bounds apply to the same observable.",
+      "本系列最早的显式幂误差，后续更强的界作用于同一观测量。"
+    ]
+  }
+]

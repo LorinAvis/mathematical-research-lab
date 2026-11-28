@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "poisson-windows",
+    "en": "Small values and threshold frequencies for conditioned Poisson subsum sets",
+    "zh": "临界泊松子和集的随机窗长与覆盖频率",
+    "field": [
+      "Probability · Random sets",
+      "概率论 · 随机集"
+    ],
+    "description": [
+      "A two-sided small-value law, the mean endpoint, and exponents for every finite scale norm.",
+      "小窗长的双边渐近、临界平均端点与全部有限阶尺度范数的收敛指数。"
+    ],
+    "formula": "|R(v)|\\leq 7900v^{\\alpha}",
+    "stages": "51–56"
+  },
+  {
+    "slug": "multitarget-hitting",
+    "en": "Near-critical simultaneous hitting for scale-invariant Poisson subsums",
+    "zh": "有限多目标临界命中定理",
+    "field": [
+      "Probability · Critical phenomena",
+      "概率论 · 临界现象"
+    ],
+    "description": [
+      "A positive first-order coefficient for hitting any fixed finite family of targets in one environment.",
+      "给定有限个目标，在同一个点列中同时命中的概率具有正的一阶系数。"
+    ],
+    "formula": "\\lambda_c=1/\\log 2",
+    "stages": "35–36"
+  },
+  {
+    "slug": "affine-prime-gates",
+    "en": "Prime valuations of affine forms and signed averages with counting constraints",
+    "zh": "多仿射式素因子联合分布与局部门槛",
+    "field": [
+      "Number theory · Sieve methods",
+      "数论 · 筛法"
+    ],
+    "description": [
+      "A joint valuation comparison and a signed short-interval estimate retaining two actual counting constraints.",
+      "联合赋值的比较定理，以及保留两道实际计数门槛的短区间有符号估计。"
+    ],
+    "formula": "v_p(a_i n+b_i)",
+    "stages": "53–56"
+  },
+  {
+    "slug": "energy-tail",
+    "en": "The quadratic energy of a Poisson Bernoulli convolution",
+    "zh": "随机子和密度的精确能量尾常数",
+    "field": [
+      "Probability · Fourier analysis",
+      "概率论 · 傅里叶分析"
+    ],
+    "description": [
+      "The first-order tail of the squared density, with an explicit constant from an overlap in the same environment.",
+      "对同一环境中的密度重叠作积分，求出平方能量尾概率的显式首项。"
+    ],
+    "formula": "t\\,\\mathbb P(H>t)\\to \\frac{e^{-\\gamma_E}}{\\pi(1-\\log 2)}",
+    "stages": "26"
+  }
+]

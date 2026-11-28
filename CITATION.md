@@ -1,0 +1,15 @@
+# How to cite this candidate
+
+Cite the public byline **三色堇 (@LorinAvis)**, followed by the manuscript title, year, version and theorem or section. LorinAvis directed the project. The mathematical and editorial contributions of AI systems are detailed in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+
+引用当前本地审阅稿时，请注明题名、版本、年份及所引定理或附录。7900 的增量另请注明 ChatGPT 提出、项目发起人转交、独立 Codex 审查复核。
+
+三色堇 (@LorinAvis). *Small values and threshold frequencies for conditioned Poisson subsum sets*. Working manuscript, v0.1.0-rc.2, 2026. [Manuscript](papers/poisson-windows/paper.pdf)
+
+三色堇 (@LorinAvis). *Near-critical simultaneous hitting for scale-invariant Poisson subsums*. Working manuscript, v0.1.0-rc.2, 2026. [Manuscript](papers/multitarget-hitting/paper.pdf)
+
+三色堇 (@LorinAvis). *Prime valuations of affine forms and signed averages with counting constraints*. Working manuscript, v0.1.0-rc.2, 2026. [Manuscript](papers/affine-prime-gates/paper.pdf)
+
+三色堇 (@LorinAvis). *The quadratic energy of a Poisson Bernoulli convolution*. Working manuscript, v0.1.0-rc.2, 2026. [Manuscript](papers/energy-tail/paper.pdf)
+
+[BibTeX](references.bib) · [Contribution statement](CONTRIBUTIONS.md)

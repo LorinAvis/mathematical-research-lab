@@ -1,0 +1,123 @@
+[
+  {
+    "stage": "52",
+    "symbol": "1/13",
+    "exponent": 0.07692307692307693,
+    "constant": 25000,
+    "label": [
+      "Initial explicit power",
+      "初次显式幂次"
+    ],
+    "id": "S52-RATE"
+  },
+  {
+    "stage": "53R",
+    "symbol": "p*",
+    "exponent": 0.2882222017523968,
+    "constant": 1300,
+    "label": [
+      "Critical coupling budget",
+      "临界耦合预算"
+    ],
+    "id": "S53-STOP"
+  },
+  {
+    "stage": "54R",
+    "symbol": "p*",
+    "exponent": 0.2882222017523968,
+    "constant": 639,
+    "label": [
+      "Improved old-exponent budget",
+      "旧指数常数改进"
+    ],
+    "id": "S54-WINDOW"
+  },
+  {
+    "stage": "54R",
+    "symbol": "β",
+    "exponent": 0.4049328350252,
+    "constant": 720000822,
+    "label": [
+      "Higher pointwise exponent",
+      "提高逐点指数"
+    ],
+    "id": "S54-WINDOW"
+  },
+  {
+    "stage": "55",
+    "symbol": "β",
+    "exponent": 0.4049328350252,
+    "constant": 28000,
+    "label": [
+      "Model-specific relative loss",
+      "真实窗相对损失"
+    ],
+    "id": "S55-FREQUENCY"
+  },
+  {
+    "stage": "55R",
+    "symbol": "β",
+    "exponent": 0.4049328350252,
+    "constant": 4500,
+    "label": [
+      "Independent review",
+      "独立审查"
+    ],
+    "id": "S55-FREQUENCY"
+  },
+  {
+    "stage": "55+",
+    "symbol": "β",
+    "exponent": 0.4049328350252,
+    "constant": 3675,
+    "label": [
+      "Supplementary budget",
+      "补遗预算"
+    ],
+    "id": "S55-FREQUENCY"
+  },
+  {
+    "stage": "56",
+    "symbol": "α",
+    "exponent": 0.4393938408974,
+    "constant": null,
+    "label": [
+      "Pointwise theorem",
+      "逐点定理"
+    ],
+    "id": "S56-POINT"
+  },
+  {
+    "stage": "56R",
+    "symbol": "α",
+    "exponent": 0.4393938408974,
+    "constant": 8400,
+    "label": [
+      "Explicit pointwise budget",
+      "独立量化常数"
+    ],
+    "id": "S56-POINT"
+  },
+  {
+    "stage": "56+",
+    "symbol": "α",
+    "exponent": 0.4393938408974,
+    "constant": 7900,
+    "label": [
+      "ChatGPT depth count",
+      "ChatGPT 改进层数预算"
+    ],
+    "id": "S56-POINT"
+  },
+  {
+    "stage": "RC",
+    "symbol": "α",
+    "exponent": 0.4393938408974,
+    "constant": 6850,
+    "label": [
+      "Release cross-review",
+      "定稿交叉复核"
+    ],
+    "id": "S56-POINT"
+  }
+]

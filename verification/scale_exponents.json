@@ -1,0 +1,39 @@
+{
+  "method": "rational log series with remainder, alternating exponential, certified bisection; outward decimal endpoints",
+  "alpha": [
+    "0.43939384089741",
+    "0.43939384089742"
+  ],
+  "beta": [
+    "0.40493283502522",
+    "0.40493283502523"
+  ],
+  "gamma": [
+    "0.80986567005045",
+    "0.80986567005046"
+  ],
+  "xi_2": [
+    "0.63033941288761",
+    "0.63033941288762"
+  ],
+  "linear_interpolation_p2": [
+    "0.62462975547393",
+    "0.62462975547394"
+  ],
+  "old_dimension_at_alpha": [
+    "0.15685702740761",
+    "0.15685702740762"
+  ],
+  "new_dimension_at_alpha": [
+    "0.09870798779185",
+    "0.09870798779186"
+  ],
+  "last_improvement_s": [
+    "0.46010893347386",
+    "0.46010893347387"
+  ],
+  "far_first_moment_exponent": [
+    "0.44747280610492",
+    "0.44747280610493"
+  ]
+}
