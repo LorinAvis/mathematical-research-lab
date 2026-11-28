@@ -48,7 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install typesetting packages
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-recommended texlive-latex-extra lmodern
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended lmodern
       - name: Fetch pinned Source Han fonts
         run: python3 tools/fetch_source_han.py "$RUNNER_TEMP/source-han"
       - name: Rebuild English papers from the source manuscripts
