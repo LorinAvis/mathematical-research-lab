@@ -1,5 +1,9 @@
 # Contributions and AI disclosure
 
+**Stages 67–68.** The initiator relayed ChatGPT proposals on normalization, critical tilting and many-to-one constructions. Codex assisted with mathematical research, derivations and Lean source in the project and with separate review, verification and bilingual editing. Phase67 and Chord68 come from project work. Bridge67 and Bridge68 come from separate review work. The note presents selected implications only. The independent roles are AI-assisted and carry no endorsement by external human referees.
+
+**第 67–68 期**　项目发起人转交了 ChatGPT 关于归一化、临界倾斜和多对一构造的建议。Codex 参与数学研究、证明、形式化、分角色复核和双语整理。Phase67 与 Chord68 来自项目研究，Bridge67 与 Bridge68 来自独立审查。提案与已推导的结论分别记录。
+
 **三色堇** is the display name of the project initiator (GitHub account **LorinAvis**), who coordinated the research, retained the stage archives, transmitted additional proposals and commissioned the independent review and publication preparation. The paper-specific credits distinguish the human role from the mathematical work performed by AI systems.
 
 ChatGPT proposed the 7900 refinement and the earlier logarithmic-transport proposal for 3675, as recorded in the window paper’s credits. The research programme used AI systems to propose statements and develop mathematical arguments and computational certificates over multiple stages. Separate Codex review sessions reconstructed proofs, tested boundary cases, performed literature searches, ran numerical and Lean checks, and produced the English manuscripts, Chinese editions and website. “Independent review” here denotes work in a separate review role with access to the evidence. Human expert peer review and journal acceptance have not been established.

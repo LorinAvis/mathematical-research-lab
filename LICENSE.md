@@ -7,5 +7,3 @@
 - **第三方材料**保留各自的许可与归属，包括 KaTeX、字体、构建工具和引用文献。书目和引文链接指向各原始来源。数学事实及任何未受本项目可授权权利约束的内容，依其适用状态使用。[第三方声明](THIRD_PARTY_NOTICES.md)
 
 The MIT License applies to original project software. CC BY 4.0 applies to original papers and research documentation. Each license grants only the rights that the project initiator legally holds or is authorized to license. Upstream software, font assets and other third-party content retain their own notices and applicable terms. Cite the version and preserve author and contribution credit when reusing the material. [MIT](LICENSE-MIT.txt) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) · [Third-party notices](THIRD_PARTY_NOTICES.md)
-
-这份候选快照等待最终公开确认。

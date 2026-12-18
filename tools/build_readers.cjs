@@ -13,15 +13,16 @@ function options(args) {
   while (args.length) {
     const arg = args.shift();
     if (arg === '--html-only') result.htmlOnly = true;
+    else if (arg === '--notes') result.notes = true;
     else if (arg === '--reports') result.reports = true;
     else if (arg === '--modules' || arg === '--chrome' || arg === '--font-dir') {
       if (!args.length || args[0].startsWith('--')) throw new Error('Missing value for ' + arg);
       result[arg === '--font-dir' ? 'fontDir' : arg.slice(2)] = path.resolve(args.shift());
     } else if (papers.includes(arg)) result.slugs.push(arg);
     else throw new Error('Usage: node tools/build_readers.cjs [--modules <node_modules>] ' +
-      '[--chrome <executable>] [--font-dir <pinned-fonts>] [--html-only] [--reports] [' + papers.join(' | ') + ']');
+      '[--chrome <executable>] [--font-dir <pinned-fonts>] [--html-only] [--reports] [--notes] [' + papers.join(' | ') + ']');
   }
-  if (!result.slugs.length && !result.reports) result.slugs = papers;
+  if (!result.slugs.length && !result.reports && !result.notes) result.slugs = papers;
   return result;
 }
 
@@ -248,6 +249,16 @@ async function main() {
       const {html,formulas} = buildReader(directory,'zh',marked,css,'zh-CN',paperNav);
       const qa = browser ? await printPDF(browser,html,directory,formulas,fonts) : {formulas};
       console.log(slug + ' ' + JSON.stringify(qa));
+    }
+    if (args.notes) {
+      const directory = path.join(root,'proofs');
+      for (const [stem,language,other,label] of [
+        ['whole-line','en','whole-line.zh','中文'], ['whole-line.zh','zh-CN','whole-line','English']
+      ]) {
+        const nav='<nav><a href="../index.html#whole-line">← Research site / 科研网站</a><a href="'+other+'.html">'+label+'</a><a href="'+stem+'.md">Markdown</a></nav>';
+        const {formulas}=buildReader(directory,stem,marked,css,language,nav);
+        console.log(stem+' '+JSON.stringify({formulas}));
+      }
     }
     if (args.reports) {
       const directory = path.join(root,'proofs');

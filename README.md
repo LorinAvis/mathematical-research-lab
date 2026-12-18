@@ -1,8 +1,16 @@
 # Discrete Probability & Arithmetic
 
-Local review byline **三色堇 (@LorinAvis)** · Repository `LorinAvis/mathematical-research-lab` · [License scope](LICENSE.md) · [AI contributions](CONTRIBUTIONS.md)
+Project initiator **三色堇 (@LorinAvis)** · Repository `LorinAvis/mathematical-research-lab` · [License scope](LICENSE.md) · [AI contributions](CONTRIBUTIONS.md)
 
-Four AI-assisted working papers, frozen at research stage 56 with separately dated independent-review additions. This is local release candidate **v0.1.0-rc.2**. [Bilingual research site](index.html) · [中文说明](README.zh.md)
+Four AI-assisted working papers, frozen at research stage 56 with separately dated independent-review additions. Paper baseline **v0.1.0-rc.2**. [Bilingual research site](index.html) · [中文说明](README.zh.md)
+
+## Whole-line subsum lengths · Stages 67–68
+
+[Read the derivation](proofs/whole-line.md) · [中文推导](proofs/whole-line.zh.md) · [17 selected records from stages 57–68](data/whole-line.json) · [Proof scope](REVIEW.md)
+
+The normalized slope and gap have lower limits **3/2** and **9/8** under the stated inputs. Uniform convergence at every parameter remains open. The note identifies the three model inputs separately and derives both lower limits. Use `node tools/build_readers.cjs --notes` with Marked 17 to regenerate the two offline readers.
+
+## Four working papers
 
 | Manuscript | English | Chinese | Evidence |
 |---|---|---|---|

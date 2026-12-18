@@ -1,5 +1,9 @@
 # Version history
 
+## Unreleased · Whole-line subsum lengths
+
+Add a bilingual research note on the two exact lower limits, 17 selected stage records, four Lean modules with 32 declarations and exact finite checks. The original papers, their PDFs and the registry of 20 candidates remain unchanged.
+
 ## v0.1.0-rc.2 · 2026-11-28
 
 Credit 三色堇 (@LorinAvis) as project initiator and identify ChatGPT and Codex contributions. Record the authorized MIT and CC BY 4.0 scope, preserve upstream licenses, and rebuild the Chinese PDFs with pinned, OFL-licensed Adobe Source Han fonts. Use the same pinned serif face for the Chinese byline on English PDFs. Record the previous PDFs in the local historical archive.
