@@ -1,0 +1,393 @@
+[
+  {
+    "id": "S57-FREQUENCY",
+    "stage": 57,
+    "title": "随机窗频率误差界",
+    "en": "Frequency error in random windows",
+    "statement": "对每个 0<v<1，|H_v−log₂(1/v)−c|≤2654v^α。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [],
+    "other_inputs": [
+      "S57-REVERSE",
+      "S57-RATE-PLUS"
+    ],
+    "source": "stage57/reverse.md",
+    "container": "historical",
+    "sha256": "5baea3e79c30f39ee45bc8393104892db35494fc81893d57d3c008d491a93c25"
+  },
+  {
+    "id": "S58-PREFIX",
+    "stage": 58,
+    "title": "整线负矩的前缀估计",
+    "en": "Prefix bound for inverse moments",
+    "statement": "E_{P_d}[(2^d|S|)^(−p)1_B]≤exp(Cp²)K^p[2^{p(j−d)}P_d(B)+E_P[(2^{N_j}/L)^p 1_B]]。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S55-ENERGY",
+      "S55-WINDOW-MOMENT"
+    ],
+    "other_inputs": [],
+    "source": "stage58/prefix.md",
+    "container": "historical",
+    "sha256": "9c343f967c607abe7063b3f69eb670cd78a061412adc2008ea44b4e35b3c7381"
+  },
+  {
+    "id": "S59-X-ORDER",
+    "stage": 59,
+    "title": "整线亏损的阶",
+    "en": "Order of the whole-line deficit",
+    "statement": "一致于全部 X_d 及 X，Δ_d(p) ≍ p^(3/2)√ln p。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S51-LIMIT",
+      "S55-ENERGY"
+    ],
+    "other_inputs": [
+      "S59-IN-X1",
+      "S58-CLUSTER",
+      "S59-LEAN-02",
+      "S59-LEAN-03"
+    ],
+    "source": "stage59/loss.md",
+    "container": "historical",
+    "sha256": "6c9a7de0751fc1821a83de6f591a3b91f363ab106844854f393f33d8be07dc59"
+  },
+  {
+    "id": "S60-D",
+    "stage": 60,
+    "title": "深度比较",
+    "en": "Comparison across depths",
+    "statement": "F∞(2^−n)≤C b(n) F₀^<(2^−n)，M∞(p)≤C√b(p)M₀(p)。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S52-FACTOR"
+    ],
+    "other_inputs": [
+      "S60-J",
+      "S59-X-TAIL",
+      "S59-X-COEFF"
+    ],
+    "source": "stage60/deletion.md",
+    "container": "historical",
+    "sha256": "b58f9ca970bd222b769b65289f8b3552f9bbba5828483b21bb855b247639bdb4"
+  },
+  {
+    "id": "S61-X-GEOM",
+    "stage": 61,
+    "title": "几何重叠下界",
+    "en": "Lower bound from geometric overlap",
+    "statement": "liminf_{p→∞}D∞(p)/b(p) > 2√a/3。实阶 p，且所有有限深度的相应下极限一致严格。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [],
+    "other_inputs": [
+      "S61-X-COPY",
+      "S61-X-GRID",
+      "S59-X-COEFF"
+    ],
+    "source": "stage61/geometry.md",
+    "container": "historical",
+    "sha256": "df2c9834f3d48fb3b4857b4c89e75671a18800fc9e3d1d714080d6c218f8a3a4"
+  },
+  {
+    "id": "S62-X",
+    "stage": 62,
+    "title": "亏损的首项系数",
+    "en": "Leading coefficient of the deficit",
+    "statement": "sup_d |D_d(p)/b(p)−√a|→0，D_d=ap²/2−ln E X_d^(−p)。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [],
+    "other_inputs": [
+      "S62-THIN",
+      "S62-L4",
+      "S62-L5",
+      "S62-L6",
+      "S59-X-COEFF"
+    ],
+    "source": "stage62/pressure.md",
+    "container": "historical",
+    "sha256": "7c477dadfca13a91ec530d6d1ec6d2ed0aa7a7660659aab88d344cba2af36f5d"
+  },
+  {
+    "id": "S63-X2",
+    "stage": 63,
+    "title": "亏损与小偏差的第二项",
+    "en": "Second term for the deficit and small deviations",
+    "statement": "Z=ap²/2−ln E X_d^(−p) 或 −ln Pr(X_d◁2^(−p))−ap²/2，Z=√a b+(√a/2)b ln L/L+O(b/L)。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S51-LIMIT"
+    ],
+    "other_inputs": [
+      "S63-MASK",
+      "S63-PROJ",
+      "S63-L4",
+      "S62-XR"
+    ],
+    "source": "stage63/second.md",
+    "container": "historical",
+    "sha256": "e1fd6eacba73c9d0ea0064dea8b47bc1bc7ddffaa60834549f91a49db3f75036"
+  },
+  {
+    "id": "S64-I",
+    "stage": 64,
+    "title": "积分近似",
+    "en": "Integral approximation",
+    "statement": "I−O(T p^(−1/1024))≤D_d≤Q_d^◁≤I+O(p ln p)。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S51-LIMIT"
+    ],
+    "other_inputs": [
+      "S64-COST",
+      "S62-XR",
+      "S63-ANCHOR-A"
+    ],
+    "source": "stage64/integral.md",
+    "container": "historical",
+    "sha256": "a97592bce72b9da0f1f9ba7aadf385fcefcf275ef5e8bb2c08b311b03ddc49c1"
+  },
+  {
+    "id": "S65-FIRST",
+    "stage": 65,
+    "title": "首块带来的差距",
+    "en": "First-block contribution to the gap",
+    "statement": "Q_d−D_e≥p(L/2−w/2+ln w)−O(p)。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S60-D"
+    ],
+    "other_inputs": [
+      "S65-PARAM",
+      "S65-PREFIX",
+      "S65-SPLIT",
+      "S65-RESET",
+      "S63-PROJ",
+      "S63-ENT"
+    ],
+    "source": "stage65/first-block.md",
+    "container": "historical",
+    "sha256": "4ed0463500ab2a342b9d23828d8e8056a8f7a53a4c4c78b69d35f50df758c983"
+  },
+  {
+    "id": "S66-LOCAL",
+    "stage": 66,
+    "title": "局部差距下界",
+    "en": "Local lower bound for the gap",
+    "statement": "liminf inf g≥3/4。更一般，若 L9 的系数为 c√a 且 0<c≤1/2，核费与秩费可同时支付，则下界 1/2+c²。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S65-FIRST",
+      "S60-D"
+    ],
+    "other_inputs": [
+      "S66-QUERY",
+      "S66-L3"
+    ],
+    "source": "stage66/local.md",
+    "container": "historical",
+    "sha256": "ea2957022ceddbe784b698774bec91af14a4a26d7f8f183c912ce31a1587e3d1"
+  },
+  {
+    "id": "S67-PH",
+    "stage": 67,
+    "title": "典型参数下的斜率和差距",
+    "en": "Typical slope and gap",
+    "statement": "按参数概率，sup_j|S_j−h|+sup_{d,e,门槛}|g−k|→0。好单元内部有全段一致控制。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S60-D"
+    ],
+    "other_inputs": [
+      "S67-PH-GEOM",
+      "S66-CELLS",
+      "R65-RATE",
+      "S60-T"
+    ],
+    "source": "stage67/phase.md",
+    "container": "historical",
+    "sha256": "fb7cf5332b9eb4ed620c357e36baa5d2f755f519c9f772fed811cde810dda157"
+  },
+  {
+    "id": "S67-B",
+    "stage": 67,
+    "title": "有界平移下的典型结论",
+    "en": "Typical behavior under bounded shifts",
+    "statement": "任意固定 A>0，对 |t|≤A 的全部实移位 p+tR 及全部指标取上确界，PH1 仍成立。S、√g₊、ln g 各自到目标值的平均绝对偏差趋零，各选择一致。",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S67-PH",
+      "S66-LOCAL"
+    ],
+    "other_inputs": [
+      "S66-UI"
+    ],
+    "source": "stage67/rare.md",
+    "container": "historical",
+    "sha256": "797f71d8608c83b93422f594fe194694b1f6089d139159aa1b9977c87aad506f"
+  },
+  {
+    "id": "S68-T1",
+    "stage": 68,
+    "title": "短弦下界",
+    "en": "Short-chord lower bound",
+    "statement": "liminf [D(p)−D(p−tH)]/N≥3t/2−t²/2",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [],
+    "other_inputs": [
+      "S68-T",
+      "S68-L3",
+      "S68-L4",
+      "S68-L5",
+      "S68-L6"
+    ],
+    "source": "stage68/transform.md",
+    "container": "historical",
+    "sha256": "158ab35846b4a5defa9f52276b7ba6c92e1376892ab795d86b260aa42ff41923"
+  },
+  {
+    "id": "S68-LOW",
+    "stage": 68,
+    "title": "全参数一致下界",
+    "en": "Uniform lower bounds",
+    "statement": "对所有充分大实数 inf_j S_j≥3/2−o(1)，inf_{i,j,◁} g≥9/8−o(1)",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S68-T1",
+      "S60-D"
+    ],
+    "other_inputs": [
+      "S68-L7",
+      "S68-L8",
+      "S68-L9",
+      "S68-L10"
+    ],
+    "source": "stage68/pointwise.md",
+    "container": "historical",
+    "sha256": "70eb0d8cfe1e355953d810197413b760d7ef329e87b8945e9cfc429774500dca"
+  },
+  {
+    "id": "S68-P1",
+    "stage": 68,
+    "title": "斜率和差距的精确下极限",
+    "en": "Exact lower limits for slope and gap",
+    "statement": "实参和整数的上下包络的两个下极限分别等于 3/2 与 9/8",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S68-LOW",
+      "S67-PH"
+    ],
+    "other_inputs": [
+      "R67-PH"
+    ],
+    "source": "stage68/pointwise.md",
+    "container": "historical",
+    "sha256": "70eb0d8cfe1e355953d810197413b760d7ef329e87b8945e9cfc429774500dca"
+  },
+  {
+    "id": "S68-Q1",
+    "stage": 68,
+    "title": "单侧误差速率",
+    "en": "Rates for the one-sided errors",
+    "statement": "S_j≥3/2−O(ln ln p/ln p)，g≥9/8−O(ln ln p/ln p)",
+    "type": "research_note",
+    "status": "selected_input",
+    "topic": "whole-line",
+    "tags": [],
+    "candidate": false,
+    "dependencies": [
+      "S68-LOW"
+    ],
+    "other_inputs": [
+      "S68-T",
+      "S65-AI"
+    ],
+    "source": "stage68/quantitative.md",
+    "container": "historical",
+    "sha256": "a82a0671c101f9c89906ec92898736333d52c31b2ce6190c079a9347c6e46d56"
+  },
+  {
+    "id": "S68-OPEN-G",
+    "stage": 68,
+    "title": "全参数收敛仍待证明",
+    "en": "Open problem of convergence at all parameters",
+    "statement": "sup_{i,j,◁} abs(g−9/8)→0 与全参斜率极限",
+    "type": "research_target",
+    "status": "open",
+    "topic": "whole-line",
+    "tags": [
+      "open"
+    ],
+    "candidate": false,
+    "dependencies": [
+      "S68-Q1"
+    ],
+    "other_inputs": [
+      "S68-K",
+      "S68-P3",
+      "S67-OPEN-G"
+    ],
+    "source": "stage68/target-v1.md",
+    "container": "historical",
+    "sha256": "34b2309432e5ab50c6307ab2177be7a6adbe20d97c15cc2ab090b5fdd462dc6d"
+  }
+]

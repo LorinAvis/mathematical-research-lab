@@ -1,4 +1,10 @@
-# Research results through stage 56
+# Research results
+
+## Reading path through stages 57–68
+
+[Whole-line note](proofs/whole-line.md) · [Selected records](data/whole-line.json). Start with the window and prefix bounds (57–58), then the deficit scale and depth comparison (59–60), geometric and integral estimates (61–64), and the local gap (65–66). Typical parameters (67) provide attainment. The short chord (68) supplies the lower bound. These 17 entries are a thematic selection. The graph displays direct links within the catalogue and lists omitted direct inputs under `other_inputs`. Source paths refer to locally retained originals. S68-OPEN-G is an open problem.
+
+## Research results through stage 56
 
 The complete archive graph has 815 records. The original registry contains nine candidates and the amended registry contains 20. Stage 56 preserves the 20 identifiers. The research lines below also include model theorems and later advances outside that registry. Paper and review status is specified at the level of the statement.
 

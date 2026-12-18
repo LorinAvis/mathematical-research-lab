@@ -3,6 +3,124 @@
   "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
   "modules": [
     {
+      "path": "lean/Bridge67.lean",
+      "sha256": "df5bbff8373cdf357296cb189d18ba1d9d3896088f9fdcd8f8bc27f02abb92a1",
+      "declarations": {
+        "Audit67.tangent": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Audit67.pressure": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Audit67.rate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Audit67.triangle": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/Bridge68.lean",
+      "sha256": "2cce36e8d6db2bbcdbd13323c4023e00e44d3bfcb401a030c7fd6790bf32aa48",
+      "declarations": {
+        "Bridge68.prefix_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Bridge68.prefix_packing": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Bridge68.heavy_net": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Bridge68.chain_drop": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Bridge68.flip_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Bridge68.flip_mass": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/Chord68.lean",
+      "sha256": "7819719eb3d1ed3232d1d9d458a91f602ab07b58a06f1fd68a48d2ead0524295",
+      "declarations": {
+        "Chord68.pivot_cost": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.pivot_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.index_sum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.moment_cancel": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.tail_heights": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.chord_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.slope_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.gap_budget": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.transfer_liminf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Chord68.gap_liminf": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "path": "lean/CriticalBands.lean",
       "sha256": "4e127d42451f331a5903ae95f7e418bd15c33af1e9999ff21f38283e8b7c5b54",
       "declarations": {
@@ -70,6 +188,72 @@
           "propext"
         ],
         "Review55Log.integrated_cost_chord": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/Phase67.lean",
+      "sha256": "2c4f6294537f35a6196b48c7fcd9a655071c030484edb2c7f45e45d05946cf8b",
+      "declarations": {
+        "Phase67.square_gap": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.cross_depth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.persist_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.persist_right": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.predecessor_one": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.forward": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.minimum_left": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.propagate": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.rigid": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.packet": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.tariff": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Phase67.refund": [
           "Classical.choice",
           "Quot.sound",
           "propext"

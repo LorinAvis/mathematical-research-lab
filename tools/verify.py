@@ -43,8 +43,14 @@ def check(full):
             require(not re.search(r'(?<![A-Za-z])(?:ghp_|github_pat_|sk-proj-)[A-Za-z0-9_]{28,}',content),'Credential-like text in '+p.name)
     nodes=j(ROOT/'data/claim-index.json')
     supplements=j(ROOT/'data/review-additions.json')
-    lookup={r['id']:r for r in nodes+supplements}
-    require(len(nodes)==815 and len(lookup)==len(nodes)+len(supplements),'Unexpected index membership')
+    selected=j(ROOT/'data/whole-line.json')
+    require(len(selected)==17 and {r['stage'] for r in selected}==set(range(57,69)),'Reading path')
+    require([r['id'] for r in selected if r['status']=='open']==['S68-OPEN-G'],'Open question')
+    lookup={r['id']:r for r in nodes+supplements+selected}
+    for row in selected:
+        require(all(x not in lookup for x in row['other_inputs']),row['id']+' hidden dependency')
+        require(not row['candidate'] and row['source'].startswith('stage'+str(row['stage'])+'/'),'Selection boundary')
+    require(len(nodes)==815 and len(lookup)==len(nodes)+len(supplements)+len(selected),'Unexpected index membership')
     require(len([r for r in nodes if r['candidate']])==20,'Registry total')
     require(len(j(ROOT/'data/original-nine.json'))==9,'Original registry')
     for row in lookup.values():
@@ -53,7 +59,7 @@ def check(full):
     list(graphlib.TopologicalSorter({k:r['dependencies'] for k,r in lookup.items()}).static_order())
     for row in supplements:
         if row['container']=='release':require(hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()==row['sha256'],row['id'])
-    for fname in ('budget8400','verify7900','scale_exponents','review_corollaries'):
+    for fname in ('budget8400','verify7900','scale_exponents','review_corollaries','whole_line'):
         out=json.loads(checked_python(ROOT/f'verification/{fname}.py'))
         require(out==j(ROOT/f'verification/{fname}.json'),'Numerical receipt mismatch: '+fname)
     for witness in j(ROOT/'papers/poisson-windows/sources.json')['publication_sources']:
@@ -80,7 +86,7 @@ def check(full):
         for source in (ROOT/'papers'/paper['slug']).glob('*.tex'):
             for name in re.findall(r'\\input\{([^}]+)\}',source.read_text(encoding='utf8')):
                 require((source.parent/(name if name.endswith('.tex') else name+'.tex')).is_file(),source.name+' input '+name)
-    print(len(nodes),'archived nodes,',len(supplements),'review additions,',len(files),'public files checked')
+    print(len(nodes),'archived nodes,',len(supplements),'review additions,',len(selected),'later records,',len(files),'public files checked')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)

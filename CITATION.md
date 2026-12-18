@@ -1,8 +1,10 @@
-# How to cite this candidate
+# How to cite the project
+
+For the separate research note cite 三色堇 (@LorinAvis), [Exact lower limits for whole-line subsum lengths](proofs/whole-line.md), stages 67–68, 2026, section and Git commit. The four manuscript citations below refer to their own frozen version.
 
 Cite the public byline **三色堇 (@LorinAvis)**, followed by the manuscript title, year, version and theorem or section. LorinAvis directed the project. The mathematical and editorial contributions of AI systems are detailed in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-引用当前本地审阅稿时，请注明题名、版本、年份及所引定理或附录。7900 的增量另请注明 ChatGPT 提出、项目发起人转交、独立 Codex 审查复核。
+引用项目成果时，请注明题名、版本、年份及所引定理或附录。7900 的增量另请注明 ChatGPT 提出、项目发起人转交、独立 Codex 审查复核。
 
 三色堇 (@LorinAvis). *Small values and threshold frequencies for conditioned Poisson subsum sets*. Working manuscript, v0.1.0-rc.2, 2026. [Manuscript](papers/poisson-windows/paper.pdf)
 

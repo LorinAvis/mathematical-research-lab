@@ -1,5 +1,20 @@
 # Independent review and remaining questions
 
+## Whole-line note · Stages 67–68
+
+The [note](proofs/whole-line.md) proves the transfer from depth comparison, typical parameter behavior and the short-chord estimate. The [selection](data/whole-line.json) gives SHA-256 digests of locally retained originals. A digest locates evidence and cannot establish mathematical correctness. The three long upstream proofs are outside this publication. The moving-step estimate in section 4 is a further input.
+
+| Source | Checked scope |
+|---|---|
+| [Phase67](lean/Phase67.lean) | 12 local inequalities and implications for propagation and costs |
+| [Bridge67](lean/Bridge67.lean) | 4 auxiliary review inequalities |
+| [Chord68](lean/Chord68.lean) | 10 reductions including the abstract sequence implications transfer_liminf and gap_liminf with explicit hypotheses |
+| [Bridge68](lean/Bridge68.lean) | 6 auxiliary packing, chain and covering statements |
+
+The [finite tests](verification/whole_line.py) check rational instances of the curvature and Markov calculations and the sparse example. The kernel audit covers 62 declarations across 14 modules including the paper baseline. The model, typical event and probabilistic chord input still require paper proofs.
+
+## Baseline
+
 **Freeze.** Stage 56 is the historical baseline. Supplemental review records use R or RC identifiers and identify the archive or release that contains the proof. The first nine have separate English and Chinese reviews with theorem-level predecessor comparisons, gap analysis and boundary tests. A stage record can be a conjecture, rejected attempt, formal lemma or paper claim. The catalogue preserves these distinctions. [Original nine](proofs/original-nine.html) · [中文详报](proofs/original-nine.zh.html) · [Research lines](RESULTS.md)
 
 | Paper | Principal mathematical evidence | Formalization boundary / open point |

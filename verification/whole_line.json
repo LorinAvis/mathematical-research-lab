@@ -1,0 +1,7 @@
+{
+  "chords": 100,
+  "markov_cases": 486,
+  "sparse_windows": 512,
+  "slope": "3/2",
+  "gap": "9/8"
+}

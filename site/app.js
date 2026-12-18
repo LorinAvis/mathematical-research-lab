@@ -12,11 +12,11 @@ function selectOptions(el, options, value){el.replaceChildren();for(const [v,lab
 function math(el,tex){el.textContent=tex;if(window.katex)katex.render(tex,el,{throwOnError:true,output:"htmlAndMathml",trust:false});}
 const records=new Map(data.claims.map(r=>[r.id,r]));
 const candidates=new Map(data.candidates.map(r=>[r.id,r]));
-const topicNames={"formal":["Formal lemma","形式化引理"],"prob-frequency":["Window frequency","随机窗频率"],"prob-hit":["Hitting probability","命中概率"],"prob-energy":["Random energy","随机能量"],"spectrum":["Spectral measure","谱测度"],"prob-fourier":["Fourier analysis","傅里叶分析"],"correlation":["Arithmetic correlations","算术相关"],"quotient":["Quotient estimates","商区间估计"],"finite":["Finite estimates","有限估计"],"research":["Research problem","研究问题"]};
+const topicNames={"whole-line":["Whole-line research path","整线研究选录"],"formal":["Formal lemma","形式化引理"],"prob-frequency":["Window frequency","随机窗频率"],"prob-hit":["Hitting probability","命中概率"],"prob-energy":["Random energy","随机能量"],"spectrum":["Spectral measure","谱测度"],"prob-fourier":["Fourier analysis","傅里叶分析"],"correlation":["Arithmetic correlations","算术相关"],"quotient":["Quotient estimates","商区间估计"],"finite":["Finite estimates","有限估计"],"research":["Research problem","研究问题"]};
 const coreNames={"S56-POINT":"A pointwise exponent for actual windows","S56-COND-TAIL":"Conditional threshold crossings","S56-INV-COUPLE":"Coupling of inverse window powers","S56-EXT55-ENDPOINT":"Critical absolute-mean endpoint","S55-FREQUENCY":"An improved pointwise window bound","S55-LAW-SCALE":"Joint laws of prime valuations","S56-ARITH-GATE":"Signed phase with two actual counting gates","S56-ARITH-SPLIT":"Two draws and the same-draw residual","S55-ENERGY":"Poisson collision and energy moments","S55-WINDOW-MOMENT":"Inverse moments of the normalized window","S55-RELATIVE":"Relative loss at the random cut","S54-WINDOW":"Coupling at a critical stopping cut"};
 function name(r){return en()?r.en||candidates.get(r.id)?.en||coreNames[r.id]||r.title:r.title;}
 function topic(r){return topicNames[r.topic]?pair(topicNames[r.topic]):r.topic;}
-function kind(r){if(r.type==="review_supplement")return t("Review supplement","外审补证");if(r.status==="REJECTED"||r.tags.includes("rejected"))return t("Rejected in archive","归档否决");if(r.type==="research_target"||r.tags.includes("open"))return t("Open / target","开放问题或目标");if(r.candidate)return t("Registered candidate","登记候选");if(r.type==="formal_lemma")return t("Formal lemma","形式引理");if(r.tags.includes("conditional"))return t("Conditional","条件命题");if(r.tags.includes("known"))return t("Known / standard","已知数学");return t("Archive record","归档条目");}
+function kind(r){if(r.type==="research_note")return t("Selected input","研究选录");if(r.type==="review_supplement")return t("Review supplement","外审补证");if(r.status==="REJECTED"||r.tags.includes("rejected"))return t("Rejected in archive","归档否决");if(r.type==="research_target"||r.tags.includes("open"))return t("Open / target","开放问题或目标");if(r.candidate)return t("Registered candidate","登记候选");if(r.type==="formal_lemma")return t("Formal lemma","形式引理");if(r.tags.includes("conditional"))return t("Conditional","条件命题");if(r.tags.includes("known"))return t("Known / standard","已知数学");return t("Archive record","归档条目");}
 function paperCards(){
  const host=$("paper-grid");host.replaceChildren();
  for(const p of data.papers){
@@ -58,11 +58,12 @@ function drawLines(){const host=$("lines");host.replaceChildren();for(const g of
 function drawGraph(){
  const r=records.get($("graph-select").value),host=$("graph");host.replaceChildren();if(!r)return;
  const parents=E("div","graph-stack");
- if(!r.dependencies.length)parents.append(E("div","micro",t("No direct dependency listed.","原登记未列直接依赖。")));
+ if(!r.dependencies.length&&!r.other_inputs?.length)parents.append(E("div","micro",t("No direct dependency listed.","原登记未列直接依赖。")));
  for(const id of r.dependencies){const p=records.get(id);const b=button("","gnode",()=>{if(p){$("graph-select").value=id;drawGraph();}});b.append(E("strong","id",id),E("span","",p?name(p):t("External input","外部输入")));if(!p)b.disabled=true;parents.append(b);}
+ if(r.other_inputs?.length)parents.append(E("div","micro",t("Outside this selection · ","未选录的直接输入 · ")+r.other_inputs.join(", ")));
  const current=E("div","graph-current");current.append(E("strong","id",r.id),E("p","",name(r)));
  host.append(parents,E("div","arrow","→"),current);
- $("graph-caption").textContent=t("Select a dependency to trace it further. Each archive record identifies its proof by SHA-256.","点击一项直接依赖可继续回溯。归档条目通过 SHA-256 定位原证明。");
+ $("graph-caption").textContent=r.other_inputs?t("Only selected records are navigable. The hashes identify the original local sources.","仅选录条目可继续回溯，哈希值对应本地保存的原始材料。"):t("Select a dependency to trace it further. Each archive record identifies its proof by SHA-256.","点击一项直接依赖可继续回溯。归档条目通过 SHA-256 定位原证明。");
 }
 const svgNS="http://www.w3.org/2000/svg";
 function S(tag, attributes={},content){const el=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attributes))el.setAttribute(k,v);if(content!==undefined)el.textContent=content;return el;}
@@ -117,7 +118,8 @@ function drawReview(){
 function update(){
  document.documentElement.lang=en()?"en":"zh-Hans";document.documentElement.dataset.theme=theme;
  document.querySelectorAll("[data-en][data-zh]").forEach(el=>el.textContent=el.dataset[en()?"en":"zh"]);
- document.title=t("Discrete Probability & Arithmetic","离散概率与算术")+" · v0.1.0-rc.2";
+ document.title=t("Discrete Probability & Arithmetic","离散概率与算术")+" · 67–68";
+ $("note-read").href=en()?"proofs/whole-line.html":"proofs/whole-line.zh.html";
  $("lang").textContent=en()?"中文":"English";$("theme").setAttribute("aria-label",t("Toggle light or dark appearance","切换深浅模式"));$("theme").setAttribute("aria-pressed",String(theme==="dark"));
  $("search").placeholder=t("Search a result, stage or topic","搜索编号、阶段、研究主题");$("search").setAttribute("aria-label",$("search").placeholder);
  $("next-seed").textContent=t("Next realization ↻","下一组样本 ↻");

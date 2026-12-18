@@ -6,9 +6,9 @@ ROOT=Path(__file__).resolve().parents[1]
 def contents():
     def read(stem):
         return json.loads((ROOT/'data'/(stem+'.json')).read_text(encoding='utf8'))
-    claims=read('claim-index')+read('review-additions')
+    claims=read('claim-index')+read('review-additions')+read('whole-line')
     # Links to the full member records are preserved in the JSON index.
-    fields=('id','title','statement','stage','type','status','topic','tags','candidate','dependencies','source','sha256','en')
+    fields=('id','title','statement','stage','type','status','topic','tags','candidate','dependencies','source','sha256','en','other_inputs')
     lean=json.loads((ROOT/'verification/lean.json').read_text(encoding='utf8'))
     papers=read('papers')
     for paper in papers:

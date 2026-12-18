@@ -26,12 +26,19 @@ async function main(){
    page.on("request",req=>{const u=req.url();if(/^https?:/.test(u)&&!u.startsWith(addr)&&!u.startsWith("http://127.0.0.1:"))external.push(u);});
    await page.goto(url,{waitUntil:"load"});await page.locator(".paper").first().waitFor();
    assert.equal(await page.locator(".paper").count(),4);assert.equal(await page.locator(".paper .katex").count(),4);
-   const catalogue=JSON.parse(fs.readFileSync(path.join(root,"data/claim-index.json"),"utf8")).concat(JSON.parse(fs.readFileSync(path.join(root,"data/review-additions.json"),"utf8")));
+   const catalogue=JSON.parse(fs.readFileSync(path.join(root,"data/claim-index.json"),"utf8")).concat(JSON.parse(fs.readFileSync(path.join(root,"data/review-additions.json"),"utf8")),JSON.parse(fs.readFileSync(path.join(root,"data/whole-line.json"),"utf8")));
    assert.equal(await page.locator("#graph-select option").count(),catalogue.length);
    if(mode==="http"&&args["--shots"]){fs.mkdirSync(args["--shots"],{recursive:true});await page.screenshot({path:path.join(args["--shots"],"desktop.png")});}
    await page.locator("#filter").selectOption("candidate");assert.match(await page.locator("#result-count").innerText(),/^20 /);
    await page.locator("#filter").selectOption("all");await page.locator("#search").fill("第 56 阶段");
    assert.equal(parseInt(await page.locator("#result-count").innerText(),10),catalogue.filter(r=>r.stage===56).length);
+   assert.equal(await page.locator("#note-read").getAttribute("href"),"proofs/whole-line.zh.html");
+   for(const stage of [67,68]){
+     await page.locator("#search").fill("第 "+stage+" 期");
+     assert.equal(await page.locator(".result-row").count(),catalogue.filter(r=>r.stage===stage).length);
+   }
+   await page.locator("#graph-select").selectOption("S68-P1");
+   assert.match(await page.locator("#graph").innerText(),/S67-PH/);
    await page.locator("#search").fill("S35-DIMENSION");await page.locator(".result-row summary").first().click();
    await page.locator(".result-row[open] button").click();assert.equal(await page.locator("#graph-select").inputValue(),"S35-DIMENSION");
    await page.locator("#graph-select").selectOption("R56-7900");assert.match(await page.locator("#graph").innerText(),/R56-8400/);
@@ -42,6 +49,16 @@ async function main(){
    await page.locator("#intensity").fill("4");await page.locator("#depth").fill("12");await page.locator("#seed").fill("0");assert.match(await page.locator("#sim-note").innerText(),/16/);
    await page.locator("#theme").click();assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
    await page.locator("#lang").click();assert.equal(await page.locator("html").getAttribute("lang"),"en");assert.match(await page.locator("h1").innerText(),/Discrete probability/);
+   assert.equal(await page.locator("#note-read").getAttribute("href"),"proofs/whole-line.html");
+   for(const stem of ["whole-line","whole-line.zh"]){
+     const note=await ctx.newPage();
+     await note.setViewportSize({width:390,height:844});
+     await note.goto(new URL("proofs/"+stem+".html",page.url()).href);
+     assert(await note.locator("article math").count()>=65);
+     assert.equal(await note.locator(".katex-error").count(),0);
+     assert(await note.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Note overflow");
+     await note.close();
+   }
    await page.locator(".paper button").first().click();assert(await page.locator("#reader").isVisible());assert.match(await page.locator("#reader-frame").getAttribute("src"),/paper\.pdf$/);await page.locator("#close-reader").click();
    if(mode==="http"){
      for(const p of await page.evaluate(()=>window.RELEASE_DATA.papers)){
