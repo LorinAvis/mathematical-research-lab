@@ -8,6 +8,8 @@
 | [U1-R、U1-C 与 J1–J7](proofs/sign-construction.zh.md) | 旧绝对值估计的反例、相位修复、四次振幅补正，以及依赖素模 Weil 界的无限串构造。 |
 | [B、C1、C3](proofs/sign-peaks.zh.md) · [SC-D](proofs/sign-construction.zh.md) | 跨构造的下确界、峰形、平台与指定移位误差。普适最优常数未决。 |
 | [B1](proofs/poisson-bridge.zh.md) | 有限多目标右导数的两个级数以及覆盖频率积分。 |
+| [NC-U、NC-E](proofs/near-critical-window.zh.md) | 全阈值相对近似、两种归一化的一阶修正与常数的均值解释。仅组内核查。 |
+| [NC-P、NC-T、NC-C、NC-M](proofs/supercritical-window-tail.zh.md) | **候选，待异组复核。** 截断指数相位、固定超临界小值尾、首项系数导数与普通窗的首个逆矩极点。 |
 | [ET-S1 与 ET-N](proofs/energy-second-order.zh.md) | 正测度、单侧界、前缀换律、二阶系数区间与能量矩的极点。 |
 | [S3](proofs/whole-line-attainment.md#中文) | 仅弱化此前条件札记最后一步的达到条件。 |
 

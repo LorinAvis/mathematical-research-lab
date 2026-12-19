@@ -8,6 +8,8 @@
 | [U1-R, U1-C and J1–J7](proofs/sign-construction.md) | Failure of an absolute estimate, phase repair, quartic correction and one infinite sequence under the prime-modulus Weil bound. |
 | [B, C1 and C3](proofs/sign-peaks.md) · [SC-D](proofs/sign-construction.md#designated-lag) | Infimum across constructions, profile, plateau and designated-lag error. Optimal universal constants remain open. |
 | [B1](proofs/poisson-bridge.md) | Two series for the right derivative, including the integral of the conditional frequency. |
+| [NC-U, NC-E](proofs/near-critical-window.md) | Uniform relative law at all thresholds, two exponential corrections and a direct mean interpretation. Internal AI checks only. |
+| [NC-P, NC-T, NC-C, NC-M](proofs/supercritical-window-tail.md) | **Candidates awaiting separate review.** A tilted phase, small-value tail at fixed supercritical intensity, derivative of its amplitude and the first pole of the ordinary window inverse moment. |
 | [ET-S1 and ET-N](proofs/energy-second-order.md) | A positive measure, one-sided bound, prefix tilt, second coefficient and energy moment poles. |
 | [S3](proofs/whole-line-attainment.md) | A weaker final attainment input for the earlier conditional note. |
 

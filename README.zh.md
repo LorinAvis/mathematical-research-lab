@@ -12,6 +12,8 @@
 
 [第一、二篇的积分关系](proofs/poisson-bridge.zh.md)给出两种层截断界。[第四篇的单侧尾界与第二项](proofs/energy-second-order.zh.md)附有理数核验。[整线札记的双序列推论](proofs/whole-line-attainment.md#中文)仍依赖深度比较与短弦等输入。原稿均保留。
 
+[临界覆盖频率与超临界窗长](proofs/near-critical-window.zh.md)给出理论猫的全阈值相对近似、两种尺度的一阶修正，以及研究组对常数 $c$ 的均值解释。[固定超临界小值尾与首个逆矩极点](proofs/supercritical-window-tail.zh.md)单列为候选。两稿均已组内核查，待异组复核。
+
 [依赖与来源指纹](data/working-notes.json) · [验证范围](REVIEW.md) · [贡献说明](CONTRIBUTIONS.md)
 
 ## 第 67–68 期研究札记

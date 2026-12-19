@@ -74,7 +74,7 @@ def check(full):
     list(graphlib.TopologicalSorter(graph).static_order())
     print(len(entries),'working note records,',len(witnesses),'source fingerprints')
     for fname in ('budget8400','verify7900','scale_exponents','review_corollaries','whole_line',
-                  'sign_peaks','sign_grid','energy_midpoint'):
+                  'sign_peaks','sign_grid','energy_midpoint','window_band'):
         out=json.loads(checked_python(ROOT/f'verification/{fname}.py'))
         require(out==j(ROOT/f'verification/{fname}.json'),'Numerical receipt mismatch: '+fname)
     for witness in j(ROOT/'papers/poisson-windows/sources.json')['publication_sources']:

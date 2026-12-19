@@ -1,5 +1,9 @@
 # Version history
 
+## Unreleased · Near-critical window law
+
+Add the bilingual NC-U and NC-E proof and the group’s probabilistic interpretation of the frequency constant. List fixed-intensity NC-P, NC-T, NC-C and NC-M separately as candidates awaiting independent review. Include one rational replay and five local Lean lemmas. Preserve the earlier manuscripts and contribution history.
+
 ## Unreleased · Sign peaks and probability addenda
 
 Add the bilingual SC-S2 note, the U1-R correction, construction and designated-lag check. Add B1, ET-S1 with its independent interval and the conditional S3 supplement. Index the working notes separately. Replay three portable checks and include 12 local Lean declarations. Preserve the manuscripts and previous registry.

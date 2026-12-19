@@ -2,7 +2,7 @@
 
 ## Sign peaks and working addenda
 
-Read the [statement index](data/working-notes.json) alongside the [contribution record](CONTRIBUTIONS.md). Two AI review roles each worked in two rounds. The paper reviewer previously participated in review and publication preparation. The mathematical results are working notes with written arguments. Human referee acceptance, optimality of the sign bounds and global priority remain unconfirmed.
+Read the [statement index](data/working-notes.json) alongside the [contribution record](CONTRIBUTIONS.md). Two AI review roles each worked in two rounds on the earlier material. Both new window notes were outside those rounds and have only internal AI checks. The paper reviewer previously participated in review and publication preparation. The mathematical results are working notes with written arguments. Human referee acceptance, optimality of the sign bounds and global priority remain unconfirmed.
 
 | Check | Scope and limits |
 |---|---|
@@ -12,8 +12,10 @@ Read the [statement index](data/working-notes.json) alongside the [contribution 
 | [EnergyLayer](lean/EnergyLayer.lean) | Eight declarations on scalar clipping, the kernel, integration and tail transfer given hypotheses. The renewal law, prefix tilt and moving-threshold approximation are outside this scope. |
 | [ET-N](verification/energy_midpoint.py) | Integer and rational enclosures with the [analytic truncation estimates](proofs/energy-second-order.md). This supplies a coefficient interval, without an effective error threshold. |
 | [B1](proofs/poisson-bridge.md) and [S3](proofs/whole-line-attainment.md) | Written deductions with stated inputs. The earlier upstream results keep their original scope. |
+| [NC-U and NC-E](proofs/near-critical-window.md) | The group checked the height-dependent conditioning, all-depth convergence and threshold summation. Four [local Lean lemmas](lean/WindowBand.lean) cover geometric tails, subtraction, dominated summation and exponential error. The probability theorem and mean interpretation use written arguments. |
+| [Fixed-intensity candidates](proofs/supercritical-window-tail.md) | Awaiting separate review. Lean checks only the algebra of the phase mixture here. [Exact tests](verification/window_band.py) include 5,461 prefixes, 25,668 stopped likelihood checks, 4,374 threshold identities, 3,840 ratio checks and 1,242 ceiling cases. A uniform phase gives 5/8 instead of 1/2 in the negative control. The coupling, phase independence and pole are outside the formal checks. |
 
-Run `python -B tools/verify.py --full` to replay the three new checks and match their JSON receipts. The [Lean receipt](verification/lean.json) now lists **74 declarations in 16 modules**. Its axiom inventories and source hashes are checked separately from the proofs in Markdown.
+Run `python -B tools/verify.py --full` to replay the four new checks and match their JSON receipts. The [Lean receipt](verification/lean.json) now lists **79 declarations in 17 modules**. Its axiom inventories and source hashes are checked separately from the proofs in Markdown.
 
 ## Whole-line note · Stages 67–68
 
@@ -26,7 +28,7 @@ The [note](proofs/whole-line.md) proves the transfer from depth comparison, typi
 | [Chord68](lean/Chord68.lean) | 10 reductions including the abstract sequence implications transfer_liminf and gap_liminf with explicit hypotheses |
 | [Bridge68](lean/Bridge68.lean) | 6 auxiliary packing, chain and covering statements |
 
-The [finite tests](verification/whole_line.py) check rational instances of the curvature and Markov calculations and the sparse example. The earlier note and paper baseline account for 62 of the 74 declarations. The model, typical event and probabilistic chord input still require paper proofs.
+The [finite tests](verification/whole_line.py) check rational instances of the curvature and Markov calculations and the sparse example. The earlier note and paper baseline account for 62 of the 79 declarations. The model, typical event and probabilistic chord input still require paper proofs.
 
 ## Baseline
 

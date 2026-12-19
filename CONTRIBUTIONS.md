@@ -10,9 +10,13 @@ The public byline is 三色堇 (@LorinAvis), project initiator. The names below 
 | [Correction and endpoint bounds](proofs/sign-construction.md) | The project spectral review and k1first supplied the truncated counterexample and phase repair. The independent SC review and subsequent cross-check retain the quartic amplitude factor explicitly. k1first supplied strict separation, the 64 bound and centering. The project lead combined the squared differences and derived R2 with k1first. sc4critic checked the time-domain, expectation and pairing arguments. |
 | C3 and SC-D | u1variance checked variations and joining, supplied C3, the level conditions and the plateau. The separate Codex SC reviewer derived the designated-lag improvement in the signed second-round §5. sccheck reconstructed it and supplied the time-domain check. signformal supplied ProfileBound. The two sign checkers adapt the separate SC review computations. |
 | [B1](proofs/poisson-bridge.md) and [S3](proofs/whole-line-attainment.md) | The Codex paper reviewer identified the integral and the two-sequence implication. The project cross-check including joincheck verified the integral and gave the direct-hit identity, truncation bounds and scaling counterexample. |
+| [NC-U and NC-E](proofs/near-critical-window.md) | ChatGPT (Theory Cat, 理论猫) proposed the uniform formula, the two first-order corrections and the layer, joint-limit and summation proof. The Codex group checked the proof, clarified the current-height law and endpoint, and obtained the difference-of-means interpretation. |
+| [NC-P, NC-T, NC-C and NC-M](proofs/supercritical-window-tail.md) | The Codex research group derived the phase law at fixed intensity, the tail, the amplitude derivative and the inverse-moment continuation. Internal checks only for both new window notes. Separate review is pending. |
 | [ET-S1](proofs/energy-second-order.md) | ChatGPT (理论猫) proposed ET-1. The Codex project lead developed the positive measure, intensity change, second term and remainder. energycert reconstructed the second term, energycritic checked quantitative transfer and supplied the 8/27 improvement, and energyformal supplied EnergyLayer. The separate paper reviewer checked the supplement and contributed ET-N using rational midpoint quadrature. |
 
 **中文**　理论猫保留原始无限串、U1-R 与整合稿、A1–A3、B、C1、盒窗预测和 ET-1 的归属。原组给出 J1–J7、谱修复、R1–R2、C3 和能量二阶推导。独立 SC 审查给出指定移位加强，原组另作时域复算。独立论文复评给出 B1、S3 和 ET-N。上表分列推导、补正、组内及独立核验。两组复核均有 AI 参与。
+
+**新增窗长札记。** ChatGPT（理论猫）提出 NC-U、NC-E 并给出分层、联合极限与求和证明。研究组（Codex）补明当前高度和端点，导出常数的均值解释，另推导 NC-P、NC-T、NC-C、NC-M。两稿只经过组内交叉核查，待异组复核，未计入此前两轮审查。
 
 ## Earlier publications
 

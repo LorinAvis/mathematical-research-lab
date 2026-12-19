@@ -365,6 +365,37 @@
       }
     },
     {
+      "path": "lean/WindowBand.lean",
+      "sha256": "8d5054c30434678cd2dfd2ec3bab4165a19895a25d0a2dbd953067fcbf4a51a3",
+      "declarations": {
+        "WindowBand.geometric_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WindowBand.layer_tail": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WindowBand.moving_band": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WindowBand.exp_error": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "WindowBand.phase_mix": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "path": "lean/WindowRates.lean",
       "sha256": "a0a3e76ba690d81ee7e50e9638fd7c8946fc31962c1fe68fba4e754620611a4a",
       "declarations": {

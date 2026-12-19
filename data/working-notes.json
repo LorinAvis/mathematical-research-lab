@@ -18,7 +18,13 @@
     "et_first": "f3e71b62a10f2bfd1fdf66aa516c1424d2778cbe454351cc84f2291c6bd6984d",
     "et_second": "03f904980d05e4421055d6c729500c6d64a206bd807ebd0a29fa125d1784cadd",
     "et_review": "821c2edca89ab34c2fce46aeda91c86957554c5fd732dfcda46b96cfcb5964ba",
-    "et_numbers": "5316f0229a50634c253b3d98378f5ea7d16fc7b97c946ff4588a8729c1cb7029"
+    "et_numbers": "5316f0229a50634c253b3d98378f5ea7d16fc7b97c946ff4588a8729c1cb7029",
+    "nc_original": "247ecf46d734c52f4ea1fc532d74b9d501581d490d4996421f4e9f6eb0de376f",
+    "nc_moments": "b0c86c45d9105814837d663388c82485cbc6476a4c3fb969a5052b1cf5b8c1ec",
+    "nc_joint": "05825e5cf76aa34bdbb69b5e83520104bcddc331a9acab4c45b9f42940f0c268",
+    "nc_sum": "f7bd15d3499e94622fe10dad59d9bcb3e3c2c8a8f197ffc1363f2bfee38b47e0",
+    "nc_group": "8f5f30445dff1a627508f69c123ce4e48f259ccc9c710aa137cfb3fb20bf39c8",
+    "nc_audit": "97825e8b2e03597ae5647f34bd499210d19b33dec3c11d5ff788820227e7864c"
   },
   "entries": [
     {
@@ -401,6 +407,124 @@
       ],
       "witnesses": [
         "papers_review_1"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-U",
+      "scope": "working note, internal AI checks only",
+      "statement": "As the intensity decreases to criticality, the ordinary window CDF is q^H(v) times 1+o(theta), uniformly for all 0<v<1.",
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "text": [
+        "proofs/near-critical-window.md",
+        "proofs/near-critical-window.zh.md"
+      ],
+      "witnesses": [
+        "nc_original",
+        "nc_moments",
+        "nc_joint",
+        "nc_sum"
+      ],
+      "local_checks": [
+        "verification/window_band.py",
+        "lean/WindowBand.lean"
+      ]
+    },
+    {
+      "id": "NC-E",
+      "scope": "working note, internal AI checks only",
+      "statement": "The first corrections for theta and twice the intensity gap differ. The limiting mean deficit minus mean log inverse length equals (ln 2)c.",
+      "dependencies": [
+        "NC-U",
+        "P1"
+      ],
+      "text": [
+        "proofs/near-critical-window.md",
+        "proofs/near-critical-window.zh.md"
+      ],
+      "witnesses": [
+        "nc_original",
+        "nc_sum"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-P",
+      "scope": "candidate, separate review pending",
+      "statement": "At fixed supercritical intensity the continuous fractional deficit has a truncated exponential law independent of the adjusted reverse limit. Uses the layer and moment arguments of NC-U, sections 2–4 only.",
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_moments",
+        "nc_joint",
+        "nc_audit"
+      ],
+      "local_checks": [
+        "verification/window_band.py",
+        "lean/WindowBand.lean"
+      ]
+    },
+    {
+      "id": "NC-T",
+      "scope": "candidate, separate review pending",
+      "statement": "For each fixed finite upper bound on theta, F(v)/v^theta=A(theta)+O(theta v^(1/4)) uniformly for 0<v<=1. Uses the same-rate comparison in section 2.",
+      "dependencies": [
+        "NC-P",
+        "P1"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_joint",
+        "nc_audit"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-C",
+      "scope": "candidate, separate review pending",
+      "statement": "The right derivative of A at zero is minus (ln 2)c. This gives a second derivation of the mean formula.",
+      "dependencies": [
+        "NC-T",
+        "P1"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_audit"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-M",
+      "scope": "candidate, separate review pending",
+      "statement": "The ordinary window inverse moment continues to Re s < theta+1/4 with a unique simple pole at theta of residue -theta A(theta). The optional comparison after pole removal additionally uses NC-C and NC-U.",
+      "dependencies": [
+        "NC-T"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_audit"
       ],
       "local_checks": []
     }

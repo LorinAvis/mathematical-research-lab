@@ -1,0 +1,14 @@
+{
+  "stopped": {
+    "paths": 5461,
+    "reach_checks": 25668
+  },
+  "thresholds": 4374,
+  "phase": {
+    "clipped_ceilings": 1242,
+    "wrong_uniform": "5/8",
+    "correct_tilted": "1/2"
+  },
+  "one_step": 3840,
+  "status": "PASS"
+}

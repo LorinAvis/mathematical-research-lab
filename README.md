@@ -12,6 +12,8 @@ A fixed peak drop with uniform budgets forces a positive gap coefficient. The in
 
 [From window frequencies to simultaneous hitting](proofs/poisson-bridge.md) connects Papers 1 and 2. [One-sided energy tail and second term](proofs/energy-second-order.md) supplements Paper 4. [Two-sequence attainment](proofs/whole-line-attainment.md) gives a conditional implication for the earlier whole-line note. The underlying manuscripts retain their original statements.
 
+[Near-critical windows](proofs/near-critical-window.md) gives Theory Cat’s all-threshold formula and both first-order corrections, with the group’s interpretation of the frequency constant as a difference of means. A [separate candidate](proofs/supercritical-window-tail.md) treats fixed supercritical intensities and the first inverse-moment pole. Both notes have internal checks only.
+
 [Dependencies and source fingerprints](data/working-notes.json) · [Check coverage](REVIEW.md) · [AI contributions](CONTRIBUTIONS.md)
 
 ## Whole-line subsum lengths · Stages 67–68
