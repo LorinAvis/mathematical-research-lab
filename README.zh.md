@@ -4,6 +4,18 @@
 
 四篇论文版本 **v0.1.0-rc.2** 以第 56 阶段封存档案和最新独立审查为基线。打开[双语网站](index.html)可阅读四篇英文论文和中文阅读版，检索各阶段、查看直接依赖、比较历次收敛界，或运行有限泊松子和模拟。[四篇全文与源码](README.md)
 
+## 新增研究札记与工作稿补遗
+
+[纯符号串中四次峰的下降间隔与峰形](proofs/sign-peaks.zh.md) · [构造、勘误与指定移位证明](proofs/sign-construction.zh.md) · [English](proofs/sign-peaks.md)
+
+固定峰降和统一预算时，间隔系数有正下界。不同构造各自选择峰高等常数时，下确界可为零。加强的峰形误差只适用于指定移位。
+
+[第一、二篇的积分关系](proofs/poisson-bridge.zh.md)给出两种层截断界。[第四篇的单侧尾界与第二项](proofs/energy-second-order.zh.md)附有理数核验。[整线札记的双序列推论](proofs/whole-line-attainment.md#中文)仍依赖深度比较与短弦等输入。原稿均保留。
+
+[临界覆盖频率与超临界窗长](proofs/near-critical-window.zh.md)给出理论猫的全阈值相对近似、两种尺度的一阶修正，以及研究组对常数 $c$ 的均值解释。[固定超临界小值尾与首个逆矩极点](proofs/supercritical-window-tail.zh.md)单列为候选。两稿均已组内核查，待异组复核。
+
+[依赖与来源指纹](data/working-notes.json) · [验证范围](REVIEW.md) · [贡献说明](CONTRIBUTIONS.md)
+
 ## 第 67–68 期研究札记
 
 [整线随机子和长度的两个精确下极限](proofs/whole-line.zh.md) · [English](proofs/whole-line.md) · [第 57–68 期选录的 17 条记录](data/whole-line.json)

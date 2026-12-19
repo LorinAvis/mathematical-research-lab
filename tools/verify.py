@@ -59,7 +59,22 @@ def check(full):
     list(graphlib.TopologicalSorter({k:r['dependencies'] for k,r in lookup.items()}).static_order())
     for row in supplements:
         if row['container']=='release':require(hashlib.sha256((ROOT/row['source']).read_bytes()).hexdigest()==row['sha256'],row['id'])
-    for fname in ('budget8400','verify7900','scale_exponents','review_corollaries','whole_line'):
+    notes=j(ROOT/'data/working-notes.json')
+    witnesses=notes['source_sha256']
+    entries={r['id']:r for r in notes['entries']}
+    require(len(entries)==len(notes['entries']),'Duplicate working note ID')
+    require(all(re.fullmatch('[0-9a-f]{64}',digest) for digest in witnesses.values()),'Invalid source digest')
+    require(set(witnesses)=={x for r in entries.values() for x in r['witnesses']},'Source inventory mismatch')
+    local_files={p.relative_to(ROOT).as_posix() for p in files}
+    graph={}
+    for key,r in entries.items():
+        require(r['text'] and all(x in local_files for x in r['text']+r['local_checks']),key+' missing file')
+        require(all(x in entries and entries[x]['scope']!='counterexample' for x in r['dependencies']),key+' invalid input')
+        graph[key]=r['dependencies']
+    list(graphlib.TopologicalSorter(graph).static_order())
+    print(len(entries),'working note records,',len(witnesses),'source fingerprints')
+    for fname in ('budget8400','verify7900','scale_exponents','review_corollaries','whole_line',
+                  'sign_peaks','sign_grid','energy_midpoint','window_band'):
         out=json.loads(checked_python(ROOT/f'verification/{fname}.py'))
         require(out==j(ROOT/f'verification/{fname}.json'),'Numerical receipt mismatch: '+fname)
     for witness in j(ROOT/'papers/poisson-windows/sources.json')['publication_sources']:

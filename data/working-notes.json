@@ -1,0 +1,532 @@
+{
+  "scope": "Separate working notes. Arrows give inputs for reading the mathematical statements. Counterexamples are recorded separately. No full formalization or priority claim.",
+  "baseline": "4df7b94c650be7d0ef00eb948d263a26a5bb59ee",
+  "evidence": "SHA-256 fingerprints identify locally retained sources. Only the material specified by each row is in scope. Public file hashes are in verification/files.json. Local checks cover the limited claims in REVIEW.md.",
+  "source_sha256": {
+    "sc_profile": "11c1c2db92e912e1d1bad1e5c3bb4ee3ec0c3afe32a0d2438e5372c81064fdd1",
+    "sc_repair": "f9c89f69ab92e6f193dde9bfe52335cc1cc051275b910c0ebf21ab6cfb28ab0f",
+    "sc_spectral": "f92cf912470109ddbad5e13351a346d11071154f07f73531793a65e887554711",
+    "sc_joint": "f702f5cb3382c1871b864fdbd6298f3edda9ae0bef0b9362839e7334dfa11b64",
+    "sc_endpoint": "b50753eb3c7871dda5d342d419b2169dce6856fe3b76c0fdf6d3268e58c0e984",
+    "sc_passage": "1cfe4d3dbbd050e8d4b6baf8f74e90539c572a1611c627e86b254f81edd604c8",
+    "sc_review_1": "880212dd8457b766ebc094a737eb3a9127762cce35d0d6ef2fd7f07c3fd5b1b3",
+    "sc_review_2": "4f392d3d145fe740f60a961d667bc149d5364456a016be0bfbf36dde51d3cf92",
+    "sc_designated_check": "f860f35f008f4afc75a28c98ca3117d0b4f7fd6b995652570831597ab45b8e81",
+    "papers_review_1": "7aee776889b1a2386d9c32b9ca2c6c15d2a0507c7606e74e1c461c7a979b41e8",
+    "papers_review_2": "57dc945e709587de2c52b50ca8a6fea0b0358e874be25a93551cf6998e8a3917",
+    "bridge_check": "1fa564337270d367fbe78b0e063b3170cae3eab99a0151253fccffd3b8d5f950",
+    "et_first": "f3e71b62a10f2bfd1fdf66aa516c1424d2778cbe454351cc84f2291c6bd6984d",
+    "et_second": "03f904980d05e4421055d6c729500c6d64a206bd807ebd0a29fa125d1784cadd",
+    "et_review": "821c2edca89ab34c2fce46aeda91c86957554c5fd732dfcda46b96cfcb5964ba",
+    "et_numbers": "5316f0229a50634c253b3d98378f5ea7d16fc7b97c946ff4588a8729c1cb7029",
+    "nc_original": "247ecf46d734c52f4ea1fc532d74b9d501581d490d4996421f4e9f6eb0de376f",
+    "nc_moments": "b0c86c45d9105814837d663388c82485cbc6476a4c3fb969a5052b1cf5b8c1ec",
+    "nc_joint": "05825e5cf76aa34bdbb69b5e83520104bcddc331a9acab4c45b9f42940f0c268",
+    "nc_sum": "f7bd15d3499e94622fe10dad59d9bcb3e3c2c8a8f197ffc1363f2bfee38b47e0",
+    "nc_group": "8f5f30445dff1a627508f69c123ce4e48f259ccc9c710aa137cfb3fb20bf39c8",
+    "nc_audit": "97825e8b2e03597ae5647f34bd499210d19b33dec3c11d5ff788820227e7864c"
+  },
+  "entries": [
+    {
+      "id": "SC-A",
+      "scope": "finite inequality",
+      "statement": "A1–A3. Both endpoint budgets and a given positive peak change. A3 is the resulting asymptotic bound.",
+      "dependencies": [],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_profile",
+        "sc_review_1"
+      ],
+      "local_checks": [
+        "lean/ProfileBound.lean"
+      ]
+    },
+    {
+      "id": "SC-R1",
+      "scope": "finite inequality",
+      "statement": "Strictly separated supports, final short-lag budget and denominator 64.",
+      "dependencies": [],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_endpoint",
+        "sc_review_2"
+      ],
+      "local_checks": [
+        "verification/sign_peaks.py"
+      ]
+    },
+    {
+      "id": "SC-R2",
+      "scope": "asymptotic consequence",
+      "statement": "Nonlinear bound with an optional unit-modulus improvement. Optimality open.",
+      "dependencies": [
+        "SC-R1"
+      ],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_endpoint",
+        "sc_review_2"
+      ],
+      "local_checks": [
+        "verification/sign_peaks.py"
+      ]
+    },
+    {
+      "id": "SC-OLD",
+      "scope": "counterexample",
+      "statement": "A truncated window rules out the old absolute quadratic error budget.",
+      "dependencies": [],
+      "text": [
+        "proofs/sign-construction.md",
+        "proofs/sign-construction.zh.md"
+      ],
+      "witnesses": [
+        "sc_spectral",
+        "sc_review_1"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "SC-U1-C",
+      "scope": "corrected estimate",
+      "statement": "Phase cancellation at nonmultiples and the fourth-power amplitude correction.",
+      "dependencies": [],
+      "text": [
+        "proofs/sign-construction.md",
+        "proofs/sign-construction.zh.md"
+      ],
+      "witnesses": [
+        "sc_repair",
+        "sc_spectral",
+        "sc_review_2"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "SC-J",
+      "scope": "construction with Weil input",
+      "statement": "J1–J7. Corrected U1-R order via a two-window infinite sequence.",
+      "dependencies": [
+        "SC-U1-C"
+      ],
+      "text": [
+        "proofs/sign-construction.md",
+        "proofs/sign-construction.zh.md"
+      ],
+      "witnesses": [
+        "sc_joint",
+        "sc_review_1",
+        "sc_review_2"
+      ],
+      "local_checks": [
+        "verification/sign_grid.py"
+      ]
+    },
+    {
+      "id": "SC-B",
+      "scope": "construction dependent",
+      "statement": "The infimum across constructions with varying budgets and peak constants is zero.",
+      "dependencies": [
+        "SC-J",
+        "SC-A"
+      ],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_profile",
+        "sc_review_1"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "SC-C1",
+      "scope": "construction dependent",
+      "statement": "Convolution profile along the designated short window.",
+      "dependencies": [
+        "SC-J"
+      ],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_profile",
+        "sc_review_1"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "SC-C3",
+      "scope": "construction dependent",
+      "statement": "Uniform error, level sets, first passage and plateau example.",
+      "dependencies": [
+        "SC-C1"
+      ],
+      "text": [
+        "proofs/sign-peaks.md",
+        "proofs/sign-peaks.zh.md"
+      ],
+      "witnesses": [
+        "sc_passage",
+        "sc_review_2"
+      ],
+      "local_checks": [
+        "verification/sign_grid.py"
+      ]
+    },
+    {
+      "id": "SC-D",
+      "scope": "designated lag only",
+      "statement": "Relative error X^(-1/2+o(1)) on the short window, with a time-domain cross-check.",
+      "dependencies": [
+        "SC-J",
+        "SC-C3"
+      ],
+      "text": [
+        "proofs/sign-construction.md",
+        "proofs/sign-construction.zh.md"
+      ],
+      "witnesses": [
+        "sc_review_2",
+        "sc_designated_check"
+      ],
+      "local_checks": [
+        "verification/sign_grid.py"
+      ]
+    },
+    {
+      "id": "P1",
+      "scope": "existing paper",
+      "statement": "Conditioned integer depth laws.",
+      "dependencies": [],
+      "text": [
+        "papers/poisson-windows/main.tex"
+      ],
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "id": "P2",
+      "scope": "existing paper",
+      "statement": "Survival coupling and finite-target hitting.",
+      "dependencies": [],
+      "text": [
+        "papers/multitarget-hitting/main.tex"
+      ],
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "id": "B1",
+      "scope": "cross-paper consequence",
+      "statement": "Integrated frequency and two series for the finite-target right derivative.",
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "text": [
+        "proofs/poisson-bridge.md",
+        "proofs/poisson-bridge.zh.md"
+      ],
+      "witnesses": [
+        "papers_review_1",
+        "papers_review_2",
+        "bridge_check"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "P4",
+      "scope": "existing paper",
+      "statement": "Conditional density, overlap and renewal inputs.",
+      "dependencies": [],
+      "text": [
+        "papers/energy-tail/main.tex"
+      ],
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "id": "ET-1",
+      "scope": "logarithmic bound",
+      "statement": "The 5.251 estimate for thresholds at least one.",
+      "dependencies": [
+        "P4"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_first",
+        "et_review"
+      ],
+      "local_checks": [
+        "verification/energy_midpoint.py"
+      ]
+    },
+    {
+      "id": "ET-2",
+      "scope": "model argument",
+      "statement": "Monotonicity by a positive measure.",
+      "dependencies": [
+        "P4"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_first",
+        "et_review"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "ET-3",
+      "scope": "model argument",
+      "statement": "Global one-sided bound with a scalar factor 8/27.",
+      "dependencies": [
+        "ET-2"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_first",
+        "et_review"
+      ],
+      "local_checks": [
+        "lean/EnergyLayer.lean",
+        "verification/energy_midpoint.py"
+      ]
+    },
+    {
+      "id": "ET-4",
+      "scope": "model argument",
+      "statement": "Intensity change for finite prefixes and uniform interval estimate.",
+      "dependencies": [
+        "ET-3"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_second",
+        "et_review"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "ET-5",
+      "scope": "model argument",
+      "statement": "Moving threshold and second term with remainder O(t^(-21/10)).",
+      "dependencies": [
+        "ET-4"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_second",
+        "et_review"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "ET-6",
+      "scope": "consequence",
+      "statement": "Truncated mean and meromorphic continuation for the energy moment.",
+      "dependencies": [
+        "ET-5"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_second",
+        "et_review"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "ET-N",
+      "scope": "coefficient enclosure",
+      "statement": "0.064383890 <= k d_* <= 0.064655969. No explicit onset for the asymptotic error.",
+      "dependencies": [
+        "ET-5"
+      ],
+      "text": [
+        "proofs/energy-second-order.md",
+        "proofs/energy-second-order.zh.md"
+      ],
+      "witnesses": [
+        "et_numbers",
+        "et_review"
+      ],
+      "local_checks": [
+        "verification/energy_midpoint.py"
+      ]
+    },
+    {
+      "id": "WL",
+      "scope": "earlier conditional note",
+      "statement": "Depth comparison, chord and moment assumptions in the earlier note.",
+      "dependencies": [],
+      "text": [
+        "proofs/whole-line.md",
+        "proofs/whole-line.zh.md"
+      ],
+      "witnesses": [],
+      "local_checks": []
+    },
+    {
+      "id": "S3",
+      "scope": "conditional implication",
+      "statement": "Two integer subsequences suffice in the last attainment step. The chord remains an input.",
+      "dependencies": [
+        "WL"
+      ],
+      "text": [
+        "proofs/whole-line-attainment.md"
+      ],
+      "witnesses": [
+        "papers_review_1"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-U",
+      "scope": "working note, internal AI checks only",
+      "statement": "As the intensity decreases to criticality, the ordinary window CDF is q^H(v) times 1+o(theta), uniformly for all 0<v<1.",
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "text": [
+        "proofs/near-critical-window.md",
+        "proofs/near-critical-window.zh.md"
+      ],
+      "witnesses": [
+        "nc_original",
+        "nc_moments",
+        "nc_joint",
+        "nc_sum"
+      ],
+      "local_checks": [
+        "verification/window_band.py",
+        "lean/WindowBand.lean"
+      ]
+    },
+    {
+      "id": "NC-E",
+      "scope": "working note, internal AI checks only",
+      "statement": "The first corrections for theta and twice the intensity gap differ. The limiting mean deficit minus mean log inverse length equals (ln 2)c.",
+      "dependencies": [
+        "NC-U",
+        "P1"
+      ],
+      "text": [
+        "proofs/near-critical-window.md",
+        "proofs/near-critical-window.zh.md"
+      ],
+      "witnesses": [
+        "nc_original",
+        "nc_sum"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-P",
+      "scope": "candidate, separate review pending",
+      "statement": "At fixed supercritical intensity the continuous fractional deficit has a truncated exponential law independent of the adjusted reverse limit. Uses the layer and moment arguments of NC-U, sections 2–4 only.",
+      "dependencies": [
+        "P1",
+        "P2"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_moments",
+        "nc_joint",
+        "nc_audit"
+      ],
+      "local_checks": [
+        "verification/window_band.py",
+        "lean/WindowBand.lean"
+      ]
+    },
+    {
+      "id": "NC-T",
+      "scope": "candidate, separate review pending",
+      "statement": "For each fixed finite upper bound on theta, F(v)/v^theta=A(theta)+O(theta v^(1/4)) uniformly for 0<v<=1. Uses the same-rate comparison in section 2.",
+      "dependencies": [
+        "NC-P",
+        "P1"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_joint",
+        "nc_audit"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-C",
+      "scope": "candidate, separate review pending",
+      "statement": "The right derivative of A at zero is minus (ln 2)c. This gives a second derivation of the mean formula.",
+      "dependencies": [
+        "NC-T",
+        "P1"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_audit"
+      ],
+      "local_checks": []
+    },
+    {
+      "id": "NC-M",
+      "scope": "candidate, separate review pending",
+      "statement": "The ordinary window inverse moment continues to Re s < theta+1/4 with a unique simple pole at theta of residue -theta A(theta). The optional comparison after pole removal additionally uses NC-C and NC-U.",
+      "dependencies": [
+        "NC-T"
+      ],
+      "text": [
+        "proofs/supercritical-window-tail.md",
+        "proofs/supercritical-window-tail.zh.md"
+      ],
+      "witnesses": [
+        "nc_group",
+        "nc_audit"
+      ],
+      "local_checks": []
+    }
+  ]
+}

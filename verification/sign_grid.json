@@ -1,0 +1,14 @@
+{
+  "C(1)": "20113/4096",
+  "box_half": {
+    "1000000000": 793700526,
+    "2048": 1626,
+    "512": 407,
+    "8192": 6502
+  },
+  "column_laws": 19,
+  "constant_coefficient": "655097/4096",
+  "finite_shifts": 870,
+  "grid_pairs_by_difference": 2038,
+  "prefixes": 160
+}
