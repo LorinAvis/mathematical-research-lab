@@ -1,5 +1,21 @@
 # Contributions and AI disclosure
 
+## Sign peaks and probability addenda
+
+The public byline is 三色堇 (@LorinAvis), project initiator. The names below identify AI systems and mathematical work roles. Codex prepared the bilingual presentation, portable checks and index from the retained research and both rounds of each review. The paper review role also took part in earlier reviews and manuscript preparation. No human peer-review endorsement is implied.
+
+| Result | Mathematical contributions |
+|---|---|
+| [SC-S2](proofs/sign-peaks.md) | ChatGPT (理论猫) supplied the original sign-sequence proposal, U1-R and its integrated revision, A1–A3, B, C1 and the box prediction. The Codex project lead developed the joint J1–J7 construction. |
+| [Correction and endpoint bounds](proofs/sign-construction.md) | The project spectral review and k1first supplied the truncated counterexample and phase repair. The independent SC review and subsequent cross-check retain the quartic amplitude factor explicitly. k1first supplied strict separation, the 64 bound and centering. The project lead combined the squared differences and derived R2 with k1first. sc4critic checked the time-domain, expectation and pairing arguments. |
+| C3 and SC-D | u1variance checked variations and joining, supplied C3, the level conditions and the plateau. The separate Codex SC reviewer derived the designated-lag improvement in the signed second-round §5. sccheck reconstructed it and supplied the time-domain check. signformal supplied ProfileBound. The two sign checkers adapt the separate SC review computations. |
+| [B1](proofs/poisson-bridge.md) and [S3](proofs/whole-line-attainment.md) | The Codex paper reviewer identified the integral and the two-sequence implication. The project cross-check including joincheck verified the integral and gave the direct-hit identity, truncation bounds and scaling counterexample. |
+| [ET-S1](proofs/energy-second-order.md) | ChatGPT (理论猫) proposed ET-1. The Codex project lead developed the positive measure, intensity change, second term and remainder. energycert reconstructed the second term, energycritic checked quantitative transfer and supplied the 8/27 improvement, and energyformal supplied EnergyLayer. The separate paper reviewer checked the supplement and contributed ET-N using rational midpoint quadrature. |
+
+**中文**　理论猫保留原始无限串、U1-R 与整合稿、A1–A3、B、C1、盒窗预测和 ET-1 的归属。原组给出 J1–J7、谱修复、R1–R2、C3 和能量二阶推导。独立 SC 审查给出指定移位加强，原组另作时域复算。独立论文复评给出 B1、S3 和 ET-N。上表分列推导、补正、组内及独立核验。两组复核均有 AI 参与。
+
+## Earlier publications
+
 **Stages 67–68.** The initiator relayed ChatGPT proposals on normalization, critical tilting and many-to-one constructions. Codex assisted with mathematical research, derivations and Lean source in the project and with separate review, verification and bilingual editing. Phase67 and Chord68 come from project work. Bridge67 and Bridge68 come from separate review work. The note presents selected implications only. The independent roles are AI-assisted and carry no endorsement by external human referees.
 
 **第 67–68 期**　项目发起人转交了 ChatGPT 关于归一化、临界倾斜和多对一构造的建议。Codex 参与数学研究、证明、形式化、分角色复核和双语整理。Phase67 与 Chord68 来自项目研究，Bridge67 与 Bridge68 来自独立审查。提案与已推导的结论分别记录。

@@ -1,5 +1,9 @@
 # Version history
 
+## Unreleased · Sign peaks and probability addenda
+
+Add the bilingual SC-S2 note, the U1-R correction, construction and designated-lag check. Add B1, ET-S1 with its independent interval and the conditional S3 supplement. Index the working notes separately. Replay three portable checks and include 12 local Lean declarations. Preserve the manuscripts and previous registry.
+
 ## Unreleased · Whole-line subsum lengths
 
 Add a bilingual research note on the two exact lower limits, 17 selected stage records, four Lean modules with 32 declarations and exact finite checks. The original papers, their PDFs and the registry of 20 candidates remain unchanged.

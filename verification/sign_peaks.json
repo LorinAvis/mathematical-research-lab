@@ -1,0 +1,11 @@
+{
+  "interlaced": {
+    "2J-T": 5,
+    "D": 9
+  },
+  "pairs": 36105,
+  "scalar_boundary_tests": 22800,
+  "unbounded-prefix-test": 14625,
+  "unit-centered": 20480,
+  "widths": 288840
+}

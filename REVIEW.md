@@ -1,5 +1,20 @@
 # Independent review and remaining questions
 
+## Sign peaks and working addenda
+
+Read the [statement index](data/working-notes.json) alongside the [contribution record](CONTRIBUTIONS.md). Two AI review roles each worked in two rounds. The paper reviewer previously participated in review and publication preparation. The mathematical results are working notes with written arguments. Human referee acceptance, optimality of the sign bounds and global priority remain unconfirmed.
+
+| Check | Scope and limits |
+|---|---|
+| [Finite sign tests](verification/sign_peaks.py) | 36,105 pairs, including complex prefixes, 288,840 choices with widths and 22,800 scalar cases. The interlaced example gives 9 versus 5. Finite polynomial inequalities do not prove the limiting R2 bound. |
+| [Grid tests](verification/sign_grid.py) | Rational column examples at 160 cuts, 2,038 grouped phase cases, 870 finite shifts and four box crossings. The infinite construction, concentration and uniform error rely on the [proof](proofs/sign-construction.md). |
+| [ProfileBound](lean/ProfileBound.lean) | Four local declarations on block estimates, mixed powers, the bracket and endpoint implication. The Fourier and probabilistic construction, R1–R2 and SC-D remain analytical. |
+| [EnergyLayer](lean/EnergyLayer.lean) | Eight declarations on scalar clipping, the kernel, integration and tail transfer given hypotheses. The renewal law, prefix tilt and moving-threshold approximation are outside this scope. |
+| [ET-N](verification/energy_midpoint.py) | Integer and rational enclosures with the [analytic truncation estimates](proofs/energy-second-order.md). This supplies a coefficient interval, without an effective error threshold. |
+| [B1](proofs/poisson-bridge.md) and [S3](proofs/whole-line-attainment.md) | Written deductions with stated inputs. The earlier upstream results keep their original scope. |
+
+Run `python -B tools/verify.py --full` to replay the three new checks and match their JSON receipts. The [Lean receipt](verification/lean.json) now lists **74 declarations in 16 modules**. Its axiom inventories and source hashes are checked separately from the proofs in Markdown.
+
 ## Whole-line note · Stages 67–68
 
 The [note](proofs/whole-line.md) proves the transfer from depth comparison, typical parameter behavior and the short-chord estimate. The [selection](data/whole-line.json) gives SHA-256 digests of locally retained originals. A digest locates evidence and cannot establish mathematical correctness. The three long upstream proofs are outside this publication. The moving-step estimate in section 4 is a further input.
@@ -11,7 +26,7 @@ The [note](proofs/whole-line.md) proves the transfer from depth comparison, typi
 | [Chord68](lean/Chord68.lean) | 10 reductions including the abstract sequence implications transfer_liminf and gap_liminf with explicit hypotheses |
 | [Bridge68](lean/Bridge68.lean) | 6 auxiliary packing, chain and covering statements |
 
-The [finite tests](verification/whole_line.py) check rational instances of the curvature and Markov calculations and the sparse example. The kernel audit covers 62 declarations across 14 modules including the paper baseline. The model, typical event and probabilistic chord input still require paper proofs.
+The [finite tests](verification/whole_line.py) check rational instances of the curvature and Markov calculations and the sparse example. The earlier note and paper baseline account for 62 of the 74 declarations. The model, typical event and probabilistic chord input still require paper proofs.
 
 ## Baseline
 

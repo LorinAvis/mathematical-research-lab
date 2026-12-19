@@ -1,5 +1,18 @@
 # 研究成果
 
+## 历史登记表以外的札记及补遗
+
+| 阅读顺序 | 结论与范围 |
+|---|---|
+| [SC-A、R1、R2](proofs/sign-peaks.zh.md) | 端点不等式。R1 要求支撑前后严格分离，只用末端短移位和。R2 给非线性渐近下界。 |
+| [U1-R、U1-C 与 J1–J7](proofs/sign-construction.zh.md) | 旧绝对值估计的反例、相位修复、四次振幅补正，以及依赖素模 Weil 界的无限串构造。 |
+| [B、C1、C3](proofs/sign-peaks.zh.md) · [SC-D](proofs/sign-construction.zh.md) | 跨构造的下确界、峰形、平台与指定移位误差。普适最优常数未决。 |
+| [B1](proofs/poisson-bridge.zh.md) | 有限多目标右导数的两个级数以及覆盖频率积分。 |
+| [ET-S1 与 ET-N](proofs/energy-second-order.zh.md) | 正测度、单侧界、前缀换律、二阶系数区间与能量矩的极点。 |
+| [S3](proofs/whole-line-attainment.md#中文) | 仅弱化此前条件札记最后一步的达到条件。 |
+
+[新增索引](data/working-notes.json)分别记录直接输入、局部检查、保留在本地的证据指纹。[验证范围](REVIEW.md) · [贡献](CONTRIBUTIONS.md)
+
 ## 第 57–68 期阅读路线
 
 [整线札记](proofs/whole-line.zh.md) · [选录索引](data/whole-line.json)。先读 57–58 期的窗频率和前缀估计，再看 59–60 期的亏损尺度与深度比较、61–64 期的几何与积分近似、65–66 期的局部差距。第 67 期给出典型参数上的达到性，第 68 期用短弦控制下界。17 条记录为主题选录。图中只连接已收录的直接依赖，其他直接输入列在 `other_inputs`。原证路径和指纹指向本地保存的历史材料。S68-OPEN-G 仍然开放。

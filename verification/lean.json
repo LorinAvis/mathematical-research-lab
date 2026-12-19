@@ -142,6 +142,52 @@
       }
     },
     {
+      "path": "lean/EnergyLayer.lean",
+      "sha256": "111a116c522ad9ede424c8a3eca95f138830659f1bc6f0aeb35fe6de2c9ac269",
+      "declarations": {
+        "EnergyLayer.cubic": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.cost_homogeneous": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.cost_unit": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.cost_attained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.kernel_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.layer_integral": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.tail_scale": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "EnergyLayer.tail_twice": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
       "path": "lean/GateMoment.lean",
       "sha256": "8c97ba508e7c3ce5da4a5348152a70d4969d9edbf98a56551f60f87c3f2211d9",
       "declarations": {
@@ -286,6 +332,32 @@
           "propext"
         ],
         "Independent56.stationary_root_increment": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "path": "lean/ProfileBound.lean",
+      "sha256": "e57a3097793d53ba264fbf8e1c55dd5e74e8589478dbb728f87812f4ceee1b82",
+      "declarations": {
+        "ProfileBound.weighted_blocks": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProfileBound.mixed_fourth": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProfileBound.bracket_max": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "ProfileBound.endpoint_gap": [
           "Classical.choice",
           "Quot.sound",
           "propext"

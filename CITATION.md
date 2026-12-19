@@ -1,5 +1,9 @@
 # How to cite the project
 
+For the [working notes](data/working-notes.json), cite 三色堇 (@LorinAvis), the individual note title, statement ID, and Git commit. Use SC-D for the designated-lag estimate, B1 for the integral relation, ET-5 for the second term and ET-N for its enclosure. Credit the originators and corrections in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). These addenda have separate statements from the four frozen papers.
+
+引用增补材料时，请注明札记题名、结论编号和提交号，区分原命题、勘误和复算。
+
 For the separate research note cite 三色堇 (@LorinAvis), [Exact lower limits for whole-line subsum lengths](proofs/whole-line.md), stages 67–68, 2026, section and Git commit. The four manuscript citations below refer to their own frozen version.
 
 Cite the public byline **三色堇 (@LorinAvis)**, followed by the manuscript title, year, version and theorem or section. LorinAvis directed the project. The mathematical and editorial contributions of AI systems are detailed in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).

@@ -4,6 +4,16 @@ Project initiator **三色堇 (@LorinAvis)** · Repository `LorinAvis/mathematic
 
 Four AI-assisted working papers, frozen at research stage 56 with separately dated independent-review additions. Paper baseline **v0.1.0-rc.2**. [Bilingual research site](index.html) · [中文说明](README.zh.md)
 
+## Added working notes
+
+[Fourth-order peaks in sign sequences](proofs/sign-peaks.md) · [Construction, correction and designated-lag proof](proofs/sign-construction.md) · [中文](proofs/sign-peaks.zh.md)
+
+A fixed peak drop with uniform budgets forces a positive gap coefficient. The infimum can vanish across constructions with different peak constants. The sharper profile estimate concerns one designated lag.
+
+[From window frequencies to simultaneous hitting](proofs/poisson-bridge.md) connects Papers 1 and 2. [One-sided energy tail and second term](proofs/energy-second-order.md) supplements Paper 4. [Two-sequence attainment](proofs/whole-line-attainment.md) gives a conditional implication for the earlier whole-line note. The underlying manuscripts retain their original statements.
+
+[Dependencies and source fingerprints](data/working-notes.json) · [Check coverage](REVIEW.md) · [AI contributions](CONTRIBUTIONS.md)
+
 ## Whole-line subsum lengths · Stages 67–68
 
 [Read the derivation](proofs/whole-line.md) · [中文推导](proofs/whole-line.zh.md) · [17 selected records from stages 57–68](data/whole-line.json) · [Proof scope](REVIEW.md)
